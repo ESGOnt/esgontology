@@ -1,0 +1,5 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?dp ?qualifier WHERE {
+  ?dp av-std:requiresQualifier ?qualifier .
+}
+ORDER BY ?dp

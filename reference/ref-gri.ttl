@@ -1,0 +1,2161 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gri: <https://annasvijaya.com/reference/gri#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-ref:gri a owl:Ontology ;
+    rdfs:label "AV ESG GRI Reference البيانات"@ar,
+        "AV ESG GRI Reference Data (Deutsch)"@de,
+        "AV ESG GRI Reference Data"@en,
+        "AV ESG GRI Reference Data (Español)"@es,
+        "AV ESG GRI Reference Data"@id,
+        "AV ESG GRI Reference Data (Italiano)"@it,
+        "AV ESG GRI Reference Data (日本語)"@ja,
+        "AV ESG GRI Reference Data (한국어)"@ko,
+        "AV ESG GRI Reference Data (Nederlands)"@nl,
+        "AV ESG GRI Reference Data (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Reference GRI disclosure catalog hardened with source metadata and production crosswalk hooks."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://www.globalreporting.org/standards/> ;
+    vann:preferredNamespacePrefix "gri" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/gri#" ;
+    rdfs:comment "Shared GRI disclosure individuals, standards, and disclosures used across all tenants."@en ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/reference/gri/1.1.0> .
+
+gri:GRI205_2 a owl:NamedIndividual,
+        av-std:CorruptionTrainingIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Communication and training on anti-corruption"@ar,
+        "Communication and training on anti-corruption (Deutsch)"@de,
+        "Communication and training on anti-corruption"@en,
+        "Communication and training on anti-corruption (Español)"@es,
+        "Communication and training on anti-corruption"@id,
+        "Communication and training on anti-corruption (Italiano)"@it,
+        "Communication and training on anti-corruption (日本語)"@ja,
+        "Communication and training on anti-corruption (한국어)"@ko,
+        "Communication and training on anti-corruption (Nederlands)"@nl,
+        "Communication and training on anti-corruption (中文)"@zh ;
+    dc:identifier "GRI205-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Communication and training on anti-corruption"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CorruptionTrainingCoverage ;
+    av-std:inDisclosure gri:DISC_GRI205_2 ;
+    av-std:inGRIStandard gri:GRI205_Standard ;
+    av-std:measuresCoreTopic av-core:AntiCorruption .
+
+gri:GRI205_3 a owl:NamedIndividual,
+        av-std:CorruptionIncidentIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Confirmed incidents of corruption"@ar,
+        "Confirmed incidents of corruption (Deutsch)"@de,
+        "Confirmed incidents of corruption"@en,
+        "Confirmed incidents of corruption (Español)"@es,
+        "Confirmed incidents of corruption"@id,
+        "Confirmed incidents of corruption (Italiano)"@it,
+        "Confirmed incidents of corruption (日本語)"@ja,
+        "Confirmed incidents of corruption (한국어)"@ko,
+        "Confirmed incidents of corruption (Nederlands)"@nl,
+        "Confirmed incidents of corruption (中文)"@zh ;
+    dc:identifier "GRI205-3" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Confirmed incidents of corruption"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CorruptionIncidents ;
+    av-std:inDisclosure gri:DISC_GRI205_3 ;
+    av-std:inGRIStandard gri:GRI205_Standard ;
+    av-std:measuresCoreTopic av-core:AntiCorruption .
+
+gri:GRI207_4 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:TaxByJurisdictionIndicator ;
+    rdfs:label "Country-by-country الإبلاغ tax"@ar,
+        "Country-by-country reporting tax (Deutsch)"@de,
+        "Country-by-country reporting tax"@en,
+        "Country-by-country reporting tax (Español)"@es,
+        "Country-by-country reporting tax"@id,
+        "Country-by-country reporting tax (Italiano)"@it,
+        "Country-by-country reporting tax (日本語)"@ja,
+        "Country-by-country reporting tax (한국어)"@ko,
+        "Country-by-country reporting tax (Nederlands)"@nl,
+        "Country-by-country reporting tax (中文)"@zh ;
+    dc:identifier "GRI207-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Country-by-country reporting tax"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CountryByCountryTax ;
+    av-std:inDisclosure gri:DISC_GRI207_4 ;
+    av-std:inGRIStandard gri:GRI207_Standard ;
+    av-std:measuresCoreTopic av-core:TaxTransparency .
+
+gri:GRI2_16 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WhistleblowingIndicator ;
+    rdfs:label "Communication of critical concerns"@ar,
+        "Communication of critical concerns (Deutsch)"@de,
+        "Communication of critical concerns"@en,
+        "Communication of critical concerns (Español)"@es,
+        "Communication of critical concerns"@id,
+        "Communication of critical concerns (Italiano)"@it,
+        "Communication of critical concerns (日本語)"@ja,
+        "Communication of critical concerns (한국어)"@ko,
+        "Communication of critical concerns (Nederlands)"@nl,
+        "Communication of critical concerns (中文)"@zh ;
+    dc:identifier "GRI2-16" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Communication of critical concerns"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CriticalConcernCommunication ;
+    av-std:inDisclosure gri:DISC_GRI2_16 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+gri:GRI2_2 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Entities included in الإبلاغ"@ar,
+        "Entities included in reporting (Deutsch)"@de,
+        "Entities included in reporting"@en,
+        "Entities included in reporting (Español)"@es,
+        "Entities included in reporting"@id,
+        "Entities included in reporting (Italiano)"@it,
+        "Entities included in reporting (日本語)"@ja,
+        "Entities included in reporting (한국어)"@ko,
+        "Entities included in reporting (Nederlands)"@nl,
+        "Entities included in reporting (中文)"@zh ;
+    dc:identifier "GRI2-2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Entities included in reporting"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ReportingBoundary ;
+    av-std:inDisclosure gri:DISC_GRI2_2 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+gri:GRI2_6 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Activities قيمة chain and other business relationships"@ar,
+        "Activities value chain and other business relationships (Deutsch)"@de,
+        "Activities value chain and other business relationships"@en,
+        "Activities value chain and other business relationships (Español)"@es,
+        "Activities value chain and other business relationships"@id,
+        "Activities value chain and other business relationships (Italiano)"@it,
+        "Activities value chain and other business relationships (日本語)"@ja,
+        "Activities value chain and other business relationships (한국어)"@ko,
+        "Activities value chain and other business relationships (Nederlands)"@nl,
+        "Activities value chain and other business relationships (中文)"@zh ;
+    dc:identifier "GRI2-6" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Activities value chain and other business relationships"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ValueChainProfile ;
+    av-std:inDisclosure gri:DISC_GRI2_6 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+gri:GRI2_7 a owl:NamedIndividual,
+        av-std:EmployeeHeadcountIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Employees"@ar,
+        "Employees (Deutsch)"@de,
+        "Employees"@en,
+        "Employees (Español)"@es,
+        "Employees"@id,
+        "Employees (Italiano)"@it,
+        "Employees (日本語)"@ja,
+        "Employees (한국어)"@ko,
+        "Employees (Nederlands)"@nl,
+        "Employees (中文)"@zh ;
+    dc:identifier "GRI2-7" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Employees synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EmployeeCountByGender ;
+    av-std:inDisclosure gri:DISC_GRI2_7 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+gri:GRI2_8 a owl:NamedIndividual,
+        av-std:EmployeeHeadcountIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Workers who are not employees"@ar,
+        "Workers who are not employees (Deutsch)"@de,
+        "Workers who are not employees"@en,
+        "Workers who are not employees (Español)"@es,
+        "Workers who are not employees"@id,
+        "Workers who are not employees (Italiano)"@it,
+        "Workers who are not employees (日本語)"@ja,
+        "Workers who are not employees (한국어)"@ko,
+        "Workers who are not employees (Nederlands)"@nl,
+        "Workers who are not employees (中文)"@zh ;
+    dc:identifier "GRI2-8" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Workers who are not employees"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_NonEmployeeWorkers ;
+    av-std:inDisclosure gri:DISC_GRI2_8 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+gri:GRI2_9 a owl:NamedIndividual,
+        av-std:BoardCompositionIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Governance structure and composition"@ar,
+        "Governance structure and composition (Deutsch)"@de,
+        "Governance structure and composition"@en,
+        "Governance structure and composition (Español)"@es,
+        "Governance structure and composition"@id,
+        "Governance structure and composition (Italiano)"@it,
+        "Governance structure and composition (日本語)"@ja,
+        "Governance structure and composition (한국어)"@ko,
+        "Governance structure and composition (Nederlands)"@nl,
+        "Governance structure and composition (中文)"@zh ;
+    dc:identifier "GRI2-9" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Governance structure and composition"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BoardComposition ;
+    av-std:inDisclosure gri:DISC_GRI2_9 ;
+    av-std:inGRIStandard gri:GRI2_Standard ;
+    av-std:measuresCoreTopic av-core:CorporateGovernanceStructure .
+
+gri:GRI301_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:MaterialConsumptionIndicator ;
+    rdfs:label "Materials used by weight or volume"@ar,
+        "Materials used by weight or volume (Deutsch)"@de,
+        "Materials used by weight or volume"@en,
+        "Materials used by weight or volume (Español)"@es,
+        "Materials used by weight or volume"@id,
+        "Materials used by weight or volume (Italiano)"@it,
+        "Materials used by weight or volume (日本語)"@ja,
+        "Materials used by weight or volume (한국어)"@ko,
+        "Materials used by weight or volume (Nederlands)"@nl,
+        "Materials used by weight or volume (中文)"@zh ;
+    dc:identifier "GRI301-1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Materials used by weight or volume"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ResourceInflows ;
+    av-std:inDisclosure gri:DISC_GRI301_1 ;
+    av-std:inGRIStandard gri:GRI301_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+gri:GRI301_2 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:RecycledInputIndicator ;
+    rdfs:label "Recycled input materials used"@ar,
+        "Recycled input materials used (Deutsch)"@de,
+        "Recycled input materials used"@en,
+        "Recycled input materials used (Español)"@es,
+        "Recycled input materials used"@id,
+        "Recycled input materials used (Italiano)"@it,
+        "Recycled input materials used (日本語)"@ja,
+        "Recycled input materials used (한국어)"@ko,
+        "Recycled input materials used (Nederlands)"@nl,
+        "Recycled input materials used (中文)"@zh ;
+    dc:identifier "GRI301-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Recycled input materials used"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_RecycledInput ;
+    av-std:inDisclosure gri:DISC_GRI301_2 ;
+    av-std:inGRIStandard gri:GRI301_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+gri:GRI302_1 a owl:NamedIndividual,
+        av-std:EnergyConsumptionIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "الطاقة consumption within the مؤسسة"@ar,
+        "Energy consumption within the organization (Deutsch)"@de,
+        "Energy consumption within the organization"@en,
+        "Energy consumption within the organization (Español)"@es,
+        "Energy consumption within the organization"@id,
+        "Energy consumption within the organization (Italiano)"@it,
+        "Energy consumption within the organization (日本語)"@ja,
+        "Energy consumption within the organization (한국어)"@ko,
+        "Energy consumption within the organization (Nederlands)"@nl,
+        "Energy consumption within the organization (中文)"@zh ;
+    dc:identifier "GRI302-1" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:JOULE ;
+    rdfs:comment "Energy consumption within the organization synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    skos:definition "Reference GRI disclosure for organization energy consumption measured in Joules, preserved without normalization at source."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyTotal ;
+    av-std:inDisclosure gri:DISC_GRI302_1 ;
+    av-std:inGRIStandard gri:GRI302_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI302_2 a owl:NamedIndividual,
+        av-std:EnergyConsumptionIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "الطاقة consumption outside the مؤسسة"@ar,
+        "Energy consumption outside the organization (Deutsch)"@de,
+        "Energy consumption outside the organization"@en,
+        "Energy consumption outside the organization (Español)"@es,
+        "Energy consumption outside the organization"@id,
+        "Energy consumption outside the organization (Italiano)"@it,
+        "Energy consumption outside the organization (日本語)"@ja,
+        "Energy consumption outside the organization (한국어)"@ko,
+        "Energy consumption outside the organization (Nederlands)"@nl,
+        "Energy consumption outside the organization (中文)"@zh ;
+    dc:identifier "GRI302-2" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:JOULE ;
+    rdfs:comment "Energy consumption outside the organization"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyOutsideOrg ;
+    av-std:inDisclosure gri:DISC_GRI302_2 ;
+    av-std:inGRIStandard gri:GRI302_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI302_3 a owl:NamedIndividual,
+        av-std:EnergyIntensityIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "الطاقة intensity"@ar,
+        "Energy intensity (Deutsch)"@de,
+        "Energy intensity"@en,
+        "Energy intensity (Español)"@es,
+        "Energy intensity"@id,
+        "Energy intensity (Italiano)"@it,
+        "Energy intensity (日本語)"@ja,
+        "Energy intensity (한국어)"@ko,
+        "Energy intensity (Nederlands)"@nl,
+        "Energy intensity (中文)"@zh ;
+    dc:identifier "GRI302-3" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Energy intensity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyIntensity ;
+    av-std:inDisclosure gri:DISC_GRI302_3 ;
+    av-std:inGRIStandard gri:GRI302_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI302_4 a owl:NamedIndividual,
+        av-std:EnergyConsumptionIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Reduction of الطاقة consumption"@ar,
+        "Reduction of energy consumption (Deutsch)"@de,
+        "Reduction of energy consumption"@en,
+        "Reduction of energy consumption (Español)"@es,
+        "Reduction of energy consumption"@id,
+        "Reduction of energy consumption (Italiano)"@it,
+        "Reduction of energy consumption (日本語)"@ja,
+        "Reduction of energy consumption (한국어)"@ko,
+        "Reduction of energy consumption (Nederlands)"@nl,
+        "Reduction of energy consumption (中文)"@zh ;
+    dc:identifier "GRI302-4" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:JOULE ;
+    rdfs:comment "Reduction of energy consumption"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyReduction ;
+    av-std:inDisclosure gri:DISC_GRI302_4 ;
+    av-std:inGRIStandard gri:GRI302_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI303_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Interactions with water as shared resource"@ar,
+        "Interactions with water as shared resource (Deutsch)"@de,
+        "Interactions with water as shared resource"@en,
+        "Interactions with water as shared resource (Español)"@es,
+        "Interactions with water as shared resource"@id,
+        "Interactions with water as shared resource (Italiano)"@it,
+        "Interactions with water as shared resource (日本語)"@ja,
+        "Interactions with water as shared resource (한국어)"@ko,
+        "Interactions with water as shared resource (Nederlands)"@nl,
+        "Interactions with water as shared resource (中文)"@zh ;
+    dc:identifier "GRI303-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Interactions with water as shared resource"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterPolicy ;
+    av-std:inDisclosure gri:DISC_GRI303_1 ;
+    av-std:inGRIStandard gri:GRI303_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+gri:GRI303_3 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WaterWithdrawalIndicator ;
+    rdfs:label "Water withdrawal"@ar,
+        "Water withdrawal (Deutsch)"@de,
+        "Water withdrawal"@en,
+        "Water withdrawal (Español)"@es,
+        "Water withdrawal"@id,
+        "Water withdrawal (Italiano)"@it,
+        "Water withdrawal (日本語)"@ja,
+        "Water withdrawal (한국어)"@ko,
+        "Water withdrawal (Nederlands)"@nl,
+        "Water withdrawal (中文)"@zh ;
+    dc:identifier "GRI303-3" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water withdrawal synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterWithdrawalTotal ;
+    av-std:inDisclosure gri:DISC_GRI303_3 ;
+    av-std:inGRIStandard gri:GRI303_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+gri:GRI303_4 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WaterDischargeIndicator ;
+    rdfs:label "Water discharge"@ar,
+        "Water discharge (Deutsch)"@de,
+        "Water discharge"@en,
+        "Water discharge (Español)"@es,
+        "Water discharge"@id,
+        "Water discharge (Italiano)"@it,
+        "Water discharge (日本語)"@ja,
+        "Water discharge (한국어)"@ko,
+        "Water discharge (Nederlands)"@nl,
+        "Water discharge (中文)"@zh ;
+    dc:identifier "GRI303-4" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water discharge synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterDischarge ;
+    av-std:inDisclosure gri:DISC_GRI303_4 ;
+    av-std:inGRIStandard gri:GRI303_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+gri:GRI303_5 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WaterConsumptionIndicator ;
+    rdfs:label "Water consumption"@ar,
+        "Water consumption (Deutsch)"@de,
+        "Water consumption"@en,
+        "Water consumption (Español)"@es,
+        "Water consumption"@id,
+        "Water consumption (Italiano)"@it,
+        "Water consumption (日本語)"@ja,
+        "Water consumption (한국어)"@ko,
+        "Water consumption (Nederlands)"@nl,
+        "Water consumption (中文)"@zh ;
+    dc:identifier "GRI303-5" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water consumption synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterConsumption ;
+    av-std:inDisclosure gri:DISC_GRI303_5 ;
+    av-std:inGRIStandard gri:GRI303_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+gri:GRI305_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:Scope1Indicator ;
+    rdfs:label "Direct Scope 1 GHG emissions"@ar,
+        "Direct Scope 1 GHG emissions (Deutsch)"@de,
+        "Direct Scope 1 GHG emissions"@en,
+        "Direct Scope 1 GHG emissions (Español)"@es,
+        "Direct Scope 1 GHG emissions"@id,
+        "Direct Scope 1 GHG emissions (Italiano)"@it,
+        "Direct Scope 1 GHG emissions (日本語)"@ja,
+        "Direct Scope 1 GHG emissions (한국어)"@ko,
+        "Direct Scope 1 GHG emissions (Nederlands)"@nl,
+        "Direct Scope 1 GHG emissions (中文)"@zh ;
+    dc:identifier "GRI305-1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Direct Scope 1 GHG emissions"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope1_Total ;
+    av-std:inDisclosure gri:DISC_GRI305_1 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI305_2 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:Scope2LocationBasedIndicator ;
+    rdfs:label "الطاقة indirect Scope 2 GHG emissions"@ar,
+        "Energy indirect Scope 2 GHG emissions (Deutsch)"@de,
+        "Energy indirect Scope 2 GHG emissions"@en,
+        "Energy indirect Scope 2 GHG emissions (Español)"@es,
+        "Energy indirect Scope 2 GHG emissions"@id,
+        "Energy indirect Scope 2 GHG emissions (Italiano)"@it,
+        "Energy indirect Scope 2 GHG emissions (日本語)"@ja,
+        "Energy indirect Scope 2 GHG emissions (한국어)"@ko,
+        "Energy indirect Scope 2 GHG emissions (Nederlands)"@nl,
+        "Energy indirect Scope 2 GHG emissions (中文)"@zh ;
+    dc:identifier "GRI305-2" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Energy indirect Scope 2 GHG emissions"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope2_LocationBased ;
+    av-std:inDisclosure gri:DISC_GRI305_2 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI305_3 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:Scope3Indicator ;
+    rdfs:label "Other indirect Scope 3 GHG emissions"@ar,
+        "Other indirect Scope 3 GHG emissions (Deutsch)"@de,
+        "Other indirect Scope 3 GHG emissions"@en,
+        "Other indirect Scope 3 GHG emissions (Español)"@es,
+        "Other indirect Scope 3 GHG emissions"@id,
+        "Other indirect Scope 3 GHG emissions (Italiano)"@it,
+        "Other indirect Scope 3 GHG emissions (日本語)"@ja,
+        "Other indirect Scope 3 GHG emissions (한국어)"@ko,
+        "Other indirect Scope 3 GHG emissions (Nederlands)"@nl,
+        "Other indirect Scope 3 GHG emissions (中文)"@zh ;
+    dc:identifier "GRI305-3" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Other indirect Scope 3 GHG emissions"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope3_Total ;
+    av-std:inDisclosure gri:DISC_GRI305_3 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI305_4 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:IntensityIndicator ;
+    rdfs:label "GHG emissions intensity"@ar,
+        "GHG emissions intensity (Deutsch)"@de,
+        "GHG emissions intensity"@en,
+        "GHG emissions intensity (Español)"@es,
+        "GHG emissions intensity"@id,
+        "GHG emissions intensity (Italiano)"@it,
+        "GHG emissions intensity (日本語)"@ja,
+        "GHG emissions intensity (한국어)"@ko,
+        "GHG emissions intensity (Nederlands)"@nl,
+        "GHG emissions intensity (中文)"@zh ;
+    dc:identifier "GRI305-4" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "GHG emissions intensity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_GHGIntensity ;
+    av-std:inDisclosure gri:DISC_GRI305_4 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI305_5 a owl:NamedIndividual,
+        av-std:GHGReductionTargetIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Reduction of GHG emissions"@ar,
+        "Reduction of GHG emissions (Deutsch)"@de,
+        "Reduction of GHG emissions"@en,
+        "Reduction of GHG emissions (Español)"@es,
+        "Reduction of GHG emissions"@id,
+        "Reduction of GHG emissions (Italiano)"@it,
+        "Reduction of GHG emissions (日本語)"@ja,
+        "Reduction of GHG emissions (한국어)"@ko,
+        "Reduction of GHG emissions (Nederlands)"@nl,
+        "Reduction of GHG emissions (中文)"@zh ;
+    dc:identifier "GRI305-5" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Reduction of GHG emissions"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_GHGReduction ;
+    av-std:inDisclosure gri:DISC_GRI305_5 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+gri:GRI305_7 a owl:NamedIndividual,
+        av-std:AirPollutantIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Nitrogen oxides SOx and other air emissions"@ar,
+        "Nitrogen oxides SOx and other air emissions (Deutsch)"@de,
+        "Nitrogen oxides SOx and other air emissions"@en,
+        "Nitrogen oxides SOx and other air emissions (Español)"@es,
+        "Nitrogen oxides SOx and other air emissions"@id,
+        "Nitrogen oxides SOx and other air emissions (Italiano)"@it,
+        "Nitrogen oxides SOx and other air emissions (日本語)"@ja,
+        "Nitrogen oxides SOx and other air emissions (한국어)"@ko,
+        "Nitrogen oxides SOx and other air emissions (Nederlands)"@nl,
+        "Nitrogen oxides SOx and other air emissions (中文)"@zh ;
+    dc:identifier "GRI305-7" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    rdfs:comment "Nitrogen oxides SOx and other air emissions"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_PollutionLoad ;
+    av-std:inDisclosure gri:DISC_GRI305_7 ;
+    av-std:inGRIStandard gri:GRI305_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+gri:GRI306_3 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WasteGenerationIndicator ;
+    rdfs:label "Waste generated"@ar,
+        "Waste generated (Deutsch)"@de,
+        "Waste generated"@en,
+        "Waste generated (Español)"@es,
+        "Waste generated"@id,
+        "Waste generated (Italiano)"@it,
+        "Waste generated (日本語)"@ja,
+        "Waste generated (한국어)"@ko,
+        "Waste generated (Nederlands)"@nl,
+        "Waste generated (中文)"@zh ;
+    dc:identifier "GRI306-3" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Waste generated synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WasteGenerated ;
+    av-std:inDisclosure gri:DISC_GRI306_3 ;
+    av-std:inGRIStandard gri:GRI306_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+gri:GRI306_4 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WasteDiversionIndicator ;
+    rdfs:label "Waste diverted from disposal"@ar,
+        "Waste diverted from disposal (Deutsch)"@de,
+        "Waste diverted from disposal"@en,
+        "Waste diverted from disposal (Español)"@es,
+        "Waste diverted from disposal"@id,
+        "Waste diverted from disposal (Italiano)"@it,
+        "Waste diverted from disposal (日本語)"@ja,
+        "Waste diverted from disposal (한국어)"@ko,
+        "Waste diverted from disposal (Nederlands)"@nl,
+        "Waste diverted from disposal (中文)"@zh ;
+    dc:identifier "GRI306-4" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Waste diverted from disposal synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WasteDiverted ;
+    av-std:inDisclosure gri:DISC_GRI306_4 ;
+    av-std:inGRIStandard gri:GRI306_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+gri:GRI306_5 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:WasteGenerationIndicator ;
+    rdfs:label "Waste directed to disposal"@ar,
+        "Waste directed to disposal (Deutsch)"@de,
+        "Waste directed to disposal"@en,
+        "Waste directed to disposal (Español)"@es,
+        "Waste directed to disposal"@id,
+        "Waste directed to disposal (Italiano)"@it,
+        "Waste directed to disposal (日本語)"@ja,
+        "Waste directed to disposal (한국어)"@ko,
+        "Waste directed to disposal (Nederlands)"@nl,
+        "Waste directed to disposal (中文)"@zh ;
+    dc:identifier "GRI306-5" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Waste directed to disposal synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WasteByDisposalMethod ;
+    av-std:inDisclosure gri:DISC_GRI306_5 ;
+    av-std:inGRIStandard gri:GRI306_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+gri:GRI3_1 a owl:NamedIndividual,
+        av-std:DoubleMaterialityIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Process to determine material topics"@ar,
+        "Process to determine material topics (Deutsch)"@de,
+        "Process to determine material topics"@en,
+        "Process to determine material topics (Español)"@es,
+        "Process to determine material topics"@id,
+        "Process to determine material topics (Italiano)"@it,
+        "Process to determine material topics (日本語)"@ja,
+        "Process to determine material topics (한국어)"@ko,
+        "Process to determine material topics (Nederlands)"@nl,
+        "Process to determine material topics (中文)"@zh ;
+    dc:identifier "GRI3-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Process to determine material topics"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_MaterialityProcess ;
+    av-std:inDisclosure gri:DISC_GRI3_1 ;
+    av-std:inGRIStandard gri:GRI3_Standard ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+gri:GRI401_1 a owl:NamedIndividual,
+        av-std:EmployeeTurnoverIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "New employee hires and turnover"@ar,
+        "New employee hires and turnover (Deutsch)"@de,
+        "New employee hires and turnover"@en,
+        "New employee hires and turnover (Español)"@es,
+        "New employee hires and turnover"@id,
+        "New employee hires and turnover (Italiano)"@it,
+        "New employee hires and turnover (日本語)"@ja,
+        "New employee hires and turnover (한국어)"@ko,
+        "New employee hires and turnover (Nederlands)"@nl,
+        "New employee hires and turnover (中文)"@zh ;
+    dc:identifier "GRI401-1" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "New employee hires and turnover"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EmployeeTurnover ;
+    av-std:inDisclosure gri:DISC_GRI401_1 ;
+    av-std:inGRIStandard gri:GRI401_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+gri:GRI402_1 a owl:NamedIndividual,
+        av-std:CollectiveBargainingIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Minimum notice periods for تشغيلي changes"@ar,
+        "Minimum notice periods for operational changes (Deutsch)"@de,
+        "Minimum notice periods for operational changes"@en,
+        "Minimum notice periods for operational changes (Español)"@es,
+        "Minimum notice periods for operational changes"@id,
+        "Minimum notice periods for operational changes (Italiano)"@it,
+        "Minimum notice periods for operational changes (日本語)"@ja,
+        "Minimum notice periods for operational changes (한국어)"@ko,
+        "Minimum notice periods for operational changes (Nederlands)"@nl,
+        "Minimum notice periods for operational changes (中文)"@zh ;
+    dc:identifier "GRI402-1" ;
+    qudt:hasQuantityKind qkind:Time ;
+    qudt:hasUnit unit:WK ;
+    rdfs:comment "Minimum notice periods for operational changes"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NoticePeriod ;
+    av-std:inDisclosure gri:DISC_GRI402_1 ;
+    av-std:inGRIStandard gri:GRI402_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+gri:GRI403_10 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:InjuryRateIndicator ;
+    rdfs:label "Work-related ill health"@ar,
+        "Work-related ill health (Deutsch)"@de,
+        "Work-related ill health"@en,
+        "Work-related ill health (Español)"@es,
+        "Work-related ill health"@id,
+        "Work-related ill health (Italiano)"@it,
+        "Work-related ill health (日本語)"@ja,
+        "Work-related ill health (한국어)"@ko,
+        "Work-related ill health (Nederlands)"@nl,
+        "Work-related ill health (中文)"@zh ;
+    dc:identifier "GRI403-10" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Work-related ill health"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_IllHealthRate ;
+    av-std:inDisclosure gri:DISC_GRI403_10 ;
+    av-std:inGRIStandard gri:GRI403_Standard ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+gri:GRI403_9 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:InjuryRateIndicator ;
+    rdfs:label "Work-related injuries"@ar,
+        "Work-related injuries (Deutsch)"@de,
+        "Work-related injuries"@en,
+        "Work-related injuries (Español)"@es,
+        "Work-related injuries"@id,
+        "Work-related injuries (Italiano)"@it,
+        "Work-related injuries (日本語)"@ja,
+        "Work-related injuries (한국어)"@ko,
+        "Work-related injuries (Nederlands)"@nl,
+        "Work-related injuries (中文)"@zh ;
+    dc:identifier "GRI403-9" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Work-related injuries synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TRIR ;
+    av-std:inDisclosure gri:DISC_GRI403_9 ;
+    av-std:inGRIStandard gri:GRI403_Standard ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+gri:GRI404_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:TrainingHoursIndicator ;
+    rdfs:label "Average hours of training per employee"@ar,
+        "Average hours of training per employee (Deutsch)"@de,
+        "Average hours of training per employee"@en,
+        "Average hours of training per employee (Español)"@es,
+        "Average hours of training per employee"@id,
+        "Average hours of training per employee (Italiano)"@it,
+        "Average hours of training per employee (日本語)"@ja,
+        "Average hours of training per employee (한국어)"@ko,
+        "Average hours of training per employee (Nederlands)"@nl,
+        "Average hours of training per employee (中文)"@zh ;
+    dc:identifier "GRI404-1" ;
+    qudt:hasQuantityKind qkind:Time ;
+    qudt:hasUnit unit:HR ;
+    rdfs:comment "Average hours of training per year per employee synchronized for Batch 6 competency queries and crosswalk usage."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TrainingHours ;
+    av-std:inDisclosure gri:DISC_GRI404_1 ;
+    av-std:inGRIStandard gri:GRI404_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+gri:GRI405_1 a owl:NamedIndividual,
+        av-std:DiversityIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Diversity of governance bodies and employees"@ar,
+        "Diversity of governance bodies and employees (Deutsch)"@de,
+        "Diversity of governance bodies and employees"@en,
+        "Diversity of governance bodies and employees (Español)"@es,
+        "Diversity of governance bodies and employees"@id,
+        "Diversity of governance bodies and employees (Italiano)"@it,
+        "Diversity of governance bodies and employees (日本語)"@ja,
+        "Diversity of governance bodies and employees (한국어)"@ko,
+        "Diversity of governance bodies and employees (Nederlands)"@nl,
+        "Diversity of governance bodies and employees (中文)"@zh ;
+    dc:identifier "GRI405-1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Diversity of governance bodies and employees"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_DiversityMetrics ;
+    av-std:inDisclosure gri:DISC_GRI405_1 ;
+    av-std:inGRIStandard gri:GRI405_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+gri:GRI405_2 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:GenderPayGapIndicator ;
+    rdfs:label "Ratio of basic salary women to men"@ar,
+        "Ratio of basic salary women to men (Deutsch)"@de,
+        "Ratio of basic salary women to men"@en,
+        "Ratio of basic salary women to men (Español)"@es,
+        "Ratio of basic salary women to men"@id,
+        "Ratio of basic salary women to men (Italiano)"@it,
+        "Ratio of basic salary women to men (日本語)"@ja,
+        "Ratio of basic salary women to men (한국어)"@ko,
+        "Ratio of basic salary women to men (Nederlands)"@nl,
+        "Ratio of basic salary women to men (中文)"@zh ;
+    dc:identifier "GRI405-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Ratio of basic salary women to men"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_GenderPayGap ;
+    av-std:inDisclosure gri:DISC_GRI405_2 ;
+    av-std:inGRIStandard gri:GRI405_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+gri:GRI406_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:HumanRightsIndicator ;
+    rdfs:label "Incidents of discrimination"@ar,
+        "Incidents of discrimination (Deutsch)"@de,
+        "Incidents of discrimination"@en,
+        "Incidents of discrimination (Español)"@es,
+        "Incidents of discrimination"@id,
+        "Incidents of discrimination (Italiano)"@it,
+        "Incidents of discrimination (日本語)"@ja,
+        "Incidents of discrimination (한국어)"@ko,
+        "Incidents of discrimination (Nederlands)"@nl,
+        "Incidents of discrimination (中文)"@zh ;
+    dc:identifier "GRI406-1" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Incidents of discrimination"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_DiscriminationIncidents ;
+    av-std:inDisclosure gri:DISC_GRI406_1 ;
+    av-std:inGRIStandard gri:GRI406_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+gri:GRI407_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:HumanRightsIndicator ;
+    rdfs:label "Operations with risks re freedom of association"@ar,
+        "Operations with risks re freedom of association (Deutsch)"@de,
+        "Operations with risks re freedom of association"@en,
+        "Operations with risks re freedom of association (Español)"@es,
+        "Operations with risks re freedom of association"@id,
+        "Operations with risks re freedom of association (Italiano)"@it,
+        "Operations with risks re freedom of association (日本語)"@ja,
+        "Operations with risks re freedom of association (한국어)"@ko,
+        "Operations with risks re freedom of association (Nederlands)"@nl,
+        "Operations with risks re freedom of association (中文)"@zh ;
+    dc:identifier "GRI407-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Operations with risks re freedom of association"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FreedomAssociationRisk ;
+    av-std:inDisclosure gri:DISC_GRI407_1 ;
+    av-std:inGRIStandard gri:GRI407_Standard ;
+    av-std:measuresCoreTopic av-core:HumanRights .
+
+gri:GRI408_1 a owl:NamedIndividual,
+        av-std:ChildLaborRiskIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Operations with significant risks of child labor"@ar,
+        "Operations with significant risks of child labor (Deutsch)"@de,
+        "Operations with significant risks of child labor"@en,
+        "Operations with significant risks of child labor (Español)"@es,
+        "Operations with significant risks of child labor"@id,
+        "Operations with significant risks of child labor (Italiano)"@it,
+        "Operations with significant risks of child labor (日本語)"@ja,
+        "Operations with significant risks of child labor (한국어)"@ko,
+        "Operations with significant risks of child labor (Nederlands)"@nl,
+        "Operations with significant risks of child labor (中文)"@zh ;
+    dc:identifier "GRI408-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Operations with significant risks of child labor"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ChildLaborRisk ;
+    av-std:inDisclosure gri:DISC_GRI408_1 ;
+    av-std:inGRIStandard gri:GRI408_Standard ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+gri:GRI409_1 a owl:NamedIndividual,
+        av-std:ForcedLaborRiskIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Operations with significant risks of forced labor"@ar,
+        "Operations with significant risks of forced labor (Deutsch)"@de,
+        "Operations with significant risks of forced labor"@en,
+        "Operations with significant risks of forced labor (Español)"@es,
+        "Operations with significant risks of forced labor"@id,
+        "Operations with significant risks of forced labor (Italiano)"@it,
+        "Operations with significant risks of forced labor (日本語)"@ja,
+        "Operations with significant risks of forced labor (한국어)"@ko,
+        "Operations with significant risks of forced labor (Nederlands)"@nl,
+        "Operations with significant risks of forced labor (中文)"@zh ;
+    dc:identifier "GRI409-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Operations with significant risks of forced labor"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ForcedLaborRisk ;
+    av-std:inDisclosure gri:DISC_GRI409_1 ;
+    av-std:inGRIStandard gri:GRI409_Standard ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+gri:GRI411_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:IndigenousPeoplesIndicator ;
+    rdfs:label "Incidents of violations involving rights of indigenous peoples"@ar,
+        "Incidents of violations involving rights of indigenous peoples (Deutsch)"@de,
+        "Incidents of violations involving rights of indigenous peoples"@en,
+        "Incidents of violations involving rights of indigenous peoples (Español)"@es,
+        "Incidents of violations involving rights of indigenous peoples"@id,
+        "Incidents of violations involving rights of indigenous peoples (Italiano)"@it,
+        "Incidents of violations involving rights of indigenous peoples (日本語)"@ja,
+        "Incidents of violations involving rights of indigenous peoples (한국어)"@ko,
+        "Incidents of violations involving rights of indigenous peoples (Nederlands)"@nl,
+        "Incidents of violations involving rights of indigenous peoples (中文)"@zh ;
+    dc:identifier "GRI411-1" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Incidents of violations involving rights of indigenous peoples"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_IndigenousRightsIncidents ;
+    av-std:inDisclosure gri:DISC_GRI411_1 ;
+    av-std:inGRIStandard gri:GRI411_Standard ;
+    av-std:measuresCoreTopic av-core:AffectedCommunities .
+
+gri:GRI413_1 a owl:NamedIndividual,
+        av-std:CommunityEngagementIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Operations with local community engagement"@ar,
+        "Operations with local community engagement (Deutsch)"@de,
+        "Operations with local community engagement"@en,
+        "Operations with local community engagement (Español)"@es,
+        "Operations with local community engagement"@id,
+        "Operations with local community engagement (Italiano)"@it,
+        "Operations with local community engagement (日本語)"@ja,
+        "Operations with local community engagement (한국어)"@ko,
+        "Operations with local community engagement (Nederlands)"@nl,
+        "Operations with local community engagement (中文)"@zh ;
+    dc:identifier "GRI413-1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Operations with local community engagement"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CommunityEngagement ;
+    av-std:inDisclosure gri:DISC_GRI413_1 ;
+    av-std:inGRIStandard gri:GRI413_Standard ;
+    av-std:measuresCoreTopic av-core:AffectedCommunities .
+
+gri:GRI416_1 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:ProductSafetyIndicator ;
+    rdfs:label "تقييم of health and safety impacts of products"@ar,
+        "Assessment of health and safety impacts of products (Deutsch)"@de,
+        "Assessment of health and safety impacts of products"@en,
+        "Assessment of health and safety impacts of products (Español)"@es,
+        "Assessment of health and safety impacts of products"@id,
+        "Assessment of health and safety impacts of products (Italiano)"@it,
+        "Assessment of health and safety impacts of products (日本語)"@ja,
+        "Assessment of health and safety impacts of products (한국어)"@ko,
+        "Assessment of health and safety impacts of products (Nederlands)"@nl,
+        "Assessment of health and safety impacts of products (中文)"@zh ;
+    dc:identifier "GRI416-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Assessment of health and safety impacts of products"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ProductSafetyAssessment ;
+    av-std:inDisclosure gri:DISC_GRI416_1 ;
+    av-std:inGRIStandard gri:GRI416_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+gri:GRI416_2 a owl:NamedIndividual,
+        av-std:GRIIndicator,
+        av-std:ProductSafetyIndicator ;
+    rdfs:label "Incidents of non-compliance product health"@ar,
+        "Incidents of non-compliance product health (Deutsch)"@de,
+        "Incidents of non-compliance product health"@en,
+        "Incidents of non-compliance product health (Español)"@es,
+        "Incidents of non-compliance product health"@id,
+        "Incidents of non-compliance product health (Italiano)"@it,
+        "Incidents of non-compliance product health (日本語)"@ja,
+        "Incidents of non-compliance product health (한국어)"@ko,
+        "Incidents of non-compliance product health (Nederlands)"@nl,
+        "Incidents of non-compliance product health (中文)"@zh ;
+    dc:identifier "GRI416-2" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Incidents of non-compliance product health"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ProductNonCompliance ;
+    av-std:inDisclosure gri:DISC_GRI416_2 ;
+    av-std:inGRIStandard gri:GRI416_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+gri:GRI418_1 a owl:NamedIndividual,
+        av-std:DataPrivacyIndicator,
+        av-std:GRIIndicator ;
+    rdfs:label "Substantiated complaints on البيانات privacy"@ar,
+        "Substantiated complaints on data privacy (Deutsch)"@de,
+        "Substantiated complaints on data privacy"@en,
+        "Substantiated complaints on data privacy (Español)"@es,
+        "Substantiated complaints on data privacy"@id,
+        "Substantiated complaints on data privacy (Italiano)"@it,
+        "Substantiated complaints on data privacy (日本語)"@ja,
+        "Substantiated complaints on data privacy (한국어)"@ko,
+        "Substantiated complaints on data privacy (Nederlands)"@nl,
+        "Substantiated complaints on data privacy (中文)"@zh ;
+    dc:identifier "GRI418-1" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Substantiated complaints on data privacy"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_DataPrivacyComplaints ;
+    av-std:inDisclosure gri:DISC_GRI418_1 ;
+    av-std:inGRIStandard gri:GRI418_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+gri:DISC_GRI205_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Communication and training on anti-corruption"@ar,
+        "Communication and training on anti-corruption (Deutsch)"@de,
+        "Communication and training on anti-corruption"@en,
+        "Communication and training on anti-corruption (Español)"@es,
+        "Communication and training on anti-corruption"@id,
+        "Communication and training on anti-corruption (Italiano)"@it,
+        "Communication and training on anti-corruption (日本語)"@ja,
+        "Communication and training on anti-corruption (한국어)"@ko,
+        "Communication and training on anti-corruption (Nederlands)"@nl,
+        "Communication and training on anti-corruption (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI205-2."@en ;
+    av-std:disclosureCode "GRI205-2" ;
+    av-std:disclosureTitle "Communication and training on anti-corruption" .
+
+gri:DISC_GRI205_3 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Confirmed incidents of corruption"@ar,
+        "Confirmed incidents of corruption (Deutsch)"@de,
+        "Confirmed incidents of corruption"@en,
+        "Confirmed incidents of corruption (Español)"@es,
+        "Confirmed incidents of corruption"@id,
+        "Confirmed incidents of corruption (Italiano)"@it,
+        "Confirmed incidents of corruption (日本語)"@ja,
+        "Confirmed incidents of corruption (한국어)"@ko,
+        "Confirmed incidents of corruption (Nederlands)"@nl,
+        "Confirmed incidents of corruption (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI205-3."@en ;
+    av-std:disclosureCode "GRI205-3" ;
+    av-std:disclosureTitle "Confirmed incidents of corruption" .
+
+gri:DISC_GRI207_4 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Country-by-country الإبلاغ tax"@ar,
+        "Country-by-country reporting tax (Deutsch)"@de,
+        "Country-by-country reporting tax"@en,
+        "Country-by-country reporting tax (Español)"@es,
+        "Country-by-country reporting tax"@id,
+        "Country-by-country reporting tax (Italiano)"@it,
+        "Country-by-country reporting tax (日本語)"@ja,
+        "Country-by-country reporting tax (한국어)"@ko,
+        "Country-by-country reporting tax (Nederlands)"@nl,
+        "Country-by-country reporting tax (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI207-4."@en ;
+    av-std:disclosureCode "GRI207-4" ;
+    av-std:disclosureTitle "Country-by-country reporting tax" .
+
+gri:DISC_GRI2_16 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Communication of critical concerns"@ar,
+        "Communication of critical concerns (Deutsch)"@de,
+        "Communication of critical concerns"@en,
+        "Communication of critical concerns (Español)"@es,
+        "Communication of critical concerns"@id,
+        "Communication of critical concerns (Italiano)"@it,
+        "Communication of critical concerns (日本語)"@ja,
+        "Communication of critical concerns (한국어)"@ko,
+        "Communication of critical concerns (Nederlands)"@nl,
+        "Communication of critical concerns (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-16."@en ;
+    av-std:disclosureCode "GRI2-16" ;
+    av-std:disclosureTitle "Communication of critical concerns" .
+
+gri:DISC_GRI2_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Entities included in الإبلاغ"@ar,
+        "Entities included in reporting (Deutsch)"@de,
+        "Entities included in reporting"@en,
+        "Entities included in reporting (Español)"@es,
+        "Entities included in reporting"@id,
+        "Entities included in reporting (Italiano)"@it,
+        "Entities included in reporting (日本語)"@ja,
+        "Entities included in reporting (한국어)"@ko,
+        "Entities included in reporting (Nederlands)"@nl,
+        "Entities included in reporting (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-2."@en ;
+    av-std:disclosureCode "GRI2-2" ;
+    av-std:disclosureTitle "Entities included in reporting" .
+
+gri:DISC_GRI2_6 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Activities قيمة chain and other business relationships"@ar,
+        "Activities value chain and other business relationships (Deutsch)"@de,
+        "Activities value chain and other business relationships"@en,
+        "Activities value chain and other business relationships (Español)"@es,
+        "Activities value chain and other business relationships"@id,
+        "Activities value chain and other business relationships (Italiano)"@it,
+        "Activities value chain and other business relationships (日本語)"@ja,
+        "Activities value chain and other business relationships (한국어)"@ko,
+        "Activities value chain and other business relationships (Nederlands)"@nl,
+        "Activities value chain and other business relationships (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-6."@en ;
+    av-std:disclosureCode "GRI2-6" ;
+    av-std:disclosureTitle "Activities value chain and other business relationships" .
+
+gri:DISC_GRI2_7 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Employees"@ar,
+        "Employees (Deutsch)"@de,
+        "Employees"@en,
+        "Employees (Español)"@es,
+        "Employees"@id,
+        "Employees (Italiano)"@it,
+        "Employees (日本語)"@ja,
+        "Employees (한국어)"@ko,
+        "Employees (Nederlands)"@nl,
+        "Employees (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-7."@en ;
+    av-std:disclosureCode "GRI2-7" ;
+    av-std:disclosureTitle "Employees" .
+
+gri:DISC_GRI2_8 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Workers who are not employees"@ar,
+        "Workers who are not employees (Deutsch)"@de,
+        "Workers who are not employees"@en,
+        "Workers who are not employees (Español)"@es,
+        "Workers who are not employees"@id,
+        "Workers who are not employees (Italiano)"@it,
+        "Workers who are not employees (日本語)"@ja,
+        "Workers who are not employees (한국어)"@ko,
+        "Workers who are not employees (Nederlands)"@nl,
+        "Workers who are not employees (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-8."@en ;
+    av-std:disclosureCode "GRI2-8" ;
+    av-std:disclosureTitle "Workers who are not employees" .
+
+gri:DISC_GRI2_9 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Governance structure and composition"@ar,
+        "Governance structure and composition (Deutsch)"@de,
+        "Governance structure and composition"@en,
+        "Governance structure and composition (Español)"@es,
+        "Governance structure and composition"@id,
+        "Governance structure and composition (Italiano)"@it,
+        "Governance structure and composition (日本語)"@ja,
+        "Governance structure and composition (한국어)"@ko,
+        "Governance structure and composition (Nederlands)"@nl,
+        "Governance structure and composition (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI2-9."@en ;
+    av-std:disclosureCode "GRI2-9" ;
+    av-std:disclosureTitle "Governance structure and composition" .
+
+gri:DISC_GRI301_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Materials used by weight or volume"@ar,
+        "Materials used by weight or volume (Deutsch)"@de,
+        "Materials used by weight or volume"@en,
+        "Materials used by weight or volume (Español)"@es,
+        "Materials used by weight or volume"@id,
+        "Materials used by weight or volume (Italiano)"@it,
+        "Materials used by weight or volume (日本語)"@ja,
+        "Materials used by weight or volume (한국어)"@ko,
+        "Materials used by weight or volume (Nederlands)"@nl,
+        "Materials used by weight or volume (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI301-1."@en ;
+    av-std:disclosureCode "GRI301-1" ;
+    av-std:disclosureTitle "Materials used by weight or volume" .
+
+gri:DISC_GRI301_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Recycled input materials used"@ar,
+        "Recycled input materials used (Deutsch)"@de,
+        "Recycled input materials used"@en,
+        "Recycled input materials used (Español)"@es,
+        "Recycled input materials used"@id,
+        "Recycled input materials used (Italiano)"@it,
+        "Recycled input materials used (日本語)"@ja,
+        "Recycled input materials used (한국어)"@ko,
+        "Recycled input materials used (Nederlands)"@nl,
+        "Recycled input materials used (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI301-2."@en ;
+    av-std:disclosureCode "GRI301-2" ;
+    av-std:disclosureTitle "Recycled input materials used" .
+
+gri:DISC_GRI302_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "الطاقة consumption within the مؤسسة"@ar,
+        "Energy consumption within the organization (Deutsch)"@de,
+        "Energy consumption within the organization"@en,
+        "Energy consumption within the organization (Español)"@es,
+        "Energy consumption within the organization"@id,
+        "Energy consumption within the organization (Italiano)"@it,
+        "Energy consumption within the organization (日本語)"@ja,
+        "Energy consumption within the organization (한국어)"@ko,
+        "Energy consumption within the organization (Nederlands)"@nl,
+        "Energy consumption within the organization (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI302-1."@en ;
+    av-std:disclosureCode "GRI302-1" ;
+    av-std:disclosureTitle "Energy consumption within the organization" .
+
+gri:DISC_GRI302_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "الطاقة consumption outside the مؤسسة"@ar,
+        "Energy consumption outside the organization (Deutsch)"@de,
+        "Energy consumption outside the organization"@en,
+        "Energy consumption outside the organization (Español)"@es,
+        "Energy consumption outside the organization"@id,
+        "Energy consumption outside the organization (Italiano)"@it,
+        "Energy consumption outside the organization (日本語)"@ja,
+        "Energy consumption outside the organization (한국어)"@ko,
+        "Energy consumption outside the organization (Nederlands)"@nl,
+        "Energy consumption outside the organization (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI302-2."@en ;
+    av-std:disclosureCode "GRI302-2" ;
+    av-std:disclosureTitle "Energy consumption outside the organization" .
+
+gri:DISC_GRI302_3 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "الطاقة intensity"@ar,
+        "Energy intensity (Deutsch)"@de,
+        "Energy intensity"@en,
+        "Energy intensity (Español)"@es,
+        "Energy intensity"@id,
+        "Energy intensity (Italiano)"@it,
+        "Energy intensity (日本語)"@ja,
+        "Energy intensity (한국어)"@ko,
+        "Energy intensity (Nederlands)"@nl,
+        "Energy intensity (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI302-3."@en ;
+    av-std:disclosureCode "GRI302-3" ;
+    av-std:disclosureTitle "Energy intensity" .
+
+gri:DISC_GRI302_4 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Reduction of الطاقة consumption"@ar,
+        "Reduction of energy consumption (Deutsch)"@de,
+        "Reduction of energy consumption"@en,
+        "Reduction of energy consumption (Español)"@es,
+        "Reduction of energy consumption"@id,
+        "Reduction of energy consumption (Italiano)"@it,
+        "Reduction of energy consumption (日本語)"@ja,
+        "Reduction of energy consumption (한국어)"@ko,
+        "Reduction of energy consumption (Nederlands)"@nl,
+        "Reduction of energy consumption (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI302-4."@en ;
+    av-std:disclosureCode "GRI302-4" ;
+    av-std:disclosureTitle "Reduction of energy consumption" .
+
+gri:DISC_GRI303_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Interactions with water as shared resource"@ar,
+        "Interactions with water as shared resource (Deutsch)"@de,
+        "Interactions with water as shared resource"@en,
+        "Interactions with water as shared resource (Español)"@es,
+        "Interactions with water as shared resource"@id,
+        "Interactions with water as shared resource (Italiano)"@it,
+        "Interactions with water as shared resource (日本語)"@ja,
+        "Interactions with water as shared resource (한국어)"@ko,
+        "Interactions with water as shared resource (Nederlands)"@nl,
+        "Interactions with water as shared resource (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI303-1."@en ;
+    av-std:disclosureCode "GRI303-1" ;
+    av-std:disclosureTitle "Interactions with water as shared resource" .
+
+gri:DISC_GRI303_3 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Water withdrawal"@ar,
+        "Water withdrawal (Deutsch)"@de,
+        "Water withdrawal"@en,
+        "Water withdrawal (Español)"@es,
+        "Water withdrawal"@id,
+        "Water withdrawal (Italiano)"@it,
+        "Water withdrawal (日本語)"@ja,
+        "Water withdrawal (한국어)"@ko,
+        "Water withdrawal (Nederlands)"@nl,
+        "Water withdrawal (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI303-3."@en ;
+    av-std:disclosureCode "GRI303-3" ;
+    av-std:disclosureTitle "Water withdrawal" .
+
+gri:DISC_GRI303_4 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Water discharge"@ar,
+        "Water discharge (Deutsch)"@de,
+        "Water discharge"@en,
+        "Water discharge (Español)"@es,
+        "Water discharge"@id,
+        "Water discharge (Italiano)"@it,
+        "Water discharge (日本語)"@ja,
+        "Water discharge (한국어)"@ko,
+        "Water discharge (Nederlands)"@nl,
+        "Water discharge (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI303-4."@en ;
+    av-std:disclosureCode "GRI303-4" ;
+    av-std:disclosureTitle "Water discharge" .
+
+gri:DISC_GRI303_5 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Water consumption"@ar,
+        "Water consumption (Deutsch)"@de,
+        "Water consumption"@en,
+        "Water consumption (Español)"@es,
+        "Water consumption"@id,
+        "Water consumption (Italiano)"@it,
+        "Water consumption (日本語)"@ja,
+        "Water consumption (한국어)"@ko,
+        "Water consumption (Nederlands)"@nl,
+        "Water consumption (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI303-5."@en ;
+    av-std:disclosureCode "GRI303-5" ;
+    av-std:disclosureTitle "Water consumption" .
+
+gri:DISC_GRI305_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Direct Scope 1 GHG emissions"@ar,
+        "Direct Scope 1 GHG emissions (Deutsch)"@de,
+        "Direct Scope 1 GHG emissions"@en,
+        "Direct Scope 1 GHG emissions (Español)"@es,
+        "Direct Scope 1 GHG emissions"@id,
+        "Direct Scope 1 GHG emissions (Italiano)"@it,
+        "Direct Scope 1 GHG emissions (日本語)"@ja,
+        "Direct Scope 1 GHG emissions (한국어)"@ko,
+        "Direct Scope 1 GHG emissions (Nederlands)"@nl,
+        "Direct Scope 1 GHG emissions (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-1."@en ;
+    av-std:disclosureCode "GRI305-1" ;
+    av-std:disclosureTitle "Direct Scope 1 GHG emissions" .
+
+gri:DISC_GRI305_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "الطاقة indirect Scope 2 GHG emissions"@ar,
+        "Energy indirect Scope 2 GHG emissions (Deutsch)"@de,
+        "Energy indirect Scope 2 GHG emissions"@en,
+        "Energy indirect Scope 2 GHG emissions (Español)"@es,
+        "Energy indirect Scope 2 GHG emissions"@id,
+        "Energy indirect Scope 2 GHG emissions (Italiano)"@it,
+        "Energy indirect Scope 2 GHG emissions (日本語)"@ja,
+        "Energy indirect Scope 2 GHG emissions (한국어)"@ko,
+        "Energy indirect Scope 2 GHG emissions (Nederlands)"@nl,
+        "Energy indirect Scope 2 GHG emissions (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-2."@en ;
+    av-std:disclosureCode "GRI305-2" ;
+    av-std:disclosureTitle "Energy indirect Scope 2 GHG emissions" .
+
+gri:DISC_GRI305_3 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Other indirect Scope 3 GHG emissions"@ar,
+        "Other indirect Scope 3 GHG emissions (Deutsch)"@de,
+        "Other indirect Scope 3 GHG emissions"@en,
+        "Other indirect Scope 3 GHG emissions (Español)"@es,
+        "Other indirect Scope 3 GHG emissions"@id,
+        "Other indirect Scope 3 GHG emissions (Italiano)"@it,
+        "Other indirect Scope 3 GHG emissions (日本語)"@ja,
+        "Other indirect Scope 3 GHG emissions (한국어)"@ko,
+        "Other indirect Scope 3 GHG emissions (Nederlands)"@nl,
+        "Other indirect Scope 3 GHG emissions (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-3."@en ;
+    av-std:disclosureCode "GRI305-3" ;
+    av-std:disclosureTitle "Other indirect Scope 3 GHG emissions" .
+
+gri:DISC_GRI305_4 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "GHG emissions intensity"@ar,
+        "GHG emissions intensity (Deutsch)"@de,
+        "GHG emissions intensity"@en,
+        "GHG emissions intensity (Español)"@es,
+        "GHG emissions intensity"@id,
+        "GHG emissions intensity (Italiano)"@it,
+        "GHG emissions intensity (日本語)"@ja,
+        "GHG emissions intensity (한국어)"@ko,
+        "GHG emissions intensity (Nederlands)"@nl,
+        "GHG emissions intensity (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-4."@en ;
+    av-std:disclosureCode "GRI305-4" ;
+    av-std:disclosureTitle "GHG emissions intensity" .
+
+gri:DISC_GRI305_5 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Reduction of GHG emissions"@ar,
+        "Reduction of GHG emissions (Deutsch)"@de,
+        "Reduction of GHG emissions"@en,
+        "Reduction of GHG emissions (Español)"@es,
+        "Reduction of GHG emissions"@id,
+        "Reduction of GHG emissions (Italiano)"@it,
+        "Reduction of GHG emissions (日本語)"@ja,
+        "Reduction of GHG emissions (한국어)"@ko,
+        "Reduction of GHG emissions (Nederlands)"@nl,
+        "Reduction of GHG emissions (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-5."@en ;
+    av-std:disclosureCode "GRI305-5" ;
+    av-std:disclosureTitle "Reduction of GHG emissions" .
+
+gri:DISC_GRI305_7 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Nitrogen oxides SOx and other air emissions"@ar,
+        "Nitrogen oxides SOx and other air emissions (Deutsch)"@de,
+        "Nitrogen oxides SOx and other air emissions"@en,
+        "Nitrogen oxides SOx and other air emissions (Español)"@es,
+        "Nitrogen oxides SOx and other air emissions"@id,
+        "Nitrogen oxides SOx and other air emissions (Italiano)"@it,
+        "Nitrogen oxides SOx and other air emissions (日本語)"@ja,
+        "Nitrogen oxides SOx and other air emissions (한국어)"@ko,
+        "Nitrogen oxides SOx and other air emissions (Nederlands)"@nl,
+        "Nitrogen oxides SOx and other air emissions (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI305-7."@en ;
+    av-std:disclosureCode "GRI305-7" ;
+    av-std:disclosureTitle "Nitrogen oxides SOx and other air emissions" .
+
+gri:DISC_GRI306_3 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Waste generated"@ar,
+        "Waste generated (Deutsch)"@de,
+        "Waste generated"@en,
+        "Waste generated (Español)"@es,
+        "Waste generated"@id,
+        "Waste generated (Italiano)"@it,
+        "Waste generated (日本語)"@ja,
+        "Waste generated (한국어)"@ko,
+        "Waste generated (Nederlands)"@nl,
+        "Waste generated (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI306-3."@en ;
+    av-std:disclosureCode "GRI306-3" ;
+    av-std:disclosureTitle "Waste generated" .
+
+gri:DISC_GRI306_4 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Waste diverted from disposal"@ar,
+        "Waste diverted from disposal (Deutsch)"@de,
+        "Waste diverted from disposal"@en,
+        "Waste diverted from disposal (Español)"@es,
+        "Waste diverted from disposal"@id,
+        "Waste diverted from disposal (Italiano)"@it,
+        "Waste diverted from disposal (日本語)"@ja,
+        "Waste diverted from disposal (한국어)"@ko,
+        "Waste diverted from disposal (Nederlands)"@nl,
+        "Waste diverted from disposal (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI306-4."@en ;
+    av-std:disclosureCode "GRI306-4" ;
+    av-std:disclosureTitle "Waste diverted from disposal" .
+
+gri:DISC_GRI306_5 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Waste directed to disposal"@ar,
+        "Waste directed to disposal (Deutsch)"@de,
+        "Waste directed to disposal"@en,
+        "Waste directed to disposal (Español)"@es,
+        "Waste directed to disposal"@id,
+        "Waste directed to disposal (Italiano)"@it,
+        "Waste directed to disposal (日本語)"@ja,
+        "Waste directed to disposal (한국어)"@ko,
+        "Waste directed to disposal (Nederlands)"@nl,
+        "Waste directed to disposal (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI306-5."@en ;
+    av-std:disclosureCode "GRI306-5" ;
+    av-std:disclosureTitle "Waste directed to disposal" .
+
+gri:DISC_GRI3_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Process to determine material topics"@ar,
+        "Process to determine material topics (Deutsch)"@de,
+        "Process to determine material topics"@en,
+        "Process to determine material topics (Español)"@es,
+        "Process to determine material topics"@id,
+        "Process to determine material topics (Italiano)"@it,
+        "Process to determine material topics (日本語)"@ja,
+        "Process to determine material topics (한국어)"@ko,
+        "Process to determine material topics (Nederlands)"@nl,
+        "Process to determine material topics (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI3-1."@en ;
+    av-std:disclosureCode "GRI3-1" ;
+    av-std:disclosureTitle "Process to determine material topics" .
+
+gri:DISC_GRI401_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "New employee hires and turnover"@ar,
+        "New employee hires and turnover (Deutsch)"@de,
+        "New employee hires and turnover"@en,
+        "New employee hires and turnover (Español)"@es,
+        "New employee hires and turnover"@id,
+        "New employee hires and turnover (Italiano)"@it,
+        "New employee hires and turnover (日本語)"@ja,
+        "New employee hires and turnover (한국어)"@ko,
+        "New employee hires and turnover (Nederlands)"@nl,
+        "New employee hires and turnover (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI401-1."@en ;
+    av-std:disclosureCode "GRI401-1" ;
+    av-std:disclosureTitle "New employee hires and turnover" .
+
+gri:DISC_GRI402_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Minimum notice periods for تشغيلي changes"@ar,
+        "Minimum notice periods for operational changes (Deutsch)"@de,
+        "Minimum notice periods for operational changes"@en,
+        "Minimum notice periods for operational changes (Español)"@es,
+        "Minimum notice periods for operational changes"@id,
+        "Minimum notice periods for operational changes (Italiano)"@it,
+        "Minimum notice periods for operational changes (日本語)"@ja,
+        "Minimum notice periods for operational changes (한국어)"@ko,
+        "Minimum notice periods for operational changes (Nederlands)"@nl,
+        "Minimum notice periods for operational changes (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI402-1."@en ;
+    av-std:disclosureCode "GRI402-1" ;
+    av-std:disclosureTitle "Minimum notice periods for operational changes" .
+
+gri:DISC_GRI403_10 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Work-related ill health"@ar,
+        "Work-related ill health (Deutsch)"@de,
+        "Work-related ill health"@en,
+        "Work-related ill health (Español)"@es,
+        "Work-related ill health"@id,
+        "Work-related ill health (Italiano)"@it,
+        "Work-related ill health (日本語)"@ja,
+        "Work-related ill health (한국어)"@ko,
+        "Work-related ill health (Nederlands)"@nl,
+        "Work-related ill health (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI403-10."@en ;
+    av-std:disclosureCode "GRI403-10" ;
+    av-std:disclosureTitle "Work-related ill health" .
+
+gri:DISC_GRI403_9 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Work-related injuries"@ar,
+        "Work-related injuries (Deutsch)"@de,
+        "Work-related injuries"@en,
+        "Work-related injuries (Español)"@es,
+        "Work-related injuries"@id,
+        "Work-related injuries (Italiano)"@it,
+        "Work-related injuries (日本語)"@ja,
+        "Work-related injuries (한국어)"@ko,
+        "Work-related injuries (Nederlands)"@nl,
+        "Work-related injuries (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI403-9."@en ;
+    av-std:disclosureCode "GRI403-9" ;
+    av-std:disclosureTitle "Work-related injuries" .
+
+gri:DISC_GRI404_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Average hours of training per employee"@ar,
+        "Average hours of training per employee (Deutsch)"@de,
+        "Average hours of training per employee"@en,
+        "Average hours of training per employee (Español)"@es,
+        "Average hours of training per employee"@id,
+        "Average hours of training per employee (Italiano)"@it,
+        "Average hours of training per employee (日本語)"@ja,
+        "Average hours of training per employee (한국어)"@ko,
+        "Average hours of training per employee (Nederlands)"@nl,
+        "Average hours of training per employee (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI404-1."@en ;
+    av-std:disclosureCode "GRI404-1" ;
+    av-std:disclosureTitle "Average hours of training per employee" .
+
+gri:DISC_GRI405_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Diversity of governance bodies and employees"@ar,
+        "Diversity of governance bodies and employees (Deutsch)"@de,
+        "Diversity of governance bodies and employees"@en,
+        "Diversity of governance bodies and employees (Español)"@es,
+        "Diversity of governance bodies and employees"@id,
+        "Diversity of governance bodies and employees (Italiano)"@it,
+        "Diversity of governance bodies and employees (日本語)"@ja,
+        "Diversity of governance bodies and employees (한국어)"@ko,
+        "Diversity of governance bodies and employees (Nederlands)"@nl,
+        "Diversity of governance bodies and employees (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI405-1."@en ;
+    av-std:disclosureCode "GRI405-1" ;
+    av-std:disclosureTitle "Diversity of governance bodies and employees" .
+
+gri:DISC_GRI405_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Ratio of basic salary women to men"@ar,
+        "Ratio of basic salary women to men (Deutsch)"@de,
+        "Ratio of basic salary women to men"@en,
+        "Ratio of basic salary women to men (Español)"@es,
+        "Ratio of basic salary women to men"@id,
+        "Ratio of basic salary women to men (Italiano)"@it,
+        "Ratio of basic salary women to men (日本語)"@ja,
+        "Ratio of basic salary women to men (한국어)"@ko,
+        "Ratio of basic salary women to men (Nederlands)"@nl,
+        "Ratio of basic salary women to men (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI405-2."@en ;
+    av-std:disclosureCode "GRI405-2" ;
+    av-std:disclosureTitle "Ratio of basic salary women to men" .
+
+gri:DISC_GRI406_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Incidents of discrimination"@ar,
+        "Incidents of discrimination (Deutsch)"@de,
+        "Incidents of discrimination"@en,
+        "Incidents of discrimination (Español)"@es,
+        "Incidents of discrimination"@id,
+        "Incidents of discrimination (Italiano)"@it,
+        "Incidents of discrimination (日本語)"@ja,
+        "Incidents of discrimination (한국어)"@ko,
+        "Incidents of discrimination (Nederlands)"@nl,
+        "Incidents of discrimination (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI406-1."@en ;
+    av-std:disclosureCode "GRI406-1" ;
+    av-std:disclosureTitle "Incidents of discrimination" .
+
+gri:DISC_GRI407_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Operations with risks re freedom of association"@ar,
+        "Operations with risks re freedom of association (Deutsch)"@de,
+        "Operations with risks re freedom of association"@en,
+        "Operations with risks re freedom of association (Español)"@es,
+        "Operations with risks re freedom of association"@id,
+        "Operations with risks re freedom of association (Italiano)"@it,
+        "Operations with risks re freedom of association (日本語)"@ja,
+        "Operations with risks re freedom of association (한국어)"@ko,
+        "Operations with risks re freedom of association (Nederlands)"@nl,
+        "Operations with risks re freedom of association (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI407-1."@en ;
+    av-std:disclosureCode "GRI407-1" ;
+    av-std:disclosureTitle "Operations with risks re freedom of association" .
+
+gri:DISC_GRI408_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Operations with significant risks of child labor"@ar,
+        "Operations with significant risks of child labor (Deutsch)"@de,
+        "Operations with significant risks of child labor"@en,
+        "Operations with significant risks of child labor (Español)"@es,
+        "Operations with significant risks of child labor"@id,
+        "Operations with significant risks of child labor (Italiano)"@it,
+        "Operations with significant risks of child labor (日本語)"@ja,
+        "Operations with significant risks of child labor (한국어)"@ko,
+        "Operations with significant risks of child labor (Nederlands)"@nl,
+        "Operations with significant risks of child labor (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI408-1."@en ;
+    av-std:disclosureCode "GRI408-1" ;
+    av-std:disclosureTitle "Operations with significant risks of child labor" .
+
+gri:DISC_GRI409_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Operations with significant risks of forced labor"@ar,
+        "Operations with significant risks of forced labor (Deutsch)"@de,
+        "Operations with significant risks of forced labor"@en,
+        "Operations with significant risks of forced labor (Español)"@es,
+        "Operations with significant risks of forced labor"@id,
+        "Operations with significant risks of forced labor (Italiano)"@it,
+        "Operations with significant risks of forced labor (日本語)"@ja,
+        "Operations with significant risks of forced labor (한국어)"@ko,
+        "Operations with significant risks of forced labor (Nederlands)"@nl,
+        "Operations with significant risks of forced labor (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI409-1."@en ;
+    av-std:disclosureCode "GRI409-1" ;
+    av-std:disclosureTitle "Operations with significant risks of forced labor" .
+
+gri:DISC_GRI411_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Incidents of violations involving rights of indigenous peoples"@ar,
+        "Incidents of violations involving rights of indigenous peoples (Deutsch)"@de,
+        "Incidents of violations involving rights of indigenous peoples"@en,
+        "Incidents of violations involving rights of indigenous peoples (Español)"@es,
+        "Incidents of violations involving rights of indigenous peoples"@id,
+        "Incidents of violations involving rights of indigenous peoples (Italiano)"@it,
+        "Incidents of violations involving rights of indigenous peoples (日本語)"@ja,
+        "Incidents of violations involving rights of indigenous peoples (한국어)"@ko,
+        "Incidents of violations involving rights of indigenous peoples (Nederlands)"@nl,
+        "Incidents of violations involving rights of indigenous peoples (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI411-1."@en ;
+    av-std:disclosureCode "GRI411-1" ;
+    av-std:disclosureTitle "Incidents of violations involving rights of indigenous peoples" .
+
+gri:DISC_GRI413_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Operations with local community engagement"@ar,
+        "Operations with local community engagement (Deutsch)"@de,
+        "Operations with local community engagement"@en,
+        "Operations with local community engagement (Español)"@es,
+        "Operations with local community engagement"@id,
+        "Operations with local community engagement (Italiano)"@it,
+        "Operations with local community engagement (日本語)"@ja,
+        "Operations with local community engagement (한국어)"@ko,
+        "Operations with local community engagement (Nederlands)"@nl,
+        "Operations with local community engagement (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI413-1."@en ;
+    av-std:disclosureCode "GRI413-1" ;
+    av-std:disclosureTitle "Operations with local community engagement" .
+
+gri:DISC_GRI416_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "تقييم of health and safety impacts of products"@ar,
+        "Assessment of health and safety impacts of products (Deutsch)"@de,
+        "Assessment of health and safety impacts of products"@en,
+        "Assessment of health and safety impacts of products (Español)"@es,
+        "Assessment of health and safety impacts of products"@id,
+        "Assessment of health and safety impacts of products (Italiano)"@it,
+        "Assessment of health and safety impacts of products (日本語)"@ja,
+        "Assessment of health and safety impacts of products (한국어)"@ko,
+        "Assessment of health and safety impacts of products (Nederlands)"@nl,
+        "Assessment of health and safety impacts of products (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI416-1."@en ;
+    av-std:disclosureCode "GRI416-1" ;
+    av-std:disclosureTitle "Assessment of health and safety impacts of products" .
+
+gri:DISC_GRI416_2 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Incidents of non-compliance product health"@ar,
+        "Incidents of non-compliance product health (Deutsch)"@de,
+        "Incidents of non-compliance product health"@en,
+        "Incidents of non-compliance product health (Español)"@es,
+        "Incidents of non-compliance product health"@id,
+        "Incidents of non-compliance product health (Italiano)"@it,
+        "Incidents of non-compliance product health (日本語)"@ja,
+        "Incidents of non-compliance product health (한국어)"@ko,
+        "Incidents of non-compliance product health (Nederlands)"@nl,
+        "Incidents of non-compliance product health (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI416-2."@en ;
+    av-std:disclosureCode "GRI416-2" ;
+    av-std:disclosureTitle "Incidents of non-compliance product health" .
+
+gri:DISC_GRI418_1 a owl:NamedIndividual,
+        av-std:GRIDisclosure ;
+    rdfs:label "Substantiated complaints on البيانات privacy"@ar,
+        "Substantiated complaints on data privacy (Deutsch)"@de,
+        "Substantiated complaints on data privacy"@en,
+        "Substantiated complaints on data privacy (Español)"@es,
+        "Substantiated complaints on data privacy"@id,
+        "Substantiated complaints on data privacy (Italiano)"@it,
+        "Substantiated complaints on data privacy (日本語)"@ja,
+        "Substantiated complaints on data privacy (한국어)"@ko,
+        "Substantiated complaints on data privacy (Nederlands)"@nl,
+        "Substantiated complaints on data privacy (中文)"@zh ;
+    rdfs:comment "GRI disclosure GRI418-1."@en ;
+    av-std:disclosureCode "GRI418-1" ;
+    av-std:disclosureTitle "Substantiated complaints on data privacy" .
+
+gri:GRI207_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 207 Tax"@ar,
+        "GRI 207 Tax (Deutsch)"@de,
+        "GRI 207 Tax"@en,
+        "GRI 207 Tax (Español)"@es,
+        "GRI 207 Tax"@id,
+        "GRI 207 Tax (Italiano)"@it,
+        "GRI 207 Tax (日本語)"@ja,
+        "GRI 207 Tax (한국어)"@ko,
+        "GRI 207 Tax (Nederlands)"@nl,
+        "GRI 207 Tax (中文)"@zh ;
+    dc:identifier "GRI207" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI207" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI3_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI Universal Standard 3 Material Topics"@ar,
+        "GRI Universal Standard 3 Material Topics (Deutsch)"@de,
+        "GRI Universal Standard 3 Material Topics"@en,
+        "GRI Universal Standard 3 Material Topics (Español)"@es,
+        "GRI Universal Standard 3 Material Topics"@id,
+        "GRI Universal Standard 3 Material Topics (Italiano)"@it,
+        "GRI Universal Standard 3 Material Topics (日本語)"@ja,
+        "GRI Universal Standard 3 Material Topics (한국어)"@ko,
+        "GRI Universal Standard 3 Material Topics (Nederlands)"@nl,
+        "GRI Universal Standard 3 Material Topics (中文)"@zh ;
+    dc:identifier "GRI3" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI3" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI401_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 401 Employment"@ar,
+        "GRI 401 Employment (Deutsch)"@de,
+        "GRI 401 Employment"@en,
+        "GRI 401 Employment (Español)"@es,
+        "GRI 401 Employment"@id,
+        "GRI 401 Employment (Italiano)"@it,
+        "GRI 401 Employment (日本語)"@ja,
+        "GRI 401 Employment (한국어)"@ko,
+        "GRI 401 Employment (Nederlands)"@nl,
+        "GRI 401 Employment (中文)"@zh ;
+    dc:identifier "GRI401" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI401" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI402_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 402 Labor Management Relations"@ar,
+        "GRI 402 Labor Management Relations (Deutsch)"@de,
+        "GRI 402 Labor Management Relations"@en,
+        "GRI 402 Labor Management Relations (Español)"@es,
+        "GRI 402 Labor Management Relations"@id,
+        "GRI 402 Labor Management Relations (Italiano)"@it,
+        "GRI 402 Labor Management Relations (日本語)"@ja,
+        "GRI 402 Labor Management Relations (한국어)"@ko,
+        "GRI 402 Labor Management Relations (Nederlands)"@nl,
+        "GRI 402 Labor Management Relations (中文)"@zh ;
+    dc:identifier "GRI402" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI402" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI404_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 404 Training and Education"@ar,
+        "GRI 404 Training and Education (Deutsch)"@de,
+        "GRI 404 Training and Education"@en,
+        "GRI 404 Training and Education (Español)"@es,
+        "GRI 404 Training and Education"@id,
+        "GRI 404 Training and Education (Italiano)"@it,
+        "GRI 404 Training and Education (日本語)"@ja,
+        "GRI 404 Training and Education (한국어)"@ko,
+        "GRI 404 Training and Education (Nederlands)"@nl,
+        "GRI 404 Training and Education (中文)"@zh ;
+    dc:identifier "GRI404" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI404" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI406_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 406 Non-discrimination"@ar,
+        "GRI 406 Non-discrimination (Deutsch)"@de,
+        "GRI 406 Non-discrimination"@en,
+        "GRI 406 Non-discrimination (Español)"@es,
+        "GRI 406 Non-discrimination"@id,
+        "GRI 406 Non-discrimination (Italiano)"@it,
+        "GRI 406 Non-discrimination (日本語)"@ja,
+        "GRI 406 Non-discrimination (한국어)"@ko,
+        "GRI 406 Non-discrimination (Nederlands)"@nl,
+        "GRI 406 Non-discrimination (中文)"@zh ;
+    dc:identifier "GRI406" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI406" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI407_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 407 Freedom of Association and Collective Bargaining"@ar,
+        "GRI 407 Freedom of Association and Collective Bargaining (Deutsch)"@de,
+        "GRI 407 Freedom of Association and Collective Bargaining"@en,
+        "GRI 407 Freedom of Association and Collective Bargaining (Español)"@es,
+        "GRI 407 Freedom of Association and Collective Bargaining"@id,
+        "GRI 407 Freedom of Association and Collective Bargaining (Italiano)"@it,
+        "GRI 407 Freedom of Association and Collective Bargaining (日本語)"@ja,
+        "GRI 407 Freedom of Association and Collective Bargaining (한국어)"@ko,
+        "GRI 407 Freedom of Association and Collective Bargaining (Nederlands)"@nl,
+        "GRI 407 Freedom of Association and Collective Bargaining (中文)"@zh ;
+    dc:identifier "GRI407" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI407" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI408_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 408 Child Labor"@ar,
+        "GRI 408 Child Labor (Deutsch)"@de,
+        "GRI 408 Child Labor"@en,
+        "GRI 408 Child Labor (Español)"@es,
+        "GRI 408 Child Labor"@id,
+        "GRI 408 Child Labor (Italiano)"@it,
+        "GRI 408 Child Labor (日本語)"@ja,
+        "GRI 408 Child Labor (한국어)"@ko,
+        "GRI 408 Child Labor (Nederlands)"@nl,
+        "GRI 408 Child Labor (中文)"@zh ;
+    dc:identifier "GRI408" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI408" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI409_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 409 Forced or Compulsory Labor"@ar,
+        "GRI 409 Forced or Compulsory Labor (Deutsch)"@de,
+        "GRI 409 Forced or Compulsory Labor"@en,
+        "GRI 409 Forced or Compulsory Labor (Español)"@es,
+        "GRI 409 Forced or Compulsory Labor"@id,
+        "GRI 409 Forced or Compulsory Labor (Italiano)"@it,
+        "GRI 409 Forced or Compulsory Labor (日本語)"@ja,
+        "GRI 409 Forced or Compulsory Labor (한국어)"@ko,
+        "GRI 409 Forced or Compulsory Labor (Nederlands)"@nl,
+        "GRI 409 Forced or Compulsory Labor (中文)"@zh ;
+    dc:identifier "GRI409" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI409" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI411_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 411 Rights of Indigenous Peoples"@ar,
+        "GRI 411 Rights of Indigenous Peoples (Deutsch)"@de,
+        "GRI 411 Rights of Indigenous Peoples"@en,
+        "GRI 411 Rights of Indigenous Peoples (Español)"@es,
+        "GRI 411 Rights of Indigenous Peoples"@id,
+        "GRI 411 Rights of Indigenous Peoples (Italiano)"@it,
+        "GRI 411 Rights of Indigenous Peoples (日本語)"@ja,
+        "GRI 411 Rights of Indigenous Peoples (한국어)"@ko,
+        "GRI 411 Rights of Indigenous Peoples (Nederlands)"@nl,
+        "GRI 411 Rights of Indigenous Peoples (中文)"@zh ;
+    dc:identifier "GRI411" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI411" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI413_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 413 Local Communities"@ar,
+        "GRI 413 Local Communities (Deutsch)"@de,
+        "GRI 413 Local Communities"@en,
+        "GRI 413 Local Communities (Español)"@es,
+        "GRI 413 Local Communities"@id,
+        "GRI 413 Local Communities (Italiano)"@it,
+        "GRI 413 Local Communities (日本語)"@ja,
+        "GRI 413 Local Communities (한국어)"@ko,
+        "GRI 413 Local Communities (Nederlands)"@nl,
+        "GRI 413 Local Communities (中文)"@zh ;
+    dc:identifier "GRI413" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI413" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI418_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 418 Customer Privacy"@ar,
+        "GRI 418 Customer Privacy (Deutsch)"@de,
+        "GRI 418 Customer Privacy"@en,
+        "GRI 418 Customer Privacy (Español)"@es,
+        "GRI 418 Customer Privacy"@id,
+        "GRI 418 Customer Privacy (Italiano)"@it,
+        "GRI 418 Customer Privacy (日本語)"@ja,
+        "GRI 418 Customer Privacy (한국어)"@ko,
+        "GRI 418 Customer Privacy (Nederlands)"@nl,
+        "GRI 418 Customer Privacy (中文)"@zh ;
+    dc:identifier "GRI418" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI418" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI205_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 205 Anti-corruption"@ar,
+        "GRI 205 Anti-corruption (Deutsch)"@de,
+        "GRI 205 Anti-corruption"@en,
+        "GRI 205 Anti-corruption (Español)"@es,
+        "GRI 205 Anti-corruption"@id,
+        "GRI 205 Anti-corruption (Italiano)"@it,
+        "GRI 205 Anti-corruption (日本語)"@ja,
+        "GRI 205 Anti-corruption (한국어)"@ko,
+        "GRI 205 Anti-corruption (Nederlands)"@nl,
+        "GRI 205 Anti-corruption (中文)"@zh ;
+    dc:identifier "GRI205" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI205" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI301_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 301 Materials"@ar,
+        "GRI 301 Materials (Deutsch)"@de,
+        "GRI 301 Materials"@en,
+        "GRI 301 Materials (Español)"@es,
+        "GRI 301 Materials"@id,
+        "GRI 301 Materials (Italiano)"@it,
+        "GRI 301 Materials (日本語)"@ja,
+        "GRI 301 Materials (한국어)"@ko,
+        "GRI 301 Materials (Nederlands)"@nl,
+        "GRI 301 Materials (中文)"@zh ;
+    dc:identifier "GRI301" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI301" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI403_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 403 Occupational Health and Safety"@ar,
+        "GRI 403 Occupational Health and Safety (Deutsch)"@de,
+        "GRI 403 Occupational Health and Safety"@en,
+        "GRI 403 Occupational Health and Safety (Español)"@es,
+        "GRI 403 Occupational Health and Safety"@id,
+        "GRI 403 Occupational Health and Safety (Italiano)"@it,
+        "GRI 403 Occupational Health and Safety (日本語)"@ja,
+        "GRI 403 Occupational Health and Safety (한국어)"@ko,
+        "GRI 403 Occupational Health and Safety (Nederlands)"@nl,
+        "GRI 403 Occupational Health and Safety (中文)"@zh ;
+    dc:identifier "GRI403" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI403" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI405_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 405 Diversity and Equal Opportunity"@ar,
+        "GRI 405 Diversity and Equal Opportunity (Deutsch)"@de,
+        "GRI 405 Diversity and Equal Opportunity"@en,
+        "GRI 405 Diversity and Equal Opportunity (Español)"@es,
+        "GRI 405 Diversity and Equal Opportunity"@id,
+        "GRI 405 Diversity and Equal Opportunity (Italiano)"@it,
+        "GRI 405 Diversity and Equal Opportunity (日本語)"@ja,
+        "GRI 405 Diversity and Equal Opportunity (한국어)"@ko,
+        "GRI 405 Diversity and Equal Opportunity (Nederlands)"@nl,
+        "GRI 405 Diversity and Equal Opportunity (中文)"@zh ;
+    dc:identifier "GRI405" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI405" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI416_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 416 Customer Health and Safety"@ar,
+        "GRI 416 Customer Health and Safety (Deutsch)"@de,
+        "GRI 416 Customer Health and Safety"@en,
+        "GRI 416 Customer Health and Safety (Español)"@es,
+        "GRI 416 Customer Health and Safety"@id,
+        "GRI 416 Customer Health and Safety (Italiano)"@it,
+        "GRI 416 Customer Health and Safety (日本語)"@ja,
+        "GRI 416 Customer Health and Safety (한국어)"@ko,
+        "GRI 416 Customer Health and Safety (Nederlands)"@nl,
+        "GRI 416 Customer Health and Safety (中文)"@zh ;
+    dc:identifier "GRI416" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI416" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI306_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 306 Waste"@ar,
+        "GRI 306 Waste (Deutsch)"@de,
+        "GRI 306 Waste"@en,
+        "GRI 306 Waste (Español)"@es,
+        "GRI 306 Waste"@id,
+        "GRI 306 Waste (Italiano)"@it,
+        "GRI 306 Waste (日本語)"@ja,
+        "GRI 306 Waste (한국어)"@ko,
+        "GRI 306 Waste (Nederlands)"@nl,
+        "GRI 306 Waste (中文)"@zh ;
+    dc:identifier "GRI306" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI306" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI302_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 302 الطاقة"@ar,
+        "GRI 302 Energy (Deutsch)"@de,
+        "GRI 302 Energy"@en,
+        "GRI 302 Energy (Español)"@es,
+        "GRI 302 Energy"@id,
+        "GRI 302 Energy (Italiano)"@it,
+        "GRI 302 Energy (日本語)"@ja,
+        "GRI 302 Energy (한국어)"@ko,
+        "GRI 302 Energy (Nederlands)"@nl,
+        "GRI 302 Energy (中文)"@zh ;
+    dc:identifier "GRI302" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI302" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI303_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 303 Water and Effluents"@ar,
+        "GRI 303 Water and Effluents (Deutsch)"@de,
+        "GRI 303 Water and Effluents"@en,
+        "GRI 303 Water and Effluents (Español)"@es,
+        "GRI 303 Water and Effluents"@id,
+        "GRI 303 Water and Effluents (Italiano)"@it,
+        "GRI 303 Water and Effluents (日本語)"@ja,
+        "GRI 303 Water and Effluents (한국어)"@ko,
+        "GRI 303 Water and Effluents (Nederlands)"@nl,
+        "GRI 303 Water and Effluents (中文)"@zh ;
+    dc:identifier "GRI303" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI303" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI2_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI Universal Standard 2 General Disclosures"@ar,
+        "GRI Universal Standard 2 General Disclosures (Deutsch)"@de,
+        "GRI Universal Standard 2 General Disclosures"@en,
+        "GRI Universal Standard 2 General Disclosures (Español)"@es,
+        "GRI Universal Standard 2 General Disclosures"@id,
+        "GRI Universal Standard 2 General Disclosures (Italiano)"@it,
+        "GRI Universal Standard 2 General Disclosures (日本語)"@ja,
+        "GRI Universal Standard 2 General Disclosures (한국어)"@ko,
+        "GRI Universal Standard 2 General Disclosures (Nederlands)"@nl,
+        "GRI Universal Standard 2 General Disclosures (中文)"@zh ;
+    dc:identifier "GRI2" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI2" ;
+    av-core:standardVersion "2021" .
+
+gri:GRI305_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "GRI 305 Emissions"@ar,
+        "GRI 305 Emissions (Deutsch)"@de,
+        "GRI 305 Emissions"@en,
+        "GRI 305 Emissions (Español)"@es,
+        "GRI 305 Emissions"@id,
+        "GRI 305 Emissions (Italiano)"@it,
+        "GRI 305 Emissions (日本語)"@ja,
+        "GRI 305 Emissions (한국어)"@ko,
+        "GRI 305 Emissions (Nederlands)"@nl,
+        "GRI 305 Emissions (中文)"@zh ;
+    dc:identifier "GRI305" ;
+    av-core:isPartOfFramework av-core:GRIFramework ;
+    av-core:standardCode "GRI305" ;
+    av-core:standardVersion "2021" .
+

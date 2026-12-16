@@ -1,0 +1,5 @@
+PREFIX av-rpt: <https://annasvijaya.com/ontology/reporting#>
+SELECT ?value ?num WHERE {
+  ?value av-rpt:numericValue ?num .
+  FILTER(?num < 0)
+}

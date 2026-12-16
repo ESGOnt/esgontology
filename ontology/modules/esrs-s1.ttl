@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://annasvijaya.com/ontology/modules/esrs-s1> a owl:Ontology ;
+    rdfs:label "ESGOnt esrs-s1 module"@en ;
+    dcterms:description "Module placeholder for esrs-s1; specializes core concepts. To be expanded."@en ;
+    owl:imports <https://annasvijaya.com/ontology/core> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/modules/esrs-s1/0.1.0> .

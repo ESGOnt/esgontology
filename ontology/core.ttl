@@ -1,0 +1,1736 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://annasvijaya.com/ontology/core> a owl:Ontology ;
+    rdfs:label "AV ESG Core Ontology"@ar,
+        "AV ESG Core Ontology"@de,
+        "AV ESG Core Ontology"@en,
+        "AV ESG Core Ontology"@es,
+        "AV ESG Core Ontology"@id,
+        "AV ESG Core Ontology"@it,
+        "AV ESG Core Ontology"@ja,
+        "AV ESG Core Ontology"@ko,
+        "AV ESG Core Ontology"@nl,
+        "AV ESG Core Ontology"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Defines shared ESG entities including organizations, tenant profiles, dimensions, topics, frameworks, sector seeds, graph registry support classes, and measurement foundations. Designed as the base module for all other AV ESG ontology modules."@en,
+        "Patched for schema-reference-shape synchronization with Batch 4 reference data, Batch 5 SHACL overlays, and Batch 6 tenant demo files."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:title "AV ESG Core Ontology"@en ;
+    vann:preferredNamespacePrefix "av-core" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/ontology/core#" ;
+    rdfs:comment "Foundation shared vocabulary for the ESG multi-tenant platform."@en,
+        "Kosakata dasar bersama untuk platform ESG multi-tenant."@id ;
+    owl:imports qudt:,
+        <http://www.w3.org/2004/02/skos/core>,
+        <http://www.w3.org/ns/org> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/core/1.1.0> .
+
+av-core:AffectedCommunities a owl:Class ;
+    rdfs:label "Affected Communities"@ar,
+        "Affected Communities"@de,
+        "Affected Communities"@en,
+        "Affected Communities"@es,
+        "Affected Communities"@fr,
+        "Affected Communities"@id,
+        "Affected Communities"@it,
+        "Affected Communities"@ja,
+        "Affected Communities"@ko,
+        "Affected Communities"@nl,
+        "Affected Communities"@ru,
+        "Affected Communities"@zh ;
+    rdfs:comment "Communities affected by operations, projects, or value-chain activities."@en,
+        "Komunitas Terdampak"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering community impacts, engagement, grievance, and rights of affected groups."@en .
+
+av-core:AntiCorruption a owl:Class ;
+    rdfs:label "Anti-Corruption"@ar,
+        "Anti-Corruption"@de,
+        "Anti-Corruption"@en,
+        "Anti-Corruption"@es,
+        "Anti-Corruption"@fr,
+        "Anti-Corruption"@id,
+        "Anti-Corruption"@it,
+        "Anti-Corruption"@ja,
+        "Anti-Corruption"@ko,
+        "Anti-Corruption"@nl,
+        "Anti-Corruption"@ru,
+        "Anti-Corruption"@zh ;
+    rdfs:comment "Policies, controls, training, and incidents related to corruption prevention."@en,
+        "Anti-Korupsi"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering anti-bribery, anti-corruption controls, training, and incidents."@en .
+
+av-core:BankingSector a owl:NamedIndividual,
+        av-core:SectorClassification ;
+    rdfs:label "Banking"@ar,
+        "Banking"@de,
+        "Banking"@en,
+        "Banking"@es,
+        "Banking"@id,
+        "Banking"@it,
+        "Banking"@ja,
+        "Banking"@ko,
+        "Banking"@nl,
+        "Banking"@zh ;
+    rdfs:comment "Generic banking sector profile used for tenant scoping and SASB applicability."@en .
+
+av-core:BankingSector_ActiveIndicatorSet a owl:NamedIndividual,
+        av-core:SectorIndicatorBundle ;
+    rdfs:label "Banking active indicator set"@ar,
+        "Banking active indicator set"@de,
+        "Banking active indicator set"@en,
+        "Banking active indicator set"@es,
+        "Banking active indicator set"@id,
+        "Banking active indicator set"@it,
+        "Banking active indicator set"@ja,
+        "Banking active indicator set"@ko,
+        "Banking active indicator set"@nl,
+        "Banking active indicator set"@zh ;
+    rdfs:comment "Sector-scoped indicator bundle individual synchronized with sector-indicator-map.ttl."@en .
+
+av-core:BiodiversityAndEcosystems a owl:Class ;
+    rdfs:label "Biodiversity and Ecosystems"@ar,
+        "Biodiversity and Ecosystems"@de,
+        "Biodiversity and Ecosystems"@en,
+        "Biodiversity and Ecosystems"@es,
+        "Biodiversity and Ecosystems"@fr,
+        "Biodiversity and Ecosystems"@id,
+        "Biodiversity and Ecosystems"@it,
+        "Biodiversity and Ecosystems"@ja,
+        "Biodiversity and Ecosystems"@ko,
+        "Biodiversity and Ecosystems"@nl,
+        "Biodiversity and Ecosystems"@ru,
+        "Biodiversity and Ecosystems"@zh ;
+    rdfs:comment "Biodiversity condition, ecosystem integrity, and nature-related impacts and dependencies."@en,
+        "Keanekaragaman Hayati dan Ekosistem"@id ;
+    rdfs:subClassOf av-core:EnvironmentalTopic ;
+    skos:definition "An environmental topic covering ecosystem condition, protected areas, restoration, and biodiversity impacts."@en .
+
+av-core:BusinessConduct a owl:Class ;
+    rdfs:label "Business Conduct"@ar,
+        "Business Conduct"@de,
+        "Business Conduct"@en,
+        "Business Conduct"@es,
+        "Business Conduct"@fr,
+        "Business Conduct"@id,
+        "Business Conduct"@it,
+        "Business Conduct"@ja,
+        "Business Conduct"@ko,
+        "Business Conduct"@nl,
+        "Business Conduct"@ru,
+        "Business Conduct"@zh ;
+    rdfs:comment "Ethical conduct, anti-corruption, and responsible behavior in business operations."@en,
+        "Perilaku Bisnis"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering ethics, anti-corruption, anti-competitive behavior, and business integrity."@en .
+
+av-core:ClimateChange a owl:Class ;
+    rdfs:label "المناخ Change"@ar,
+        "Klima Change"@de,
+        "Climate Change"@en,
+        "Clima Change"@es,
+        "Climate Change"@fr,
+        "Iklim Change"@id,
+        "Clima Change"@it,
+        "気候 Change"@ja,
+        "기후 Change"@ko,
+        "Klimaat Change"@nl,
+        "Climate Change"@ru,
+        "气候 Change"@zh ;
+    rdfs:comment "Climate change mitigation, adaptation, energy transition, and greenhouse gas management."@en,
+        "Perubahan Iklim"@id ;
+    rdfs:subClassOf av-core:EnvironmentalTopic ;
+    skos:definition "An environmental topic covering emissions, energy, resilience, mitigation, and adaptation-related disclosures."@en .
+
+av-core:ClimateGovernance a owl:Class ;
+    rdfs:label "المناخ Governance"@ar,
+        "Klima Governance"@de,
+        "Climate Governance"@en,
+        "Clima Governance"@es,
+        "Climate Governance"@fr,
+        "Iklim Governance"@id,
+        "Clima Governance"@it,
+        "気候 Governance"@ja,
+        "기후 Governance"@ko,
+        "Klimaat Governance"@nl,
+        "Climate Governance"@ru,
+        "气候 Governance"@zh ;
+    rdfs:comment "Oversight and management of climate-related strategy, risk, and accountability."@en,
+        "Tata Kelola Iklim"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering governance structures specific to climate-related matters."@en .
+
+av-core:CommonESGUnitCatalog a skos:ConceptScheme ;
+    rdfs:label "Common ESG وحدة Catalog"@ar,
+        "Common ESG Einheit Catalog"@de,
+        "Common ESG Unit Catalog"@en,
+        "Common ESG Unidad Catalog"@es,
+        "Common ESG Unit Catalog"@id,
+        "Common ESG Unità Catalog"@it,
+        "Common ESG 単位 Catalog"@ja,
+        "Common ESG 단위 Catalog"@ko,
+        "Common ESG Eenheid Catalog"@nl,
+        "Common ESG 单元 Catalog"@zh ;
+    rdfs:comment "Documents commonly used QUDT units in ESG contexts without redefining QUDT resources."@en ;
+    skos:definition "Reference note for common ESG units such as unit:Tonne_Metric_CO2_Equivalent, unit:MegaW-HR, unit:M3, unit:Tonne_Metric, unit:PERCENT, and unit:NUM."@en .
+
+av-core:Community a owl:Class ;
+    rdfs:label "Community"@ar,
+        "Community"@de,
+        "Community"@en,
+        "Community"@es,
+        "Community"@fr,
+        "Community"@id,
+        "Community"@it,
+        "Community"@ja,
+        "Community"@ko,
+        "Community"@nl,
+        "Community"@ru,
+        "Community"@zh ;
+    rdfs:comment "A community potentially affected by organizational operations or value-chain activities."@en,
+        "Komunitas"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/community> ;
+    rdfs:subClassOf av-core:Stakeholder ;
+    skos:definition "A stakeholder group representing local or affected communities relevant to impact assessment and remediation."@en .
+
+av-core:ConsumersAndEndUsers a owl:Class ;
+    rdfs:label "Consumers and End-Users"@ar,
+        "Consumers and End-Users"@de,
+        "Consumers and End-Users"@en,
+        "Consumers and End-Users"@es,
+        "Consumers and End-Users"@fr,
+        "Consumers and End-Users"@id,
+        "Consumers and End-Users"@it,
+        "Consumers and End-Users"@ja,
+        "Consumers and End-Users"@ko,
+        "Consumers and End-Users"@nl,
+        "Consumers and End-Users"@ru,
+        "Consumers and End-Users"@zh ;
+    rdfs:comment "Consumers and end-users affected by products, services, or information practices."@en,
+        "Konsumen dan Pengguna Akhir"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering safety, privacy, accessibility, and fair treatment of consumers and end-users."@en .
+
+av-core:CorporateGovernanceStructure a owl:Class ;
+    rdfs:label "Corporate Governance Structure"@ar,
+        "Corporate Governance Structure"@de,
+        "Corporate Governance Structure"@en,
+        "Corporate Governance Structure"@es,
+        "Corporate Governance Structure"@fr,
+        "Corporate Governance Structure"@id,
+        "Corporate Governance Structure"@it,
+        "Corporate Governance Structure"@ja,
+        "Corporate Governance Structure"@ko,
+        "Corporate Governance Structure"@nl,
+        "Corporate Governance Structure"@ru,
+        "Corporate Governance Structure"@zh ;
+    rdfs:comment "Governance composition, oversight, and decision-right structures."@en,
+        "Struktur Tata Kelola Perusahaan"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering board structure, committees, accountability, and oversight mechanisms."@en .
+
+av-core:Customer a owl:Class ;
+    rdfs:label "Customer"@ar,
+        "Customer"@de,
+        "Customer"@en,
+        "Customer"@es,
+        "Customer"@fr,
+        "Customer"@id,
+        "Customer"@it,
+        "Customer"@ja,
+        "Customer"@ko,
+        "Customer"@nl,
+        "Customer"@ru,
+        "Customer"@zh ;
+    rdfs:comment "A customer or end-user of the organization's products or services."@en,
+        "Pelanggan"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/customer> ;
+    rdfs:subClassOf av-core:Stakeholder ;
+    skos:definition "A stakeholder that purchases, uses, or is affected by products or services provided by the reporting organization."@en .
+
+av-core:DE_Jurisdiction a owl:NamedIndividual,
+        av-core:Jurisdiction ;
+    rdfs:label "Germany"@ar,
+        "Germany"@de,
+        "Germany"@en,
+        "Germany"@es,
+        "Germany"@id,
+        "Germany"@it,
+        "Germany"@ja,
+        "Germany"@ko,
+        "Germany"@nl,
+        "Germany"@zh ;
+    rdfs:comment "Jurisdiction seed for Germany within the EU regulatory context."@en ;
+    av-core:jurisdictionCode "DE" ;
+    av-core:regulatoryRegime "CSRD" .
+
+av-core:DiversityEquityInclusion a owl:Class ;
+    rdfs:label "Diversity, Equity, and Inclusion"@ar,
+        "Diversity, Equity, and Inclusion"@de,
+        "Diversity, Equity, and Inclusion"@en,
+        "Diversity, Equity, and Inclusion"@es,
+        "Diversity, Equity, and Inclusion"@fr,
+        "Diversity, Equity, and Inclusion"@id,
+        "Diversity, Equity, and Inclusion"@it,
+        "Diversity, Equity, and Inclusion"@ja,
+        "Diversity, Equity, and Inclusion"@ko,
+        "Diversity, Equity, and Inclusion"@nl,
+        "Diversity, Equity, and Inclusion"@ru,
+        "Diversity, Equity, and Inclusion"@zh ;
+    rdfs:comment "Diversity representation, equitable treatment, and inclusive participation."@en,
+        "Keberagaman, Kesetaraan, dan Inklusi"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering representation, pay equity, equal opportunity, and inclusion outcomes."@en .
+
+av-core:ESRSFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "European الاستدامة الإبلاغ Standards"@ar,
+        "European Nachhaltigkeit Bericht Standards"@de,
+        "European Sustainability Reporting Standards"@en,
+        "European Sostenibilidad Reporte Standards"@es,
+        "European Keberlanjutan Pelaporan Standards"@id,
+        "European Sostenibilità Rendicontazione Standards"@it,
+        "European サステナビリティ 報告 Standards"@ja,
+        "European 지속가능성 보고 Standards"@ko,
+        "European Duurzaamheid Rapportage Standards"@nl,
+        "European 可持续发展 报告 Standards"@zh ;
+    dc:identifier "ESRS-SET1-2023" ;
+    rdfs:comment "ESRS framework instance for CSRD reporting."@en .
+
+av-core:ESRS_SET1_2023 a owl:NamedIndividual,
+        av-core:StandardSet ;
+    rdfs:label "ESRS Set 1 2023"@ar,
+        "ESRS Set 1 2023"@de,
+        "ESRS Set 1 2023"@en,
+        "ESRS Set 1 2023"@es,
+        "ESRS Set 1 2023"@id,
+        "ESRS Set 1 2023"@it,
+        "ESRS Set 1 2023"@ja,
+        "ESRS Set 1 2023"@ko,
+        "ESRS Set 1 2023"@nl,
+        "ESRS Set 1 2023"@zh ;
+    rdfs:comment "Reference standard set individual for the first ESRS set issued in 2023."@en ;
+    av-core:standardCode "ESRS-SET1-2023"^^xsd:string ;
+    av-core:standardVersion "2023"^^xsd:string .
+
+av-core:EU_Jurisdiction a owl:NamedIndividual,
+        av-core:Jurisdiction ;
+    rdfs:label "European Union"@ar,
+        "European Union"@de,
+        "European Union"@en,
+        "European Union"@es,
+        "European Union"@id,
+        "European Union"@it,
+        "European Union"@ja,
+        "European Union"@ko,
+        "European Union"@nl,
+        "European Union"@zh ;
+    rdfs:comment "Jurisdiction seed for EU sustainability regulation."@en ;
+    av-core:jurisdictionCode "EU" ;
+    av-core:regulatoryRegime "CSRD" .
+
+av-core:Employee a owl:Class ;
+    rdfs:label "Employee"@ar,
+        "Employee"@de,
+        "Employee"@en,
+        "Employee"@es,
+        "Employee"@fr,
+        "Employee"@id,
+        "Employee"@it,
+        "Employee"@ja,
+        "Employee"@ko,
+        "Employee"@nl,
+        "Employee"@ru,
+        "Employee"@zh ;
+    rdfs:comment "A worker employed by the reporting organization or its subsidiaries."@en,
+        "Karyawan"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/employee> ;
+    rdfs:subClassOf av-core:Stakeholder ;
+    skos:definition "A stakeholder representing people working under employment relationships within the reporting boundary."@en .
+
+av-core:EnergySector a owl:NamedIndividual,
+        av-core:SectorClassification ;
+    rdfs:label "الطاقة"@ar,
+        "Energie"@de,
+        "Energy"@en,
+        "Energía"@es,
+        "Energi"@id,
+        "Energia"@it,
+        "エネルギー"@ja,
+        "에너지"@ko,
+        "Energie"@nl,
+        "能源"@zh ;
+    rdfs:comment "Generic energy sector profile used for tenant scoping and SASB applicability."@en .
+
+av-core:EnergySector_ActiveIndicatorSet a owl:NamedIndividual,
+        av-core:SectorIndicatorBundle ;
+    rdfs:label "الطاقة active indicator set"@ar,
+        "Energie Active Indicator Set"@de,
+        "Energy active indicator set"@en,
+        "Energía Active Indicator Set"@es,
+        "Energi Active Indicator Set"@id,
+        "Energia Active Indicator Set"@it,
+        "エネルギー active indicator set"@ja,
+        "에너지 active indicator set"@ko,
+        "Energie Active Indicator Set"@nl,
+        "能源 active indicator set"@zh ;
+    rdfs:comment "Sector-scoped indicator bundle individual synchronized with sector-indicator-map.ttl."@en .
+
+av-core:GRIFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "GRI Standards"@ar,
+        "GRI Standards"@de,
+        "GRI Standards"@en,
+        "GRI Standards"@es,
+        "GRI Standards"@id,
+        "GRI Standards"@it,
+        "GRI Standards"@ja,
+        "GRI Standards"@ko,
+        "GRI Standards"@nl,
+        "GRI Standards"@zh ;
+    dc:identifier "GRI-2021" ;
+    rdfs:comment "Global Reporting Initiative framework instance."@en .
+
+av-core:GeneralSector a owl:NamedIndividual,
+        av-core:SectorClassification ;
+    rdfs:label "General"@ar,
+        "General"@de,
+        "General"@en,
+        "General"@es,
+        "General"@id,
+        "General"@it,
+        "General"@ja,
+        "General"@ko,
+        "General"@nl,
+        "General"@zh ;
+    rdfs:comment "Fallback general sector profile when no industry overlay is selected."@en .
+
+av-core:HealthAndSafety a owl:Class ;
+    rdfs:label "Health and Safety"@ar,
+        "Health and Safety"@de,
+        "Health and Safety"@en,
+        "Health and Safety"@es,
+        "Health and Safety"@fr,
+        "Health and Safety"@id,
+        "Health and Safety"@it,
+        "Health and Safety"@ja,
+        "Health and Safety"@ko,
+        "Health and Safety"@nl,
+        "Health and Safety"@ru,
+        "Health and Safety"@zh ;
+    rdfs:comment "Occupational and product-related health, safety, and prevention outcomes."@en,
+        "Kesehatan dan Keselamatan"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering health and safety performance, incident prevention, and worker protection."@en .
+
+av-core:HumanRights a owl:Class ;
+    rdfs:label "Human Rights"@ar,
+        "Human Rights"@de,
+        "Human Rights"@en,
+        "Human Rights"@es,
+        "Human Rights"@fr,
+        "Human Rights"@id,
+        "Human Rights"@it,
+        "Human Rights"@ja,
+        "Human Rights"@ko,
+        "Human Rights"@nl,
+        "Human Rights"@ru,
+        "Human Rights"@zh ;
+    rdfs:comment "Human-rights principles, due diligence, grievances, and remedy."@en,
+        "Hak Asasi Manusia"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering rights-holders, salience, due diligence, and remediation of adverse impacts."@en .
+
+av-core:ID_Jurisdiction a owl:NamedIndividual,
+        av-core:Jurisdiction ;
+    rdfs:label "Indonesia"@ar,
+        "Indonesia"@de,
+        "Indonesia"@en,
+        "Indonesia"@es,
+        "Indonesia"@id,
+        "Indonesia"@it,
+        "Indonesia"@ja,
+        "Indonesia"@ko,
+        "Indonesia"@nl,
+        "Indonesia"@zh ;
+    rdfs:comment "Jurisdiction seed for Indonesia and OJK-linked reporting contexts."@en ;
+    av-core:jurisdictionCode "ID" ;
+    av-core:regulatoryRegime "OJK" .
+
+av-core:IFRSSustainabilityFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "IFRS الاستدامة Disclosure Standards"@ar,
+        "IFRS Nachhaltigkeit Disclosure Standards"@de,
+        "IFRS Sustainability Disclosure Standards"@en,
+        "IFRS Sostenibilidad Disclosure Standards"@es,
+        "IFRS Keberlanjutan Disclosure Standards"@id,
+        "IFRS Sostenibilità Disclosure Standards"@it,
+        "IFRS サステナビリティ Disclosure Standards"@ja,
+        "IFRS 지속가능성 Disclosure Standards"@ko,
+        "IFRS Duurzaamheid Disclosure Standards"@nl,
+        "IFRS 可持续发展 Disclosure Standards"@zh ;
+    dc:identifier "IFRS-S1S2-2023" ;
+    rdfs:comment "IFRS Sustainability framework instance including S1 and S2."@en .
+
+av-core:ISICIndustry a owl:Class ;
+    rdfs:label "ISIC Industry"@ar,
+        "ISIC Industry"@de,
+        "ISIC Industry"@en,
+        "ISIC Industry"@es,
+        "ISIC Industry"@fr,
+        "ISIC Industry"@id,
+        "ISIC Industry"@it,
+        "ISIC Industry"@ja,
+        "ISIC Industry"@ko,
+        "ISIC Industry"@nl,
+        "ISIC Industry"@ru,
+        "ISIC Industry"@zh ;
+    rdfs:comment "A sector concept derived from the UN ISIC classification."@en,
+        "Industri ISIC"@id ;
+    rdfs:subClassOf av-core:SectorClassification ;
+    skos:definition "A sector classification category defined under the International Standard Industrial Classification."@en .
+
+av-core:Investor a owl:Class ;
+    rdfs:label "Investor"@ar,
+        "Investor"@de,
+        "Investor"@en,
+        "Investor"@es,
+        "Investor"@fr,
+        "Investor"@id,
+        "Investor"@it,
+        "Investor"@ja,
+        "Investor"@ko,
+        "Investor"@nl,
+        "Investor"@ru,
+        "Investor"@zh ;
+    rdfs:comment "A capital provider or shareholder with an ESG interest in the organization."@en,
+        "Investor"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/investor> ;
+    rdfs:subClassOf av-core:Stakeholder ;
+    skos:definition "A stakeholder that allocates capital and assesses sustainability performance for stewardship, pricing, or risk purposes."@en .
+
+av-core:ManufacturingSector a owl:NamedIndividual,
+        av-core:SectorClassification ;
+    rdfs:label "Manufacturing"@ar,
+        "Manufacturing"@de,
+        "Manufacturing"@en,
+        "Manufacturing"@es,
+        "Manufacturing"@id,
+        "Manufacturing"@it,
+        "Manufacturing"@ja,
+        "Manufacturing"@ko,
+        "Manufacturing"@nl,
+        "Manufacturing"@zh ;
+    rdfs:comment "Generic manufacturing sector profile used for tenant scoping and SASB applicability."@en .
+
+av-core:ManufacturingSector_ActiveIndicatorSet a owl:NamedIndividual,
+        av-core:SectorIndicatorBundle ;
+    rdfs:label "Manufacturing active indicator set"@ar,
+        "Manufacturing active indicator set"@de,
+        "Manufacturing active indicator set"@en,
+        "Manufacturing active indicator set"@es,
+        "Manufacturing active indicator set"@id,
+        "Manufacturing active indicator set"@it,
+        "Manufacturing active indicator set"@ja,
+        "Manufacturing active indicator set"@ko,
+        "Manufacturing active indicator set"@nl,
+        "Manufacturing active indicator set"@zh ;
+    rdfs:comment "Sector-scoped indicator bundle individual synchronized with sector-indicator-map.ttl."@en .
+
+av-core:NACEIndustry a owl:Class ;
+    rdfs:label "NACE Industry"@ar,
+        "NACE Industry"@de,
+        "NACE Industry"@en,
+        "NACE Industry"@es,
+        "NACE Industry"@fr,
+        "NACE Industry"@id,
+        "NACE Industry"@it,
+        "NACE Industry"@ja,
+        "NACE Industry"@ko,
+        "NACE Industry"@nl,
+        "NACE Industry"@ru,
+        "NACE Industry"@zh ;
+    rdfs:comment "A sector concept derived from the European NACE classification."@en,
+        "Industri NACE"@id ;
+    rdfs:subClassOf av-core:SectorClassification ;
+    skos:definition "A sector classification category defined under the NACE statistical classification of economic activities."@en .
+
+av-core:OwnWorkforce a owl:Class ;
+    rdfs:label "Own Workforce"@ar,
+        "Own Workforce"@de,
+        "Own Workforce"@en,
+        "Own Workforce"@es,
+        "Own Workforce"@fr,
+        "Own Workforce"@id,
+        "Own Workforce"@it,
+        "Own Workforce"@ja,
+        "Own Workforce"@ko,
+        "Own Workforce"@nl,
+        "Own Workforce"@ru,
+        "Own Workforce"@zh ;
+    rdfs:comment "The organization's own workforce, including employment conditions, safety, and diversity."@en,
+        "Tenaga Kerja Internal"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering employees, non-employee workers, conditions of work, safety, and inclusion."@en .
+
+av-core:Pollution a owl:Class ;
+    rdfs:label "Pollution"@ar,
+        "Pollution"@de,
+        "Pollution"@en,
+        "Pollution"@es,
+        "Pollution"@fr,
+        "Pollution"@id,
+        "Pollution"@it,
+        "Pollution"@ja,
+        "Pollution"@ko,
+        "Pollution"@nl,
+        "Pollution"@ru,
+        "Pollution"@zh ;
+    rdfs:comment "Pollution of air, water, and soil, including substances of concern."@en,
+        "Polusi"@id ;
+    rdfs:subClassOf av-core:EnvironmentalTopic ;
+    skos:definition "An environmental topic covering pollutant releases, contamination, and substances of concern."@en .
+
+av-core:RegulatoryBody a owl:Class ;
+    rdfs:label "Regulatory Body"@ar,
+        "Regulatory Body"@de,
+        "Regulatory Body"@en,
+        "Regulatory Body"@es,
+        "Regulatory Body"@fr,
+        "Regulatory Body"@id,
+        "Regulatory Body"@it,
+        "Regulatory Body"@ja,
+        "Regulatory Body"@ko,
+        "Regulatory Body"@nl,
+        "Regulatory Body"@ru,
+        "Regulatory Body"@zh ;
+    rdfs:comment "A public or quasi-public authority that issues or enforces ESG-related obligations."@en,
+        "Badan Regulator"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/regulator> ;
+    rdfs:subClassOf av-core:Organization ;
+    skos:definition "An authority that supervises compliance, filing, or enforcement obligations relevant to sustainability reporting."@en .
+
+av-core:ResourceUseAndCircularEconomy a owl:Class ;
+    rdfs:label "Resource Use and Circular Economy"@ar,
+        "Resource Use and Circular Economy"@de,
+        "Resource Use and Circular Economy"@en,
+        "Resource Use and Circular Economy"@es,
+        "Resource Use and Circular Economy"@fr,
+        "Resource Use and Circular Economy"@id,
+        "Resource Use and Circular Economy"@it,
+        "Resource Use and Circular Economy"@ja,
+        "Resource Use and Circular Economy"@ko,
+        "Resource Use and Circular Economy"@nl,
+        "Resource Use and Circular Economy"@ru,
+        "Resource Use and Circular Economy"@zh ;
+    rdfs:comment "Resource inflows, waste, recycled inputs, and circularity outcomes."@en,
+        "Penggunaan Sumber Daya dan Ekonomi Sirkular"@id ;
+    rdfs:subClassOf av-core:EnvironmentalTopic ;
+    skos:definition "An environmental topic covering material consumption, resource efficiency, waste, and circular-economy performance."@en .
+
+av-core:RetailSector a owl:NamedIndividual,
+        av-core:SectorClassification ;
+    rdfs:label "Retail"@ar,
+        "Retail"@de,
+        "Retail"@en,
+        "Retail"@es,
+        "Retail"@id,
+        "Retail"@it,
+        "Retail"@ja,
+        "Retail"@ko,
+        "Retail"@nl,
+        "Retail"@zh ;
+    rdfs:comment "Generic retail sector profile used for tenant scoping and SASB applicability."@en .
+
+av-core:RetailSector_ActiveIndicatorSet a owl:NamedIndividual,
+        av-core:SectorIndicatorBundle ;
+    rdfs:label "Retail active indicator set"@ar,
+        "Retail active indicator set"@de,
+        "Retail active indicator set"@en,
+        "Retail active indicator set"@es,
+        "Retail active indicator set"@id,
+        "Retail active indicator set"@it,
+        "Retail active indicator set"@ja,
+        "Retail active indicator set"@ko,
+        "Retail active indicator set"@nl,
+        "Retail active indicator set"@zh ;
+    rdfs:comment "Sector-scoped indicator bundle individual synchronized with sector-indicator-map.ttl."@en .
+
+av-core:RiskManagement a owl:Class ;
+    rdfs:label "مخاطر Management"@ar,
+        "Risiko Management"@de,
+        "Risk Management"@en,
+        "Riesgo Management"@es,
+        "Risk Management"@fr,
+        "Risiko Management"@id,
+        "Rischio Management"@it,
+        "リスク Management"@ja,
+        "위험 Management"@ko,
+        "Risico Management"@nl,
+        "Risk Management"@ru,
+        "风险 Management"@zh ;
+    rdfs:comment "Risk identification, assessment, mitigation, and control for ESG-related issues."@en,
+        "Manajemen Risiko"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering governance and management processes for sustainability-related risk."@en .
+
+av-core:SASBFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "SASB Standards"@ar,
+        "SASB Standards"@de,
+        "SASB Standards"@en,
+        "SASB Standards"@es,
+        "SASB Standards"@id,
+        "SASB Standards"@it,
+        "SASB Standards"@ja,
+        "SASB Standards"@ko,
+        "SASB Standards"@nl,
+        "SASB Standards"@zh ;
+    dc:identifier "SASB-2023" ;
+    rdfs:comment "SASB framework instance for sector-specific disclosures."@en .
+
+av-core:SG_Jurisdiction a owl:NamedIndividual,
+        av-core:Jurisdiction ;
+    rdfs:label "Singapore jurisdiction"@ar,
+        "Singapore jurisdiction"@de,
+        "Singapore jurisdiction"@en,
+        "Singapore jurisdiction"@es,
+        "Singapore jurisdiction"@id,
+        "Singapore jurisdiction"@it,
+        "Singapore jurisdiction"@ja,
+        "Singapore jurisdiction"@ko,
+        "Singapore jurisdiction"@nl,
+        "Singapore jurisdiction"@zh ;
+    rdfs:comment "Jurisdiction seed for Singapore reporting and retail operating contexts."@en ;
+    av-core:jurisdictionCode "SG"^^xsd:string ;
+    av-core:regulatoryRegime "SGX"^^xsd:string .
+
+av-core:SICSIndustry a owl:Class ;
+    rdfs:label "SICS Industry"@ar,
+        "SICS Industry"@de,
+        "SICS Industry"@en,
+        "SICS Industry"@es,
+        "SICS Industry"@fr,
+        "SICS Industry"@id,
+        "SICS Industry"@it,
+        "SICS Industry"@ja,
+        "SICS Industry"@ko,
+        "SICS Industry"@nl,
+        "SICS Industry"@ru,
+        "SICS Industry"@zh ;
+    rdfs:comment "A sector concept derived from the SASB Sustainable Industry Classification System."@en,
+        "Industri SICS"@id ;
+    rdfs:subClassOf av-core:SectorClassification ;
+    skos:definition "A sector classification category defined under SASB SICS."@en .
+
+av-core:Supplier a owl:Class ;
+    rdfs:label "Supplier"@ar,
+        "Supplier"@de,
+        "Supplier"@en,
+        "Supplier"@es,
+        "Supplier"@fr,
+        "Supplier"@id,
+        "Supplier"@it,
+        "Supplier"@ja,
+        "Supplier"@ko,
+        "Supplier"@nl,
+        "Supplier"@ru,
+        "Supplier"@zh ;
+    rdfs:comment "A supplier providing goods or services that influence ESG performance."@en,
+        "Pemasok"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/supplier> ;
+    rdfs:subClassOf av-core:Stakeholder ;
+    skos:definition "A stakeholder or business counterparty that supplies inputs, services, or outsourced activities relevant to ESG assessment."@en .
+
+av-core:TCFDFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "TCFD Recommendations"@ar,
+        "TCFD Recommendations"@de,
+        "TCFD Recommendations"@en,
+        "TCFD Recommendations"@es,
+        "TCFD Recommendations"@id,
+        "TCFD Recommendations"@it,
+        "TCFD Recommendations"@ja,
+        "TCFD Recommendations"@ko,
+        "TCFD Recommendations"@nl,
+        "TCFD Recommendations"@zh ;
+    dc:identifier "TCFD-2017" ;
+    rdfs:comment "TCFD climate disclosure framework instance."@en .
+
+av-core:TNFDFramework a owl:NamedIndividual,
+        av-core:ReportingFramework ;
+    rdfs:label "TNFD Recommendations"@ar,
+        "TNFD Recommendations"@de,
+        "TNFD Recommendations"@en,
+        "TNFD Recommendations"@es,
+        "TNFD Recommendations"@id,
+        "TNFD Recommendations"@it,
+        "TNFD Recommendations"@ja,
+        "TNFD Recommendations"@ko,
+        "TNFD Recommendations"@nl,
+        "TNFD Recommendations"@zh ;
+    dc:identifier "TNFD-v1-2023" ;
+    rdfs:comment "TNFD nature-related disclosure framework instance."@en .
+
+av-core:TaxTransparency a owl:Class ;
+    rdfs:label "Tax Transparency"@ar,
+        "Tax Transparency"@de,
+        "Tax Transparency"@en,
+        "Tax Transparency"@es,
+        "Tax Transparency"@fr,
+        "Tax Transparency"@id,
+        "Tax Transparency"@it,
+        "Tax Transparency"@ja,
+        "Tax Transparency"@ko,
+        "Tax Transparency"@nl,
+        "Tax Transparency"@ru,
+        "Tax Transparency"@zh ;
+    rdfs:comment "Tax governance, tax strategy, and disclosure of tax contributions by jurisdiction."@en,
+        "Transparansi Pajak"@id ;
+    rdfs:subClassOf av-core:GovernanceTopic ;
+    skos:definition "A governance topic covering tax strategy, country-by-country tax transparency, and tax-risk oversight."@en .
+
+av-core:US_Jurisdiction a owl:NamedIndividual,
+        av-core:Jurisdiction ;
+    rdfs:label "United States"@ar,
+        "United States"@de,
+        "United States"@en,
+        "United States"@es,
+        "United States"@id,
+        "United States"@it,
+        "United States"@ja,
+        "United States"@ko,
+        "United States"@nl,
+        "United States"@zh ;
+    rdfs:comment "Jurisdiction seed for US sustainability regulation."@en ;
+    av-core:jurisdictionCode "US" ;
+    av-core:regulatoryRegime "SEC" .
+
+av-core:WaterAndMarineResources a owl:Class ;
+    rdfs:label "Water and Marine Resources"@ar,
+        "Water and Marine Resources"@de,
+        "Water and Marine Resources"@en,
+        "Water and Marine Resources"@es,
+        "Water and Marine Resources"@fr,
+        "Water and Marine Resources"@id,
+        "Water and Marine Resources"@it,
+        "Water and Marine Resources"@ja,
+        "Water and Marine Resources"@ko,
+        "Water and Marine Resources"@nl,
+        "Water and Marine Resources"@ru,
+        "Water and Marine Resources"@zh ;
+    rdfs:comment "Water withdrawal, discharge, consumption, and marine resource stewardship."@en,
+        "Sumber Daya Air dan Laut"@id ;
+    rdfs:subClassOf av-core:EnvironmentalTopic ;
+    skos:definition "An environmental topic covering water use, water stress, effluents, and marine-resource impacts."@en .
+
+av-core:WorkersInValueChain a owl:Class ;
+    rdfs:label "Workers in the قيمة Chain"@ar,
+        "Workers In The Wert Chain"@de,
+        "Workers in the Value Chain"@en,
+        "Workers In The Valor Chain"@es,
+        "Workers in the Value Chain"@fr,
+        "Workers In The Nilai Chain"@id,
+        "Workers In The Valore Chain"@it,
+        "Workers in the 値 Chain"@ja,
+        "Workers in the 값 Chain"@ko,
+        "Workers In The Waarde Chain"@nl,
+        "Workers in the Value Chain"@ru,
+        "Workers in the 值 Chain"@zh ;
+    rdfs:comment "Workers employed by value-chain partners and affected by organizational decisions."@en,
+        "Pekerja dalam Rantai Nilai"@id ;
+    rdfs:subClassOf av-core:SocialTopic ;
+    skos:definition "A social topic covering labor impacts, risks, and remedies for workers in the value chain."@en .
+
+av-core:belongsToSector a owl:ObjectProperty ;
+    rdfs:label "belongs to sector"@ar,
+        "belongs to sector"@de,
+        "belongs to sector"@en,
+        "belongs to sector"@es,
+        "belongs to sector"@id,
+        "belongs to sector"@it,
+        "belongs to sector"@ja,
+        "belongs to sector"@ko,
+        "belongs to sector"@nl,
+        "belongs to sector"@zh ;
+    rdfs:comment "Links a reporting organization to its relevant sector classification."@en ;
+    rdfs:domain av-core:ReportingOrganization ;
+    rdfs:range av-core:SectorClassification .
+
+av-core:belongsToTenant a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs to tenant"@ar,
+        "belongs to tenant"@de,
+        "belongs to tenant"@en,
+        "belongs to tenant"@es,
+        "belongs to tenant"@id,
+        "belongs to tenant"@it,
+        "belongs to tenant"@ja,
+        "belongs to tenant"@ko,
+        "belongs to tenant"@nl,
+        "belongs to tenant"@zh ;
+    rdfs:comment "Links any instance data to its owning tenant. Required for default-graph instance data and not used for shared schema or shared reference data."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range av-core:TenantProfile .
+
+av-core:coversJurisdiction a owl:ObjectProperty ;
+    rdfs:label "covers jurisdiction"@ar,
+        "covers jurisdiction"@de,
+        "covers jurisdiction"@en,
+        "covers jurisdiction"@es,
+        "covers jurisdiction"@id,
+        "covers jurisdiction"@it,
+        "covers jurisdiction"@ja,
+        "covers jurisdiction"@ko,
+        "covers jurisdiction"@nl,
+        "covers jurisdiction"@zh ;
+    rdfs:comment "Links a reporting framework to a jurisdiction or regulatory regime it covers."@en ;
+    rdfs:domain av-core:ReportingFramework ;
+    rdfs:range av-core:Jurisdiction .
+
+av-core:effectiveDate a owl:DatatypeProperty ;
+    rdfs:label "effective date"@ar,
+        "effective date"@de,
+        "effective date"@en,
+        "effective date"@es,
+        "effective date"@id,
+        "effective date"@it,
+        "effective date"@ja,
+        "effective date"@ko,
+        "effective date"@nl,
+        "effective date"@zh ;
+    rdfs:comment "Date on which the standard becomes effective."@en ;
+    rdfs:domain av-core:Standard ;
+    rdfs:range xsd:date .
+
+av-core:endDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@ar,
+        "end date"@de,
+        "end date"@en,
+        "end date"@es,
+        "end date"@id,
+        "end date"@it,
+        "end date"@ja,
+        "end date"@ko,
+        "end date"@nl,
+        "end date"@zh ;
+    rdfs:comment "End date of the time period."@en ;
+    rdfs:domain av-core:TimePeriod ;
+    rdfs:range xsd:date .
+
+av-core:fiscalYear a owl:DatatypeProperty ;
+    rdfs:label "fiscal year"@ar,
+        "fiscal year"@de,
+        "fiscal year"@en,
+        "fiscal year"@es,
+        "fiscal year"@id,
+        "fiscal year"@it,
+        "fiscal year"@ja,
+        "fiscal year"@ko,
+        "fiscal year"@nl,
+        "fiscal year"@zh ;
+    rdfs:comment "Fiscal year of the reporting period."@en ;
+    rdfs:domain av-core:ReportingPeriod ;
+    rdfs:range xsd:gYear .
+
+av-core:graphType a owl:DatatypeProperty ;
+    rdfs:label "graph type"@ar,
+        "graph type"@de,
+        "graph type"@en,
+        "graph type"@es,
+        "graph type"@id,
+        "graph type"@it,
+        "graph type"@ja,
+        "graph type"@ko,
+        "graph type"@nl,
+        "graph type"@zh ;
+    rdfs:comment "Declares the graph role such as schema, reference, tenant, or benchmark."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+av-core:graphURI a owl:ObjectProperty ;
+    rdfs:label "graph URI"@ar,
+        "graph URI"@de,
+        "graph URI"@en,
+        "graph URI"@es,
+        "graph URI"@id,
+        "graph URI"@it,
+        "graph URI"@ja,
+        "graph URI"@ko,
+        "graph URI"@nl,
+        "graph URI"@zh ;
+    rdfs:comment "Links a graph registry entry to the concrete named graph IRI used in the triplestore."@en ;
+    rdfs:domain av-core:NamedGraphEntry ;
+    rdfs:range rdfs:Resource .
+
+av-core:graphURIPattern a owl:DatatypeProperty ;
+    rdfs:label "graph URI pattern"@ar,
+        "graph URI pattern"@de,
+        "graph URI pattern"@en,
+        "graph URI pattern"@es,
+        "graph URI pattern"@id,
+        "graph URI pattern"@it,
+        "graph URI pattern"@ja,
+        "graph URI pattern"@ko,
+        "graph URI pattern"@nl,
+        "graph URI pattern"@zh ;
+    rdfs:comment "String template for runtime tenant graph URI construction."@en ;
+    rdfs:domain av-core:NamedGraphPattern ;
+    rdfs:range xsd:string .
+
+av-core:hasReportingPeriod a owl:ObjectProperty ;
+    rdfs:label "has الإبلاغ فترة"@ar,
+        "Has Bericht Zeitraum"@de,
+        "has reporting period"@en,
+        "Has Reporte Período"@es,
+        "Has Pelaporan Periode"@id,
+        "Has Rendicontazione Periodo"@it,
+        "has 報告 期間"@ja,
+        "has 보고 기간"@ko,
+        "Has Rapportage Periode"@nl,
+        "has 报告 期间"@zh ;
+    rdfs:comment "Links any relevant entity or fact to the reporting period it belongs to."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range av-core:ReportingPeriod .
+
+av-core:hasStandard a owl:ObjectProperty ;
+    rdfs:label "has standard"@ar,
+        "has standard"@de,
+        "has standard"@en,
+        "has standard"@es,
+        "has standard"@id,
+        "has standard"@it,
+        "has standard"@ja,
+        "has standard"@ko,
+        "has standard"@nl,
+        "has standard"@zh ;
+    rdfs:comment "Associates a standard set with the standards it contains."@en ;
+    rdfs:domain av-core:StandardSet ;
+    rdfs:range av-core:Standard .
+
+av-core:hasSubsidiary a owl:ObjectProperty ;
+    rdfs:label "has subsidiary"@ar,
+        "has subsidiary"@de,
+        "has subsidiary"@en,
+        "has subsidiary"@es,
+        "has subsidiary"@id,
+        "has subsidiary"@it,
+        "has subsidiary"@ja,
+        "has subsidiary"@ko,
+        "has subsidiary"@nl,
+        "has subsidiary"@zh ;
+    rdfs:comment "Connects a reporting organization to a subsidiary within the reporting boundary."@en ;
+    rdfs:domain av-core:ReportingOrganization ;
+    rdfs:range av-core:SubsidiaryOrganization .
+
+av-core:hasValueChainPartner a owl:ObjectProperty ;
+    rdfs:label "has قيمة chain partner"@ar,
+        "Has Wert Chain Partner"@de,
+        "has value chain partner"@en,
+        "Has Valor Chain Partner"@es,
+        "Has Nilai Chain Partner"@id,
+        "Has Valore Chain Partner"@it,
+        "has 値 chain partner"@ja,
+        "has 값 chain partner"@ko,
+        "Has Waarde Chain Partner"@nl,
+        "has 值 chain partner"@zh ;
+    rdfs:comment "Connects a reporting organization to an upstream or downstream value-chain partner."@en ;
+    rdfs:domain av-core:ReportingOrganization ;
+    rdfs:range av-core:ValueChainPartner .
+
+av-core:isPartOfFramework a owl:ObjectProperty ;
+    rdfs:label "is part of framework"@ar,
+        "is part of framework"@de,
+        "is part of framework"@en,
+        "is part of framework"@es,
+        "is part of framework"@id,
+        "is part of framework"@it,
+        "is part of framework"@ja,
+        "is part of framework"@ko,
+        "is part of framework"@nl,
+        "is part of framework"@zh ;
+    rdfs:comment "Associates a standard with the framework in which it belongs."@en ;
+    rdfs:domain av-core:Standard ;
+    rdfs:range av-core:ReportingFramework .
+
+av-core:isShared a owl:DatatypeProperty ;
+    rdfs:label "is shared"@ar,
+        "is shared"@de,
+        "is shared"@en,
+        "is shared"@es,
+        "is shared"@id,
+        "is shared"@it,
+        "is shared"@ja,
+        "is shared"@ko,
+        "is shared"@nl,
+        "is shared"@zh ;
+    rdfs:comment "Indicates whether a graph or graph pattern is shared across tenants."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:boolean .
+
+av-core:issuedBy a owl:ObjectProperty ;
+    rdfs:label "issued by"@ar,
+        "issued by"@de,
+        "issued by"@en,
+        "issued by"@es,
+        "issued by"@id,
+        "issued by"@it,
+        "issued by"@ja,
+        "issued by"@ko,
+        "issued by"@nl,
+        "issued by"@zh ;
+    rdfs:comment "Links a standard to the standard-setting body that issued it."@en ;
+    rdfs:domain av-core:Standard ;
+    rdfs:range av-core:StandardSetter .
+
+av-core:jurisdictionCode a owl:DatatypeProperty ;
+    rdfs:label "jurisdiction code"@ar,
+        "jurisdiction code"@de,
+        "jurisdiction code"@en,
+        "jurisdiction code"@es,
+        "jurisdiction code"@id,
+        "jurisdiction code"@it,
+        "jurisdiction code"@ja,
+        "jurisdiction code"@ko,
+        "jurisdiction code"@nl,
+        "jurisdiction code"@zh ;
+    rdfs:comment "Short code for the jurisdiction such as EU, US, ID, or DE."@en ;
+    rdfs:domain av-core:Jurisdiction ;
+    rdfs:range xsd:string .
+
+av-core:loadOrder a owl:DatatypeProperty ;
+    rdfs:label "load order"@ar,
+        "load order"@de,
+        "load order"@en,
+        "load order"@es,
+        "load order"@id,
+        "load order"@it,
+        "load order"@ja,
+        "load order"@ko,
+        "load order"@nl,
+        "load order"@zh ;
+    rdfs:comment "Specifies the loader sequence used by AV_ESGOntologyLoader."@en ;
+    rdfs:domain av-core:NamedGraphEntry ;
+    rdfs:range xsd:integer .
+
+av-core:operatesIn a owl:ObjectProperty ;
+    rdfs:label "operates in"@ar,
+        "operates in"@de,
+        "operates in"@en,
+        "operates in"@es,
+        "operates in"@id,
+        "operates in"@it,
+        "operates in"@ja,
+        "operates in"@ko,
+        "operates in"@nl,
+        "operates in"@zh ;
+    rdfs:comment "Links a reporting organization to a jurisdiction in which it operates."@en ;
+    rdfs:domain av-core:ReportingOrganization ;
+    rdfs:range av-core:Jurisdiction .
+
+av-core:regulatoryRegime a owl:DatatypeProperty ;
+    rdfs:label "regulatory regime"@ar,
+        "regulatory regime"@de,
+        "regulatory regime"@en,
+        "regulatory regime"@es,
+        "regulatory regime"@id,
+        "regulatory regime"@it,
+        "regulatory regime"@ja,
+        "regulatory regime"@ko,
+        "regulatory regime"@nl,
+        "regulatory regime"@zh ;
+    rdfs:comment "Primary regulatory regime associated with the jurisdiction."@en ;
+    rdfs:domain av-core:Jurisdiction ;
+    rdfs:range xsd:string .
+
+av-core:reportingBoundary a owl:DatatypeProperty ;
+    rdfs:label "الإبلاغ boundary"@ar,
+        "Bericht Boundary"@de,
+        "reporting boundary"@en,
+        "Reporte Boundary"@es,
+        "Pelaporan Boundary"@id,
+        "Rendicontazione Boundary"@it,
+        "報告 boundary"@ja,
+        "보고 boundary"@ko,
+        "Rapportage Boundary"@nl,
+        "报告 boundary"@zh ;
+    rdfs:comment "Boundary approach applied to the reporting period, such as operational control or equity share."@en ;
+    rdfs:domain av-core:ReportingPeriod ;
+    rdfs:range xsd:string .
+
+av-core:sectorProfile a owl:DatatypeProperty ;
+    rdfs:label "sector profile"@ar,
+        "sector profile"@de,
+        "sector profile"@en,
+        "sector profile"@es,
+        "sector profile"@id,
+        "sector profile"@it,
+        "sector profile"@ja,
+        "sector profile"@ko,
+        "sector profile"@nl,
+        "sector profile"@zh ;
+    rdfs:comment "Declared sector profile for overlay selection and indicator scoping."@en ;
+    rdfs:domain av-core:TenantProfile ;
+    rdfs:range xsd:string .
+
+av-core:standardCode a owl:DatatypeProperty ;
+    rdfs:label "standard code"@ar,
+        "standard code"@de,
+        "standard code"@en,
+        "standard code"@es,
+        "standard code"@id,
+        "standard code"@it,
+        "standard code"@ja,
+        "standard code"@ko,
+        "standard code"@nl,
+        "standard code"@zh ;
+    rdfs:comment "Machine-readable code for a standard such as GRI-305 or ESRS-E1."@en ;
+    rdfs:domain av-core:Standard ;
+    rdfs:range xsd:string .
+
+av-core:standardVersion a owl:DatatypeProperty ;
+    rdfs:label "standard version"@ar,
+        "standard version"@de,
+        "standard version"@en,
+        "standard version"@es,
+        "standard version"@id,
+        "standard version"@it,
+        "standard version"@ja,
+        "standard version"@ko,
+        "standard version"@nl,
+        "standard version"@zh ;
+    rdfs:comment "Published version or release identifier of a standard."@en ;
+    rdfs:domain av-core:Standard ;
+    rdfs:range xsd:string .
+
+av-core:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@ar,
+        "start date"@de,
+        "start date"@en,
+        "start date"@es,
+        "start date"@id,
+        "start date"@it,
+        "start date"@ja,
+        "start date"@ko,
+        "start date"@nl,
+        "start date"@zh ;
+    rdfs:comment "Start date of the time period."@en ;
+    rdfs:domain av-core:TimePeriod ;
+    rdfs:range xsd:date .
+
+av-core:tenantId a owl:DatatypeProperty ;
+    rdfs:label "tenant identifier"@ar,
+        "tenant identifier"@de,
+        "tenant identifier"@en,
+        "tenant identifier"@es,
+        "tenant identifier"@id,
+        "tenant identifier"@it,
+        "tenant identifier"@ja,
+        "tenant identifier"@ko,
+        "tenant identifier"@nl,
+        "tenant identifier"@zh ;
+    rdfs:comment "Stable platform identifier for the tenant profile."@en ;
+    rdfs:domain av-core:TenantProfile ;
+    rdfs:range xsd:string .
+
+av-core:tenantName a owl:DatatypeProperty ;
+    rdfs:label "tenant name"@ar,
+        "tenant name"@de,
+        "tenant name"@en,
+        "tenant name"@es,
+        "tenant name"@id,
+        "tenant name"@it,
+        "tenant name"@ja,
+        "tenant name"@ko,
+        "tenant name"@nl,
+        "tenant name"@zh ;
+    rdfs:comment "Human-readable name of the tenant organization."@en ;
+    rdfs:domain av-core:TenantProfile ;
+    rdfs:range xsd:string .
+
+av-core:NamedGraphPattern a owl:Class ;
+    rdfs:label "Named Graph Pattern"@ar,
+        "Named Graph Pattern"@de,
+        "Named Graph Pattern"@en,
+        "Named Graph Pattern"@es,
+        "Named Graph Pattern"@fr,
+        "Named Graph Pattern"@id,
+        "Named Graph Pattern"@it,
+        "Named Graph Pattern"@ja,
+        "Named Graph Pattern"@ko,
+        "Named Graph Pattern"@nl,
+        "Named Graph Pattern"@ru,
+        "Named Graph Pattern"@zh ;
+    rdfs:comment "A reusable URI pattern used to describe tenant-scoped named graphs without pre-registering each graph."@en,
+        "Pola Named Graph"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/graph/tenant-pattern> ;
+    skos:definition "A metadata pattern that defines how tenant-isolated graph URIs are constructed at runtime."@en .
+
+av-core:StandardSetter a owl:Class ;
+    rdfs:label "Standard Setter"@ar,
+        "Standard Setter"@de,
+        "Standard Setter"@en,
+        "Standard Setter"@es,
+        "Standard Setter"@fr,
+        "Standard Setter"@id,
+        "Standard Setter"@it,
+        "Standard Setter"@ja,
+        "Standard Setter"@ko,
+        "Standard Setter"@nl,
+        "Standard Setter"@ru,
+        "Standard Setter"@zh ;
+    rdfs:comment "An organization that publishes sustainability reporting standards or taxonomies."@en,
+        "Penyusun Standar"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/standard-setter> ;
+    rdfs:subClassOf av-core:Organization ;
+    skos:definition "An organization responsible for issuing reporting standards, disclosure requirements, or taxonomy guidance."@en .
+
+av-core:SubsidiaryOrganization a owl:Class ;
+    rdfs:label "Subsidiary مؤسسة"@ar,
+        "Subsidiary Organisation"@de,
+        "Subsidiary Organization"@en,
+        "Subsidiary Organización"@es,
+        "Subsidiary Organization"@fr,
+        "Subsidiary Organisasi"@id,
+        "Subsidiary Organizzazione"@it,
+        "Subsidiary 組織"@ja,
+        "Subsidiary 조직"@ko,
+        "Subsidiary Organisatie"@nl,
+        "Subsidiary Organization"@ru,
+        "Subsidiary 组织"@zh ;
+    rdfs:comment "A subsidiary entity included in the reporting boundary of a reporting organization."@en,
+        "Organisasi Anak"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/subsidiary> ;
+    rdfs:subClassOf av-core:Organization ;
+    skos:definition "A legally or operationally controlled organization that contributes data to a parent reporting organization."@en .
+
+av-core:ValueChainPartner a owl:Class ;
+    rdfs:label "قيمة Chain Partner"@ar,
+        "Wert Chain Partner"@de,
+        "Value Chain Partner"@en,
+        "Valor Chain Partner"@es,
+        "Value Chain Partner"@fr,
+        "Nilai Chain Partner"@id,
+        "Valore Chain Partner"@it,
+        "値 Chain Partner"@ja,
+        "값 Chain Partner"@ko,
+        "Waarde Chain Partner"@nl,
+        "Value Chain Partner"@ru,
+        "值 Chain Partner"@zh ;
+    rdfs:comment "An upstream or downstream business partner relevant to ESG impacts and dependencies."@en,
+        "Mitra Rantai Nilai"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/value-chain-partner> ;
+    rdfs:subClassOf av-core:Organization ;
+    skos:definition "An organization participating in the reporting organization's value chain and relevant to impacts, risks, opportunities, or emissions accounting."@en .
+
+av-core:Environmental a owl:NamedIndividual,
+        av-core:ESGDimension ;
+    rdfs:label "Environmental"@ar,
+        "Environmental"@de,
+        "Environmental"@en,
+        "Environmental"@es,
+        "Environmental"@id,
+        "Environmental"@it,
+        "Environmental"@ja,
+        "Environmental"@ko,
+        "Environmental"@nl,
+        "Environmental"@zh ;
+    rdfs:comment "Environmental dimension of ESG."@en ;
+    skos:definition "Controlled value representing the environmental dimension."@en .
+
+av-core:Governance a owl:NamedIndividual,
+        av-core:ESGDimension ;
+    rdfs:label "Governance"@ar,
+        "Governance"@de,
+        "Governance"@en,
+        "Governance"@es,
+        "Governance"@id,
+        "Governance"@it,
+        "Governance"@ja,
+        "Governance"@ko,
+        "Governance"@nl,
+        "Governance"@zh ;
+    rdfs:comment "Governance dimension of ESG."@en ;
+    skos:definition "Controlled value representing the governance dimension."@en .
+
+av-core:NamedGraphEntry a owl:Class ;
+    rdfs:label "Named Graph Entry"@ar,
+        "Named Graph Entry"@de,
+        "Named Graph Entry"@en,
+        "Named Graph Entry"@es,
+        "Named Graph Entry"@fr,
+        "Named Graph Entry"@id,
+        "Named Graph Entry"@it,
+        "Named Graph Entry"@ja,
+        "Named Graph Entry"@ko,
+        "Named Graph Entry"@nl,
+        "Named Graph Entry"@ru,
+        "Named Graph Entry"@zh ;
+    rdfs:comment "A registry entry for a concrete named graph used by the platform."@en,
+        "Entri Named Graph"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/graph/schema-core> ;
+    skos:definition "A shared metadata entry that declares a named graph URI, graph role, sharing status, and load order."@en .
+
+av-core:Social a owl:NamedIndividual,
+        av-core:ESGDimension ;
+    rdfs:label "Social"@ar,
+        "Social"@de,
+        "Social"@en,
+        "Social"@es,
+        "Social"@id,
+        "Social"@it,
+        "Social"@ja,
+        "Social"@ko,
+        "Social"@nl,
+        "Social"@zh ;
+    rdfs:comment "Social dimension of ESG."@en ;
+    skos:definition "Controlled value representing the social dimension."@en .
+
+av-core:StandardSet a owl:Class ;
+    rdfs:label "Standard Set"@ar,
+        "Standard Set"@de,
+        "Standard Set"@en,
+        "Standard Set"@es,
+        "Standard Set"@fr,
+        "Standard Set"@id,
+        "Standard Set"@it,
+        "Standard Set"@ja,
+        "Standard Set"@ko,
+        "Standard Set"@nl,
+        "Standard Set"@ru,
+        "Standard Set"@zh ;
+    rdfs:comment "A coherent collection of sustainability standards published in a given edition or release."@en,
+        "Set Standar"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/standard-set/gri-2021> ;
+    skos:definition "A curated collection of standards that belong together under a framework or release."@en .
+
+av-core:ReportingPeriod a owl:Class ;
+    rdfs:label "فترة الإبلاغ"@ar,
+        "Berichtszeitraum"@de,
+        "Reporting Period"@en,
+        "Período de reporte"@es,
+        "Reporting Period"@fr,
+        "Periode Pelaporan"@id,
+        "Periodo di rendicontazione"@it,
+        "報告期間"@ja,
+        "보고 기간"@ko,
+        "Rapportageperiode"@nl,
+        "Reporting Period"@ru,
+        "报告期间"@zh ;
+    rdfs:comment "A fiscal or reporting period with an explicit reporting boundary."@en,
+        "Periode Pelaporan"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/period/fy2025> ;
+    rdfs:subClassOf av-core:TimePeriod ;
+    skos:definition "A time period used to scope sustainability calculations, aggregation, and published disclosures."@en .
+
+av-core:TimePeriod a owl:Class ;
+    rdfs:label "Time فترة"@ar,
+        "Time Zeitraum"@de,
+        "Time Period"@en,
+        "Time Período"@es,
+        "Time Period"@fr,
+        "Time Periode"@id,
+        "Time Periodo"@it,
+        "Time 期間"@ja,
+        "Time 기간"@ko,
+        "Time Periode"@nl,
+        "Time Period"@ru,
+        "Time 期间"@zh ;
+    rdfs:comment "A bounded period of time used for measurement or reporting."@en,
+        "Periode Waktu"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/period/2025> ;
+    skos:definition "A temporal interval with a start and end date used to scope data and disclosures."@en .
+
+av-core:hasDimension a owl:ObjectProperty ;
+    rdfs:label "has dimension"@ar,
+        "has dimension"@de,
+        "has dimension"@en,
+        "has dimension"@es,
+        "has dimension"@id,
+        "has dimension"@it,
+        "has dimension"@ja,
+        "has dimension"@ko,
+        "has dimension"@nl,
+        "has dimension"@zh ;
+    rdfs:comment "Associates an ESG topic with one of the environmental, social, or governance dimensions."@en ;
+    rdfs:domain av-core:ESGTopic ;
+    rdfs:range av-core:ESGDimension .
+
+av-core:ESGDimension a owl:Class ;
+    rdfs:label "ESG Dimension"@ar,
+        "ESG Dimension"@de,
+        "ESG Dimension"@en,
+        "ESG Dimension"@es,
+        "ESG Dimension"@fr,
+        "ESG Dimension"@id,
+        "ESG Dimension"@it,
+        "ESG Dimension"@ja,
+        "ESG Dimension"@ko,
+        "ESG Dimension"@nl,
+        "ESG Dimension"@ru,
+        "ESG Dimension"@zh ;
+    rdfs:comment "The top-level environmental, social, or governance dimension used to classify ESG topics."@en,
+        "Dimensi ESG"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( av-core:Environmental av-core:Social av-core:Governance ) ] ;
+    skos:definition "A controlled dimension used to organize ESG topics into environmental, social, and governance perspectives."@en .
+
+av-core:ESGTopic a owl:Class ;
+    rdfs:label "ESG Topic"@ar,
+        "ESG Topic"@de,
+        "ESG Topic"@en,
+        "ESG Topic"@es,
+        "ESG Topic"@fr,
+        "ESG Topic"@id,
+        "ESG Topic"@it,
+        "ESG Topic"@ja,
+        "ESG Topic"@ko,
+        "ESG Topic"@nl,
+        "ESG Topic"@ru,
+        "ESG Topic"@zh ;
+    rdfs:comment "A thematic ESG topic addressed by indicators, standards, and reporting obligations."@en,
+        "Topik ESG"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/topic/climate> ;
+    skos:definition "A subject area used to organize disclosures, risks, impacts, and indicators across ESG frameworks."@en .
+
+av-core:ReportingOrganization a owl:Class ;
+    rdfs:label "مؤسسة الإبلاغ"@ar,
+        "Berichtsorganisation"@de,
+        "Reporting Organization"@en,
+        "Organización informante"@es,
+        "Reporting Organization"@fr,
+        "Organisasi Pelaporan"@id,
+        "Organizzazione di rendicontazione"@it,
+        "報告組織"@ja,
+        "보고 조직"@ko,
+        "Rapporterende organisatie"@nl,
+        "Reporting Organization"@ru,
+        "报告组织"@zh ;
+    rdfs:comment "An organization that prepares and publishes ESG disclosures within the platform."@en,
+        "Organisasi Pelapor"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/reporting-organization> ;
+    rdfs:subClassOf av-core:Organization ;
+    skos:definition "An organization that acts as the reporting boundary owner for sustainability data, calculations, and disclosures."@en .
+
+av-core:SectorIndicatorBundle a owl:Class ;
+    rdfs:label "Sector indicator bundle"@ar,
+        "Sector indicator bundle"@de,
+        "Sector indicator bundle"@en,
+        "Sector indicator bundle"@es,
+        "Sector indicator bundle"@id,
+        "Sector indicator bundle"@it,
+        "Sector indicator bundle"@ja,
+        "Sector indicator bundle"@ko,
+        "Sector indicator bundle"@nl,
+        "Sector indicator bundle"@zh ;
+    rdfs:comment "A helper class for sector-scoped indicator activation bundles used by mappings and overlays."@en ;
+    skos:definition "Collection resource representing active indicators for a sector profile."@en .
+
+av-core:TenantProfile a owl:Class ;
+    rdfs:label "Tenant Profile"@ar,
+        "Tenant Profile"@de,
+        "Tenant Profile"@en,
+        "Tenant Profile"@es,
+        "Tenant Profile"@fr,
+        "Tenant Profile"@id,
+        "Tenant Profile"@it,
+        "Tenant Profile"@ja,
+        "Tenant Profile"@ko,
+        "Tenant Profile"@nl,
+        "Tenant Profile"@ru,
+        "Tenant Profile"@zh ;
+    rdfs:comment "The platform profile representing one tenant organization and its operating context."@en,
+        "Profil Tenant"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/tenant/contoso> ;
+    skos:definition "A multi-tenant control object that identifies a tenant, its sector profile, and its integration context within the platform."@en .
+
+av-core:EnvironmentalTopic a owl:Class ;
+    rdfs:label "Environmental Topic"@ar,
+        "Environmental Topic"@de,
+        "Environmental Topic"@en,
+        "Environmental Topic"@es,
+        "Environmental Topic"@fr,
+        "Environmental Topic"@id,
+        "Environmental Topic"@it,
+        "Environmental Topic"@ja,
+        "Environmental Topic"@ko,
+        "Environmental Topic"@nl,
+        "Environmental Topic"@ru,
+        "Environmental Topic"@zh ;
+    rdfs:comment "An ESG topic belonging to the environmental dimension."@en,
+        "Topik Lingkungan"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue av-core:Environmental ;
+            owl:onProperty av-core:hasDimension ],
+        av-core:ESGTopic ;
+    skos:definition "A topic representing environmental impacts, dependencies, or performance themes."@en .
+
+av-core:Organization a owl:Class ;
+    rdfs:label "مؤسسة"@ar,
+        "Organisation"@de,
+        "Organization"@en,
+        "Organización"@es,
+        "Organization"@fr,
+        "Organisasi"@id,
+        "Organizzazione"@it,
+        "組織"@ja,
+        "조직"@ko,
+        "Organisatie"@nl,
+        "Organization"@ru,
+        "组织"@zh ;
+    rdfs:comment "A shared organizational actor relevant to ESG reporting and governance."@en,
+        "Organisasi"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/organization/contoso> ;
+    rdfs:subClassOf org:Organization ;
+    skos:definition "An organizational entity recognized by the platform as a participant in ESG governance, reporting, regulation, or value-chain activity."@en .
+
+av-core:Stakeholder a owl:Class ;
+    rdfs:label "Stakeholder"@ar,
+        "Stakeholder"@de,
+        "Stakeholder"@en,
+        "Stakeholder"@es,
+        "Stakeholder"@fr,
+        "Stakeholder"@id,
+        "Stakeholder"@it,
+        "Stakeholder"@ja,
+        "Stakeholder"@ko,
+        "Stakeholder"@nl,
+        "Stakeholder"@ru,
+        "Stakeholder"@zh ;
+    rdfs:comment "A person or group affected by or influencing the ESG performance of an organization."@en,
+        "Pemangku Kepentingan"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/stakeholder/generic> ;
+    skos:definition "A human stakeholder group that has an interest in, is affected by, or can affect ESG outcomes."@en .
+
+av-core:GovernanceTopic a owl:Class ;
+    rdfs:label "Governance Topic"@ar,
+        "Governance Topic"@de,
+        "Governance Topic"@en,
+        "Governance Topic"@es,
+        "Governance Topic"@fr,
+        "Governance Topic"@id,
+        "Governance Topic"@it,
+        "Governance Topic"@ja,
+        "Governance Topic"@ko,
+        "Governance Topic"@nl,
+        "Governance Topic"@ru,
+        "Governance Topic"@zh ;
+    rdfs:comment "An ESG topic belonging to the governance dimension."@en,
+        "Topik Tata Kelola"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue av-core:Governance ;
+            owl:onProperty av-core:hasDimension ],
+        av-core:ESGTopic ;
+    skos:definition "A topic representing governance, conduct, controls, integrity, and oversight themes."@en .
+
+av-core:Standard a owl:Class ;
+    rdfs:label "Standard"@ar,
+        "Standard"@de,
+        "Standard"@en,
+        "Standard"@es,
+        "Standard"@fr,
+        "Standard"@id,
+        "Standard"@it,
+        "Standard"@ja,
+        "Standard"@ko,
+        "Standard"@nl,
+        "Standard"@ru,
+        "Standard"@zh ;
+    rdfs:comment "A single standard, topic standard, or disclosure standard within a reporting framework."@en,
+        "Standar"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/standard/esrs-e1> ;
+    skos:definition "A formally issued standard or topic-specific document that defines disclosure requirements or guidance."@en .
+
+av-core:SocialTopic a owl:Class ;
+    rdfs:label "Social Topic"@ar,
+        "Social Topic"@de,
+        "Social Topic"@en,
+        "Social Topic"@es,
+        "Social Topic"@fr,
+        "Social Topic"@id,
+        "Social Topic"@it,
+        "Social Topic"@ja,
+        "Social Topic"@ko,
+        "Social Topic"@nl,
+        "Social Topic"@ru,
+        "Social Topic"@zh ;
+    rdfs:comment "An ESG topic belonging to the social dimension."@en,
+        "Topik Sosial"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue av-core:Social ;
+            owl:onProperty av-core:hasDimension ],
+        av-core:ESGTopic ;
+    skos:definition "A topic representing workforce, community, value-chain worker, human rights, or consumer-related themes."@en .
+
+av-core:ReportingFramework a owl:Class ;
+    rdfs:label "الإبلاغ Framework"@ar,
+        "Bericht Framework"@de,
+        "Reporting Framework"@en,
+        "Reporte Framework"@es,
+        "Reporting Framework"@fr,
+        "Pelaporan Framework"@id,
+        "Rendicontazione Framework"@it,
+        "報告 Framework"@ja,
+        "보고 Framework"@ko,
+        "Rapportage Framework"@nl,
+        "Reporting Framework"@ru,
+        "报告 Framework"@zh ;
+    rdfs:comment "A sustainability reporting framework or regulation used to structure disclosures."@en,
+        "Kerangka Pelaporan"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/framework/esrs> ;
+    skos:definition "A framework that organizes reporting requirements, disclosures, and presentation logic."@en .
+
+av-core:Jurisdiction a owl:Class ;
+    rdfs:label "Jurisdiction"@ar,
+        "Jurisdiction"@de,
+        "Jurisdiction"@en,
+        "Jurisdiction"@es,
+        "Jurisdiction"@fr,
+        "Jurisdiction"@id,
+        "Jurisdiction"@it,
+        "Jurisdiction"@ja,
+        "Jurisdiction"@ko,
+        "Jurisdiction"@nl,
+        "Jurisdiction"@ru,
+        "Jurisdiction"@zh ;
+    rdfs:comment "A regulatory or geographic jurisdiction relevant to reporting obligations."@en,
+        "Yurisdiksi"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/jurisdiction/eu> ;
+    skos:definition "A territorial or regulatory context used to determine applicable rules, regulators, and reporting regimes."@en .
+
+av-core:SectorClassification a owl:Class ;
+    rdfs:label "Sector Classification"@ar,
+        "Sector Classification"@de,
+        "Sector Classification"@en,
+        "Sector Classification"@es,
+        "Sector Classification"@fr,
+        "Sector Classification"@id,
+        "Sector Classification"@it,
+        "Sector Classification"@ja,
+        "Sector Classification"@ko,
+        "Sector Classification"@nl,
+        "Sector Classification"@ru,
+        "Sector Classification"@zh ;
+    rdfs:comment "A sector or industry classification concept used to scope organizations or indicators."@en,
+        "Klasifikasi Sektor"@id ;
+    rdfs:seeAlso <https://annasvijaya.com/examples/sector/manufacturing> ;
+    skos:definition "A classification concept used to identify industries, sectors, or sector-specific applicability."@en .
+
+
+av-core:Datapoint a owl:Class ;
+    rdfs:label "Datapoint"@en ;
+    skos:definition "A single reported or extracted value for a metric, bound to a reporting period, unit, reporting entity, and optional dimension qualifiers."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/core> .

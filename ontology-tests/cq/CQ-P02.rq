@@ -1,0 +1,6 @@
+PREFIX av-prov: <https://annasvijaya.com/ontology/provenance#>
+SELECT ?value ?page ?quote WHERE {
+  ?value av-prov:hasProvenance ?p .
+  ?p av-prov:page ?page .
+  OPTIONAL { ?p av-prov:textQuote ?quote }
+}

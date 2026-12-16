@@ -1,0 +1,6 @@
+PREFIX av-rpt: <https://annasvijaya.com/ontology/reporting#>
+PREFIX av-core: <https://annasvijaya.com/ontology/core#>
+SELECT ?value WHERE {
+  ?value a av-rpt:ReportedValue .
+  FILTER NOT EXISTS { ?value av-core:hasReportingPeriod ?p }
+}

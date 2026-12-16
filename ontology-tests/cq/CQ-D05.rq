@@ -1,0 +1,6 @@
+PREFIX av-core: <https://annasvijaya.com/ontology/core#>
+SELECT ?period ?start ?end WHERE {
+  ?period a av-core:ReportingPeriod ;
+          av-core:startDate ?start ;
+          av-core:endDate ?end .
+}

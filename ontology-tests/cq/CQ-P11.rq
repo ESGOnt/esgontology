@@ -1,0 +1,6 @@
+PREFIX av-core: <https://annasvijaya.com/ontology/core#>
+PREFIX av-prov: <https://annasvijaya.com/ontology/provenance#>
+SELECT (COUNT(?v) AS ?withoutProvenance) WHERE {
+  ?v a av-core:Datapoint .
+  FILTER NOT EXISTS { ?v av-prov:hasProvenance ?p }
+}

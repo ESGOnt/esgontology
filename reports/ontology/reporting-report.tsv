@@ -1,0 +1,126 @@
+Level	Rule Name	Subject	Property	Value
+ERROR	deprecated_class_reference	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:subClassOf	https://annasvijaya.com/ontology/reporting#RestatedValue
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#Assurance	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#AuditLog	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#AuditOpinion	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#Auditor	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#BoardApproval	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#CalculationNote	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#ComplianceStatement	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#DataLineage	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#DisclosureIndex	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#ESRSReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#GRIReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#IFRSReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#IndexEntry	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#IntegratedReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#LimitedAssurance	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#NarrativeDisclosure	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#NoAssurance	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#ReasonableAssurance	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#RegulatorySubmission	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#RestatedValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#SASBReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#SustainabilityReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#TCFDReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#TNFDReport	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#affectsValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#approvalDate	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#approvedBy	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#approvedByRole	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#assuranceScope	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#assuranceStandard	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#auditorAccreditation	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#auditorName	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#changeReason	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#changeTimestamp	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#changeType	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#changedBy	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#complianceLevel	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#compliesWithFramework	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#correctedValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#coveragePercentage	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#createdBy	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#derivedFromValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#disclosureStatus	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#emissionFactorUsed	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#forPeriod	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasAssurance	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasAuditOpinion	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasCalculationNote	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasComplianceWith	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasDataLineage	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasFramework	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasNumericValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasRegulatorySubmission	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#hasUnit	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#iXBRLTag	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#indexEntry	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#indexType	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#isComparativePeriod	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#limitations	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#lineageCreatedAt	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#mandatoryItemsCovered	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#mandatoryItemsTotal	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#methodology	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#narrativeText	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#newValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#omittedItems	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#opinionDate	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#opinionText	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#opinionType	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#originalValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#pageReference	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#previousValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportDate	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportTitle	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportedValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportingBoundary	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportsIndicator	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportsOn	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#reportsQualIndicator	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#restatedReason	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#restates	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#sourceDocument	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#standardRef	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#standardReference	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#submissionDate	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#submissionFormat	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#submissionReference	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#submittedTo	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#tenantId	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#throughCoreValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#throughMeasurement	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#throughStandardValue	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#verifiedBy	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#xbrlContextRef	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#xbrlDecimals	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#xbrlElementName	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#xbrlTaggedAs	IAO:0000115	
+WARN	missing_definition	https://annasvijaya.com/ontology/reporting#xbrlTaxonomy	IAO:0000115	
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Berichtswert@de
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Nilai Pelaporan@id
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Rapportagewaarde@nl
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Reporting Value@en
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Reporting Value@fr
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Reporting Value@ru
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Valor reportado@es
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	Valore di rendicontazione@it
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	???? ???????@ar
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	???@ja
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	???@zh
+WARN	missing_obsolete_label	https://annasvijaya.com/ontology/reporting#ReportingValue	rdfs:label	?? ?@ko
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#Assurance	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#AuditLog	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#AuditOpinion	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#Auditor	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#BoardApproval	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#CalculationNote	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#ComplianceStatement	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#DataLineage	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#DisclosureIndex	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#IndexEntry	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#NarrativeDisclosure	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#RegulatorySubmission	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#SustainabilityReport	rdfs:subClassOf	
+INFO	missing_superclass	https://annasvijaya.com/ontology/reporting#iXBRLTag	rdfs:subClassOf	

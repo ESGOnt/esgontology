@@ -1,0 +1,4 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?dp ?dr WHERE {
+  ?dp av-std:inDisclosureRequirement ?dr .
+}

@@ -1,0 +1,4 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?dp ?term WHERE {
+  ?dp av-std:mappedToTerm ?term .
+}

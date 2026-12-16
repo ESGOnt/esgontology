@@ -1,0 +1,1669 @@
+@prefix av-asmnt: <https://annasvijaya.com/ontology/assessment#> .
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ops: <https://annasvijaya.com/ontology/operations#> .
+@prefix av-rpt: <https://annasvijaya.com/ontology/reporting#> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://annasvijaya.com/ontology/reporting> a owl:Ontology ;
+    rdfs:label "AV ESG الإبلاغ Ontology"@ar,
+        "AV ESG Bericht Ontology"@de,
+        "AV ESG Reporting Ontology"@en,
+        "AV ESG Reporte Ontology"@es,
+        "AV ESG Pelaporan Ontology"@id,
+        "AV ESG Rendicontazione Ontology"@it,
+        "AV ESG 報告 Ontology"@ja,
+        "AV ESG 보고 Ontology"@ko,
+        "AV ESG Rapportage Ontology"@nl,
+        "AV ESG 报告 Ontology"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Defines shared report, disclosure, lineage, assurance, audit-log, compliance, disclosure-index, and regulatory filing semantics for the AV ESG ontology platform."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "AV ESG Reporting Ontology"@en ;
+    vann:preferredNamespacePrefix "av-rpt" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/ontology/reporting#" ;
+    rdfs:comment "Shared reporting vocabulary for sustainability reports, reported values, auditability, assurance, and iXBRL filing."@en,
+        "Kosakata pelaporan bersama untuk laporan keberlanjutan, nilai yang dilaporkan, auditabilitas, asurans, dan filing iXBRL."@id ;
+    owl:imports prov:,
+        <https://annasvijaya.com/ontology/assessment>,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/operations>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/reporting/1.1.0> .
+
+av-rpt:DefaultESRSiXBRLTag a owl:NamedIndividual,
+        av-rpt:iXBRLTag ;
+    rdfs:label "Default ESRS iXBRL tag"@ar,
+        "Default ESRS iXBRL tag"@de,
+        "Default ESRS iXBRL tag"@en,
+        "Default ESRS iXBRL tag"@es,
+        "Default ESRS iXBRL tag"@id,
+        "Default ESRS iXBRL tag"@it,
+        "Default ESRS iXBRL tag"@ja,
+        "Default ESRS iXBRL tag"@ko,
+        "Default ESRS iXBRL tag"@nl,
+        "Default ESRS iXBRL tag"@zh ;
+    av-rpt:xbrlContextRef "CurrentYearDuration" ;
+    av-rpt:xbrlDecimals -3 ;
+    av-rpt:xbrlElementName "esrs:GrossScope1GHGEmissions" ;
+    av-rpt:xbrlTaxonomy "EFRAG-ESRS-2023" .
+
+av-rpt:ESRSReport a owl:Class ;
+    rdfs:label "ESRS تقرير"@ar,
+        "ESRS Bericht"@de,
+        "ESRS Report"@en,
+        "ESRS Informe"@es,
+        "ESRS Report"@fr,
+        "ESRS Laporan"@id,
+        "ESRS Report"@it,
+        "ESRS 報告書"@ja,
+        "ESRS 보고서"@ko,
+        "ESRS Rapport"@nl,
+        "ESRS Report"@ru,
+        "ESRS 报告"@zh ;
+    rdfs:comment "ESRS Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan ESRS"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:FiveHopLineagePattern a owl:NamedIndividual ;
+    rdfs:label "Five-hop المنشأ pattern"@ar,
+        "Five-hop Herkunft Pattern"@de,
+        "Five-hop lineage pattern"@en,
+        "Five-hop Linaje Pattern"@es,
+        "Five-hop Lineage Pattern"@id,
+        "Five-hop Tracciabilità Pattern"@it,
+        "Five-hop 来歴 pattern"@ja,
+        "Five-hop 계보 pattern"@ko,
+        "Five-hop Lineage Pattern"@nl,
+        "Five-hop 血缘 pattern"@zh ;
+    rdfs:comment "Canonical lineage pattern for reporting values: DataSource → Measurement → CoreIndicatorValue → StandardIndicatorValue → ReportingValue."@en ;
+    skos:definition "Reference lineage pattern that documents the mandatory provenance chain for AV ESG reporting values."@en .
+
+av-rpt:GRIReport a owl:Class ;
+    rdfs:label "GRI تقرير"@ar,
+        "GRI Bericht"@de,
+        "GRI Report"@en,
+        "GRI Informe"@es,
+        "GRI Report"@fr,
+        "GRI Laporan"@id,
+        "GRI Report"@it,
+        "GRI 報告書"@ja,
+        "GRI 보고서"@ko,
+        "GRI Rapport"@nl,
+        "GRI Report"@ru,
+        "GRI 报告"@zh ;
+    rdfs:comment "GRI Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan GRI"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:IFRSReport a owl:Class ;
+    rdfs:label "IFRS تقرير"@ar,
+        "IFRS Bericht"@de,
+        "IFRS Report"@en,
+        "IFRS Informe"@es,
+        "IFRS Report"@fr,
+        "IFRS Laporan"@id,
+        "IFRS Report"@it,
+        "IFRS 報告書"@ja,
+        "IFRS 보고서"@ko,
+        "IFRS Rapport"@nl,
+        "IFRS Report"@ru,
+        "IFRS 报告"@zh ;
+    rdfs:comment "IFRS Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan IFRS"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:IntegratedReport a owl:Class ;
+    rdfs:label "Integrated تقرير"@ar,
+        "Integrated Bericht"@de,
+        "Integrated Report"@en,
+        "Integrated Informe"@es,
+        "Integrated Report"@fr,
+        "Integrated Laporan"@id,
+        "Integrated Report"@it,
+        "Integrated 報告書"@ja,
+        "Integrated 보고서"@ko,
+        "Integrated Rapport"@nl,
+        "Integrated Report"@ru,
+        "Integrated 报告"@zh ;
+    rdfs:comment "Integrated Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan Terintegrasi"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:LimitedAssurance_Default a owl:NamedIndividual,
+        av-rpt:LimitedAssurance ;
+    rdfs:label "Default limited assurance"@ar,
+        "Default limited assurance"@de,
+        "Default limited assurance"@en,
+        "Default limited assurance"@es,
+        "Default limited assurance"@id,
+        "Default limited assurance"@it,
+        "Default limited assurance"@ja,
+        "Default limited assurance"@ko,
+        "Default limited assurance"@nl,
+        "Default limited assurance"@zh ;
+    av-rpt:assuranceScope "Selected sustainability disclosures" ;
+    av-rpt:assuranceStandard "ISAE 3000" ;
+    av-rpt:hasAuditOpinion av-rpt:UnqualifiedOpinion .
+
+av-rpt:NoAssurance_Default a owl:NamedIndividual,
+        av-rpt:NoAssurance ;
+    rdfs:label "Default no assurance"@ar,
+        "Default no assurance"@de,
+        "Default no assurance"@en,
+        "Default no assurance"@es,
+        "Default no assurance"@id,
+        "Default no assurance"@it,
+        "Default no assurance"@ja,
+        "Default no assurance"@ko,
+        "Default no assurance"@nl,
+        "Default no assurance"@zh ;
+    av-rpt:assuranceScope "No external assurance" ;
+    av-rpt:assuranceStandard "Self-declared" .
+
+av-rpt:ReasonableAssurance_Default a owl:NamedIndividual,
+        av-rpt:ReasonableAssurance ;
+    rdfs:label "Default reasonable assurance"@ar,
+        "Default reasonable assurance"@de,
+        "Default reasonable assurance"@en,
+        "Default reasonable assurance"@es,
+        "Default reasonable assurance"@id,
+        "Default reasonable assurance"@it,
+        "Default reasonable assurance"@ja,
+        "Default reasonable assurance"@ko,
+        "Default reasonable assurance"@nl,
+        "Default reasonable assurance"@zh ;
+    av-rpt:assuranceScope "Expanded sustainability disclosures" ;
+    av-rpt:assuranceStandard "ISAE 3000" ;
+    av-rpt:hasAuditOpinion av-rpt:UnqualifiedOpinion .
+
+av-rpt:SASBReport a owl:Class ;
+    rdfs:label "SASB تقرير"@ar,
+        "SASB Bericht"@de,
+        "SASB Report"@en,
+        "SASB Informe"@es,
+        "SASB Report"@fr,
+        "SASB Laporan"@id,
+        "SASB Report"@it,
+        "SASB 報告書"@ja,
+        "SASB 보고서"@ko,
+        "SASB Rapport"@nl,
+        "SASB Report"@ru,
+        "SASB 报告"@zh ;
+    rdfs:comment "SASB Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan SASB"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:TCFDReport a owl:Class ;
+    rdfs:label "TCFD تقرير"@ar,
+        "TCFD Bericht"@de,
+        "TCFD Report"@en,
+        "TCFD Informe"@es,
+        "TCFD Report"@fr,
+        "TCFD Laporan"@id,
+        "TCFD Report"@it,
+        "TCFD 報告書"@ja,
+        "TCFD 보고서"@ko,
+        "TCFD Rapport"@nl,
+        "TCFD Report"@ru,
+        "TCFD 报告"@zh ;
+    rdfs:comment "TCFD Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan TCFD"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:TNFDReport a owl:Class ;
+    rdfs:label "TNFD تقرير"@ar,
+        "TNFD Bericht"@de,
+        "TNFD Report"@en,
+        "TNFD Informe"@es,
+        "TNFD Report"@fr,
+        "TNFD Laporan"@id,
+        "TNFD Report"@it,
+        "TNFD 報告書"@ja,
+        "TNFD 보고서"@ko,
+        "TNFD Rapport"@nl,
+        "TNFD Report"@ru,
+        "TNFD 报告"@zh ;
+    rdfs:comment "TNFD Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan TNFD"@id ;
+    rdfs:subClassOf av-rpt:SustainabilityReport ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:affectsValue a owl:ObjectProperty ;
+    rdfs:label "affects قيمة"@ar,
+        "Affects Wert"@de,
+        "affects value"@en,
+        "Affects Valor"@es,
+        "Affects Nilai"@id,
+        "Affects Valore"@it,
+        "affects 値"@ja,
+        "affects 값"@ko,
+        "Affects Waarde"@nl,
+        "affects 值"@zh ;
+    rdfs:comment "Links an audit-log entry to the reporting value it affects."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range av-rpt:ReportingValue .
+
+av-rpt:approvalDate a owl:DatatypeProperty ;
+    rdfs:label "approval date"@ar,
+        "approval date"@de,
+        "approval date"@en,
+        "approval date"@es,
+        "approval date"@id,
+        "approval date"@it,
+        "approval date"@ja,
+        "approval date"@ko,
+        "approval date"@nl,
+        "approval date"@zh ;
+    rdfs:comment "Stores the approval date."@en ;
+    rdfs:domain av-rpt:BoardApproval ;
+    rdfs:range xsd:date .
+
+av-rpt:approvedBy a owl:ObjectProperty ;
+    rdfs:label "approved by"@ar,
+        "approved by"@de,
+        "approved by"@en,
+        "approved by"@es,
+        "approved by"@id,
+        "approved by"@it,
+        "approved by"@ja,
+        "approved by"@ko,
+        "approved by"@nl,
+        "approved by"@zh ;
+    rdfs:comment "Links a report to a board approval record."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-rpt:BoardApproval .
+
+av-rpt:approvedByRole a owl:DatatypeProperty ;
+    rdfs:label "approved by role"@ar,
+        "approved by role"@de,
+        "approved by role"@en,
+        "approved by role"@es,
+        "approved by role"@id,
+        "approved by role"@it,
+        "approved by role"@ja,
+        "approved by role"@ko,
+        "approved by role"@nl,
+        "approved by role"@zh ;
+    rdfs:comment "Stores the approving role."@en ;
+    rdfs:domain av-rpt:BoardApproval ;
+    rdfs:range xsd:string .
+
+av-rpt:assuranceScope a owl:DatatypeProperty ;
+    rdfs:label "assurance scope"@ar,
+        "assurance scope"@de,
+        "assurance scope"@en,
+        "assurance scope"@es,
+        "assurance scope"@id,
+        "assurance scope"@it,
+        "assurance scope"@ja,
+        "assurance scope"@ko,
+        "assurance scope"@nl,
+        "assurance scope"@zh ;
+    rdfs:comment "Stores the scope of assurance."@en ;
+    rdfs:domain av-rpt:Assurance ;
+    rdfs:range xsd:string .
+
+av-rpt:assuranceStandard a owl:DatatypeProperty ;
+    rdfs:label "assurance standard"@ar,
+        "assurance standard"@de,
+        "assurance standard"@en,
+        "assurance standard"@es,
+        "assurance standard"@id,
+        "assurance standard"@it,
+        "assurance standard"@ja,
+        "assurance standard"@ko,
+        "assurance standard"@nl,
+        "assurance standard"@zh ;
+    rdfs:comment "Stores the assurance standard such as ISAE 3000 or AA1000."@en ;
+    rdfs:domain av-rpt:Assurance ;
+    rdfs:range xsd:string .
+
+av-rpt:auditorAccreditation a owl:DatatypeProperty ;
+    rdfs:label "auditor accreditation"@ar,
+        "auditor accreditation"@de,
+        "auditor accreditation"@en,
+        "auditor accreditation"@es,
+        "auditor accreditation"@id,
+        "auditor accreditation"@it,
+        "auditor accreditation"@ja,
+        "auditor accreditation"@ko,
+        "auditor accreditation"@nl,
+        "auditor accreditation"@zh ;
+    rdfs:comment "Stores auditor accreditation information."@en ;
+    rdfs:domain av-rpt:Auditor ;
+    rdfs:range xsd:string .
+
+av-rpt:auditorName a owl:DatatypeProperty ;
+    rdfs:label "auditor name"@ar,
+        "auditor name"@de,
+        "auditor name"@en,
+        "auditor name"@es,
+        "auditor name"@id,
+        "auditor name"@it,
+        "auditor name"@ja,
+        "auditor name"@ko,
+        "auditor name"@nl,
+        "auditor name"@zh ;
+    rdfs:comment "Stores the auditor name."@en ;
+    rdfs:domain av-rpt:Auditor ;
+    rdfs:range xsd:string .
+
+av-rpt:changeReason a owl:DatatypeProperty ;
+    rdfs:label "change reason"@ar,
+        "change reason"@de,
+        "change reason"@en,
+        "change reason"@es,
+        "change reason"@id,
+        "change reason"@it,
+        "change reason"@ja,
+        "change reason"@ko,
+        "change reason"@nl,
+        "change reason"@zh ;
+    rdfs:comment "Stores the rationale for the change."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:string .
+
+av-rpt:changeTimestamp a owl:DatatypeProperty ;
+    rdfs:label "change timestamp"@ar,
+        "change timestamp"@de,
+        "change timestamp"@en,
+        "change timestamp"@es,
+        "change timestamp"@id,
+        "change timestamp"@it,
+        "change timestamp"@ja,
+        "change timestamp"@ko,
+        "change timestamp"@nl,
+        "change timestamp"@zh ;
+    rdfs:comment "Stores the timestamp of the change."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:dateTime .
+
+av-rpt:changeType a owl:DatatypeProperty ;
+    rdfs:label "change type"@ar,
+        "change type"@de,
+        "change type"@en,
+        "change type"@es,
+        "change type"@id,
+        "change type"@it,
+        "change type"@ja,
+        "change type"@ko,
+        "change type"@nl,
+        "change type"@zh ;
+    rdfs:comment "Stores the type of change such as create, update, delete, or restate."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:string .
+
+av-rpt:changedBy a owl:DatatypeProperty ;
+    rdfs:label "changed by"@ar,
+        "changed by"@de,
+        "changed by"@en,
+        "changed by"@es,
+        "changed by"@id,
+        "changed by"@it,
+        "changed by"@ja,
+        "changed by"@ko,
+        "changed by"@nl,
+        "changed by"@zh ;
+    rdfs:comment "Stores the actor who changed the value."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:string .
+
+av-rpt:complianceLevel a owl:DatatypeProperty ;
+    rdfs:label "compliance level"@ar,
+        "compliance level"@de,
+        "compliance level"@en,
+        "compliance level"@es,
+        "compliance level"@id,
+        "compliance level"@it,
+        "compliance level"@ja,
+        "compliance level"@ko,
+        "compliance level"@nl,
+        "compliance level"@zh ;
+    rdfs:comment "Stores compliance level such as Full, Partial, or Referenced."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range xsd:string .
+
+av-rpt:compliesWithFramework a owl:ObjectProperty ;
+    rdfs:label "complies with framework"@ar,
+        "complies with framework"@de,
+        "complies with framework"@en,
+        "complies with framework"@es,
+        "complies with framework"@id,
+        "complies with framework"@it,
+        "complies with framework"@ja,
+        "complies with framework"@ko,
+        "complies with framework"@nl,
+        "complies with framework"@zh ;
+    rdfs:comment "Links a compliance statement to a framework."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range av-core:ReportingFramework .
+
+av-rpt:correctedValue a owl:DatatypeProperty ;
+    rdfs:label "corrected قيمة"@ar,
+        "Corrected Wert"@de,
+        "corrected value"@en,
+        "Corrected Valor"@es,
+        "Corrected Nilai"@id,
+        "Corrected Valore"@it,
+        "corrected 値"@ja,
+        "corrected 값"@ko,
+        "Corrected Waarde"@nl,
+        "corrected 值"@zh ;
+    rdfs:comment "Stores the corrected numeric value."@en ;
+    rdfs:domain av-rpt:RestatedValue ;
+    rdfs:range xsd:decimal .
+
+av-rpt:coveragePercentage a owl:DatatypeProperty ;
+    rdfs:label "coverage percentage"@ar,
+        "coverage percentage"@de,
+        "coverage percentage"@en,
+        "coverage percentage"@es,
+        "coverage percentage"@id,
+        "coverage percentage"@it,
+        "coverage percentage"@ja,
+        "coverage percentage"@ko,
+        "coverage percentage"@nl,
+        "coverage percentage"@zh ;
+    rdfs:comment "Stores the percentage of required items covered."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range xsd:decimal .
+
+av-rpt:createdBy a owl:DatatypeProperty ;
+    rdfs:label "created by"@ar,
+        "created by"@de,
+        "created by"@en,
+        "created by"@es,
+        "created by"@id,
+        "created by"@it,
+        "created by"@ja,
+        "created by"@ko,
+        "created by"@nl,
+        "created by"@zh ;
+    rdfs:comment "Stores the user or system that created the lineage record."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range xsd:string .
+
+av-rpt:derivedFromValue a owl:ObjectProperty ;
+    rdfs:label "derived from قيمة"@ar,
+        "Derived From Wert"@de,
+        "derived from value"@en,
+        "Derived From Valor"@es,
+        "Derived From Nilai"@id,
+        "Derived From Valore"@it,
+        "derived from 値"@ja,
+        "derived from 값"@ko,
+        "Derived From Waarde"@nl,
+        "derived from 值"@zh ;
+    rdfs:comment "Links a reporting value to the assessed standard indicator value from which it was derived."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-asmnt:StandardIndicatorValue ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+av-rpt:disclosureStatus a owl:DatatypeProperty ;
+    rdfs:label "disclosure status"@ar,
+        "disclosure status"@de,
+        "disclosure status"@en,
+        "disclosure status"@es,
+        "disclosure status"@id,
+        "disclosure status"@it,
+        "disclosure status"@ja,
+        "disclosure status"@ko,
+        "disclosure status"@nl,
+        "disclosure status"@zh ;
+    rdfs:comment "Stores whether the value is reported, omitted, estimated, restated, or not applicable."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range xsd:string .
+
+av-rpt:emissionFactorUsed a owl:ObjectProperty ;
+    rdfs:label "emission factor used"@ar,
+        "emission factor used"@de,
+        "emission factor used"@en,
+        "emission factor used"@es,
+        "emission factor used"@id,
+        "emission factor used"@it,
+        "emission factor used"@ja,
+        "emission factor used"@ko,
+        "emission factor used"@nl,
+        "emission factor used"@zh ;
+    rdfs:comment "Links a calculation note to the emission factor used."@en ;
+    rdfs:domain av-rpt:CalculationNote ;
+    rdfs:range av-ops:EmissionFactor .
+
+av-rpt:forPeriod a owl:ObjectProperty ;
+    rdfs:label "for فترة"@ar,
+        "For Zeitraum"@de,
+        "for period"@en,
+        "For Período"@es,
+        "For Periode"@id,
+        "For Periodo"@it,
+        "for 期間"@ja,
+        "for 기간"@ko,
+        "For Periode"@nl,
+        "for 期间"@zh ;
+    rdfs:comment "Links a report to the reporting period it covers."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-core:ReportingPeriod .
+
+av-rpt:hasAssurance a owl:ObjectProperty ;
+    rdfs:label "has assurance"@ar,
+        "has assurance"@de,
+        "has assurance"@en,
+        "has assurance"@es,
+        "has assurance"@id,
+        "has assurance"@it,
+        "has assurance"@ja,
+        "has assurance"@ko,
+        "has assurance"@nl,
+        "has assurance"@zh ;
+    rdfs:comment "Links a report to an assurance statement or level."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-rpt:Assurance .
+
+av-rpt:hasAuditOpinion a owl:ObjectProperty ;
+    rdfs:label "has audit opinion"@ar,
+        "has audit opinion"@de,
+        "has audit opinion"@en,
+        "has audit opinion"@es,
+        "has audit opinion"@id,
+        "has audit opinion"@it,
+        "has audit opinion"@ja,
+        "has audit opinion"@ko,
+        "has audit opinion"@nl,
+        "has audit opinion"@zh ;
+    rdfs:comment "Links an assurance record to its opinion."@en ;
+    rdfs:domain av-rpt:Assurance ;
+    rdfs:range av-rpt:AuditOpinion .
+
+av-rpt:hasCalculationNote a owl:ObjectProperty ;
+    rdfs:label "has calculation note"@ar,
+        "has calculation note"@de,
+        "has calculation note"@en,
+        "has calculation note"@es,
+        "has calculation note"@id,
+        "has calculation note"@it,
+        "has calculation note"@ja,
+        "has calculation note"@ko,
+        "has calculation note"@nl,
+        "has calculation note"@zh ;
+    rdfs:comment "Links a reporting value to a methodology note."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-rpt:CalculationNote .
+
+av-rpt:hasComplianceWith a owl:ObjectProperty ;
+    rdfs:label "has compliance with"@ar,
+        "has compliance with"@de,
+        "has compliance with"@en,
+        "has compliance with"@es,
+        "has compliance with"@id,
+        "has compliance with"@it,
+        "has compliance with"@ja,
+        "has compliance with"@ko,
+        "has compliance with"@nl,
+        "has compliance with"@zh ;
+    rdfs:comment "Links a report to a compliance statement."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-rpt:ComplianceStatement .
+
+av-rpt:hasDataLineage a owl:ObjectProperty ;
+    rdfs:label "has البيانات المنشأ"@ar,
+        "Has Daten Herkunft"@de,
+        "has data lineage"@en,
+        "Has Datos Linaje"@es,
+        "Has Data Lineage"@id,
+        "Has Dati Tracciabilità"@it,
+        "has データ 来歴"@ja,
+        "has 데이터 계보"@ko,
+        "Has Data Lineage"@nl,
+        "has 数据 血缘"@zh ;
+    rdfs:comment "Links a reporting value to its full five-hop data lineage record."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-rpt:DataLineage .
+
+av-rpt:hasFramework a owl:ObjectProperty ;
+    rdfs:label "has framework"@ar,
+        "has framework"@de,
+        "has framework"@en,
+        "has framework"@es,
+        "has framework"@id,
+        "has framework"@it,
+        "has framework"@ja,
+        "has framework"@ko,
+        "has framework"@nl,
+        "has framework"@zh ;
+    rdfs:comment "Links a report to a reporting framework used in the report."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-core:ReportingFramework .
+
+av-rpt:hasNumericValue a owl:DatatypeProperty ;
+    rdfs:label "has numeric قيمة"@ar,
+        "Has Numeric Wert"@de,
+        "has numeric value"@en,
+        "Has Numeric Valor"@es,
+        "Has Numeric Nilai"@id,
+        "Has Numeric Valore"@it,
+        "has numeric 値"@ja,
+        "has numeric 값"@ko,
+        "Has Numeric Waarde"@nl,
+        "has numeric 值"@zh ;
+    rdfs:comment "Stores the numeric value published in the report."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range xsd:decimal .
+
+av-rpt:hasRegulatorySubmission a owl:ObjectProperty ;
+    rdfs:label "has regulatory submission"@ar,
+        "has regulatory submission"@de,
+        "has regulatory submission"@en,
+        "has regulatory submission"@es,
+        "has regulatory submission"@id,
+        "has regulatory submission"@it,
+        "has regulatory submission"@ja,
+        "has regulatory submission"@ko,
+        "has regulatory submission"@nl,
+        "has regulatory submission"@zh ;
+    rdfs:comment "Links a report to a regulatory submission."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-rpt:RegulatorySubmission .
+
+av-rpt:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has وحدة"@ar,
+        "Has Einheit"@de,
+        "has unit"@en,
+        "Has Unidad"@es,
+        "Has Unit"@id,
+        "Has Unità"@it,
+        "has 単位"@ja,
+        "has 단위"@ko,
+        "Has Eenheid"@nl,
+        "has 单元"@zh ;
+    rdfs:comment "Associates a reporting value with a QUDT unit."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range qudt:Unit .
+
+av-rpt:indexEntry a owl:ObjectProperty ;
+    rdfs:label "index entry"@ar,
+        "index entry"@de,
+        "index entry"@en,
+        "index entry"@es,
+        "index entry"@id,
+        "index entry"@it,
+        "index entry"@ja,
+        "index entry"@ko,
+        "index entry"@nl,
+        "index entry"@zh ;
+    rdfs:comment "Links a disclosure index to its entries."@en ;
+    rdfs:domain av-rpt:DisclosureIndex ;
+    rdfs:range av-rpt:IndexEntry .
+
+av-rpt:indexType a owl:DatatypeProperty ;
+    rdfs:label "index type"@ar,
+        "index type"@de,
+        "index type"@en,
+        "index type"@es,
+        "index type"@id,
+        "index type"@it,
+        "index type"@ja,
+        "index type"@ko,
+        "index type"@nl,
+        "index type"@zh ;
+    rdfs:comment "Stores the type of disclosure index such as GRI, ESRS, or TCFD."@en ;
+    rdfs:domain av-rpt:DisclosureIndex ;
+    rdfs:range xsd:string .
+
+av-rpt:isComparativePeriod a owl:DatatypeProperty ;
+    rdfs:label "is comparative فترة"@ar,
+        "Is Comparative Zeitraum"@de,
+        "is comparative period"@en,
+        "Is Comparative Período"@es,
+        "Is Comparative Periode"@id,
+        "Is Comparative Periodo"@it,
+        "is comparative 期間"@ja,
+        "is comparative 기간"@ko,
+        "Is Comparative Periode"@nl,
+        "is comparative 期间"@zh ;
+    rdfs:comment "Flags whether the reporting value represents a comparative prior period."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range xsd:boolean .
+
+av-rpt:limitations a owl:DatatypeProperty ;
+    rdfs:label "limitations"@ar,
+        "limitations"@de,
+        "limitations"@en,
+        "limitations"@es,
+        "limitations"@id,
+        "limitations"@it,
+        "limitations"@ja,
+        "limitations"@ko,
+        "limitations"@nl,
+        "limitations"@zh ;
+    rdfs:comment "Stores caveats or assumptions affecting the value."@en ;
+    rdfs:domain av-rpt:CalculationNote ;
+    rdfs:range xsd:string .
+
+av-rpt:lineageCreatedAt a owl:DatatypeProperty ;
+    rdfs:label "المنشأ created at"@ar,
+        "Herkunft Created At"@de,
+        "lineage created at"@en,
+        "Linaje Created At"@es,
+        "Lineage Created At"@id,
+        "Tracciabilità Created At"@it,
+        "来歴 created at"@ja,
+        "계보 created at"@ko,
+        "Lineage Created At"@nl,
+        "血缘 created at"@zh ;
+    rdfs:comment "Stores the timestamp when lineage was assembled."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range xsd:dateTime .
+
+av-rpt:mandatoryItemsCovered a owl:DatatypeProperty ;
+    rdfs:label "إلزامي items covered"@ar,
+        "Verpflichtend Items Covered"@de,
+        "mandatory items covered"@en,
+        "Obligatorio Items Covered"@es,
+        "Wajib Items Covered"@id,
+        "Obbligatorio Items Covered"@it,
+        "必須 items covered"@ja,
+        "필수 items covered"@ko,
+        "Verplicht Items Covered"@nl,
+        "强制 items covered"@zh ;
+    rdfs:comment "Stores the number of mandatory items covered."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range xsd:integer .
+
+av-rpt:mandatoryItemsTotal a owl:DatatypeProperty ;
+    rdfs:label "إلزامي items total"@ar,
+        "Verpflichtend Items Total"@de,
+        "mandatory items total"@en,
+        "Obligatorio Items Total"@es,
+        "Wajib Items Total"@id,
+        "Obbligatorio Items Total"@it,
+        "必須 items total"@ja,
+        "필수 items total"@ko,
+        "Verplicht Items Total"@nl,
+        "强制 items total"@zh ;
+    rdfs:comment "Stores the total number of mandatory items."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range xsd:integer .
+
+av-rpt:methodology a owl:DatatypeProperty ;
+    rdfs:label "methodology"@ar,
+        "methodology"@de,
+        "methodology"@en,
+        "methodology"@es,
+        "methodology"@id,
+        "methodology"@it,
+        "methodology"@ja,
+        "methodology"@ko,
+        "methodology"@nl,
+        "methodology"@zh ;
+    rdfs:comment "Stores the methodology used to derive the value."@en ;
+    rdfs:domain av-rpt:CalculationNote ;
+    rdfs:range xsd:string .
+
+av-rpt:narrativeText a owl:DatatypeProperty ;
+    rdfs:label "narrative text"@ar,
+        "narrative text"@de,
+        "narrative text"@en,
+        "narrative text"@es,
+        "narrative text"@id,
+        "narrative text"@it,
+        "narrative text"@ja,
+        "narrative text"@ko,
+        "narrative text"@nl,
+        "narrative text"@zh ;
+    rdfs:comment "Stores narrative disclosure text in a language-tagged form."@en ;
+    rdfs:domain av-rpt:NarrativeDisclosure ;
+    rdfs:range rdf:langString .
+
+av-rpt:newValue a owl:DatatypeProperty ;
+    rdfs:label "new قيمة"@ar,
+        "New Wert"@de,
+        "new value"@en,
+        "New Valor"@es,
+        "New Nilai"@id,
+        "New Valore"@it,
+        "new 値"@ja,
+        "new 값"@ko,
+        "New Waarde"@nl,
+        "new 值"@zh ;
+    rdfs:comment "Stores the new numeric value after change."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:decimal .
+
+av-rpt:omittedItems a owl:DatatypeProperty ;
+    rdfs:label "omitted items"@ar,
+        "omitted items"@de,
+        "omitted items"@en,
+        "omitted items"@es,
+        "omitted items"@id,
+        "omitted items"@it,
+        "omitted items"@ja,
+        "omitted items"@ko,
+        "omitted items"@nl,
+        "omitted items"@zh ;
+    rdfs:comment "Stores omitted items and reasons."@en ;
+    rdfs:domain av-rpt:ComplianceStatement ;
+    rdfs:range xsd:string .
+
+av-rpt:opinionDate a owl:DatatypeProperty ;
+    rdfs:label "opinion date"@ar,
+        "opinion date"@de,
+        "opinion date"@en,
+        "opinion date"@es,
+        "opinion date"@id,
+        "opinion date"@it,
+        "opinion date"@ja,
+        "opinion date"@ko,
+        "opinion date"@nl,
+        "opinion date"@zh ;
+    rdfs:comment "Stores the opinion date."@en ;
+    rdfs:domain av-rpt:AuditOpinion ;
+    rdfs:range xsd:date .
+
+av-rpt:opinionText a owl:DatatypeProperty ;
+    rdfs:label "opinion text"@ar,
+        "opinion text"@de,
+        "opinion text"@en,
+        "opinion text"@es,
+        "opinion text"@id,
+        "opinion text"@it,
+        "opinion text"@ja,
+        "opinion text"@ko,
+        "opinion text"@nl,
+        "opinion text"@zh ;
+    rdfs:comment "Stores the detailed opinion text."@en ;
+    rdfs:domain av-rpt:AuditOpinion ;
+    rdfs:range xsd:string .
+
+av-rpt:opinionType a owl:DatatypeProperty ;
+    rdfs:label "opinion type"@ar,
+        "opinion type"@de,
+        "opinion type"@en,
+        "opinion type"@es,
+        "opinion type"@id,
+        "opinion type"@it,
+        "opinion type"@ja,
+        "opinion type"@ko,
+        "opinion type"@nl,
+        "opinion type"@zh ;
+    rdfs:comment "Stores the audit opinion type."@en ;
+    rdfs:domain av-rpt:AuditOpinion ;
+    rdfs:range xsd:string .
+
+av-rpt:originalValue a owl:DatatypeProperty ;
+    rdfs:label "original قيمة"@ar,
+        "Original Wert"@de,
+        "original value"@en,
+        "Original Valor"@es,
+        "Original Nilai"@id,
+        "Original Valore"@it,
+        "original 値"@ja,
+        "original 값"@ko,
+        "Original Waarde"@nl,
+        "original 值"@zh ;
+    rdfs:comment "Stores the original reported numeric value."@en ;
+    rdfs:domain av-rpt:RestatedValue ;
+    rdfs:range xsd:decimal .
+
+av-rpt:pageReference a owl:DatatypeProperty ;
+    rdfs:label "page reference"@ar,
+        "page reference"@de,
+        "page reference"@en,
+        "page reference"@es,
+        "page reference"@id,
+        "page reference"@it,
+        "page reference"@ja,
+        "page reference"@ko,
+        "page reference"@nl,
+        "page reference"@zh ;
+    rdfs:comment "Stores the page or section reference."@en ;
+    rdfs:domain av-rpt:IndexEntry ;
+    rdfs:range xsd:string .
+
+av-rpt:previousValue a owl:DatatypeProperty ;
+    rdfs:label "previous قيمة"@ar,
+        "Previous Wert"@de,
+        "previous value"@en,
+        "Previous Valor"@es,
+        "Previous Nilai"@id,
+        "Previous Valore"@it,
+        "previous 値"@ja,
+        "previous 값"@ko,
+        "Previous Waarde"@nl,
+        "previous 值"@zh ;
+    rdfs:comment "Stores the previous numeric value before change."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:decimal .
+
+av-rpt:reportDate a owl:DatatypeProperty ;
+    rdfs:label "تقرير date"@ar,
+        "Bericht Date"@de,
+        "report date"@en,
+        "Informe Date"@es,
+        "Laporan Date"@id,
+        "Report Date"@it,
+        "報告書 date"@ja,
+        "보고서 date"@ko,
+        "Rapport Date"@nl,
+        "报告 date"@zh ;
+    rdfs:comment "Stores the publication date of the report."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range xsd:date .
+
+av-rpt:reportTitle a owl:DatatypeProperty ;
+    rdfs:label "تقرير title"@ar,
+        "Bericht Title"@de,
+        "report title"@en,
+        "Informe Title"@es,
+        "Laporan Title"@id,
+        "Report Title"@it,
+        "報告書 title"@ja,
+        "보고서 title"@ko,
+        "Rapport Title"@nl,
+        "报告 title"@zh ;
+    rdfs:comment "Stores the report title."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range xsd:string .
+
+av-rpt:reportedValue a owl:ObjectProperty ;
+    rdfs:label "reported قيمة"@ar,
+        "Reported Wert"@de,
+        "reported value"@en,
+        "Reported Valor"@es,
+        "Reported Nilai"@id,
+        "Reported Valore"@it,
+        "reported 値"@ja,
+        "reported 값"@ko,
+        "Reported Waarde"@nl,
+        "reported 值"@zh ;
+    rdfs:comment "Links an index entry to the reporting value it references."@en ;
+    rdfs:domain av-rpt:IndexEntry ;
+    rdfs:range av-rpt:ReportingValue .
+
+av-rpt:reportingBoundary a owl:DatatypeProperty ;
+    rdfs:label "الإبلاغ boundary"@ar,
+        "Bericht Boundary"@de,
+        "reporting boundary"@en,
+        "Reporte Boundary"@es,
+        "Pelaporan Boundary"@id,
+        "Rendicontazione Boundary"@it,
+        "報告 boundary"@ja,
+        "보고 boundary"@ko,
+        "Rapportage Boundary"@nl,
+        "报告 boundary"@zh ;
+    rdfs:comment "Stores the reporting boundary applied in the report."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range xsd:string .
+
+av-rpt:reportsIndicator a owl:ObjectProperty ;
+    rdfs:label "reports indicator"@ar,
+        "reports indicator"@de,
+        "reports indicator"@en,
+        "reports indicator"@es,
+        "reports indicator"@id,
+        "reports indicator"@it,
+        "reports indicator"@ja,
+        "reports indicator"@ko,
+        "reports indicator"@nl,
+        "reports indicator"@zh ;
+    rdfs:comment "Links a reported value to the standard indicator it discloses."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-std:StandardIndicator .
+
+av-rpt:reportsOn a owl:ObjectProperty ;
+    rdfs:label "reports on"@ar,
+        "reports on"@de,
+        "reports on"@en,
+        "reports on"@es,
+        "reports on"@id,
+        "reports on"@it,
+        "reports on"@ja,
+        "reports on"@ko,
+        "reports on"@nl,
+        "reports on"@zh ;
+    rdfs:comment "Links a report to the reporting organization."@en ;
+    rdfs:domain av-rpt:SustainabilityReport ;
+    rdfs:range av-core:ReportingOrganization .
+
+av-rpt:reportsQualIndicator a owl:ObjectProperty ;
+    rdfs:label "reports qualitative indicator"@ar,
+        "reports qualitative indicator"@de,
+        "reports qualitative indicator"@en,
+        "reports qualitative indicator"@es,
+        "reports qualitative indicator"@id,
+        "reports qualitative indicator"@it,
+        "reports qualitative indicator"@ja,
+        "reports qualitative indicator"@ko,
+        "reports qualitative indicator"@nl,
+        "reports qualitative indicator"@zh ;
+    rdfs:comment "Links a narrative disclosure to the qualitative indicator it satisfies."@en ;
+    rdfs:domain av-rpt:NarrativeDisclosure ;
+    rdfs:range av-std:QualitativeIndicator .
+
+av-rpt:restatedReason a owl:DatatypeProperty ;
+    rdfs:label "restated reason"@ar,
+        "restated reason"@de,
+        "restated reason"@en,
+        "restated reason"@es,
+        "restated reason"@id,
+        "restated reason"@it,
+        "restated reason"@ja,
+        "restated reason"@ko,
+        "restated reason"@nl,
+        "restated reason"@zh ;
+    rdfs:comment "Stores the reason for restatement."@en ;
+    rdfs:domain av-rpt:RestatedValue ;
+    rdfs:range xsd:string .
+
+av-rpt:restates a owl:ObjectProperty ;
+    rdfs:label "restates"@ar,
+        "restates"@de,
+        "restates"@en,
+        "restates"@es,
+        "restates"@id,
+        "restates"@it,
+        "restates"@ja,
+        "restates"@ko,
+        "restates"@nl,
+        "restates"@zh ;
+    rdfs:comment "Links a restated value to the original reporting value."@en ;
+    rdfs:domain av-rpt:RestatedValue ;
+    rdfs:range av-rpt:ReportingValue .
+
+av-rpt:sourceDocument a owl:ObjectProperty ;
+    rdfs:label "source document"@ar,
+        "source document"@de,
+        "source document"@en,
+        "source document"@es,
+        "source document"@id,
+        "source document"@it,
+        "source document"@ja,
+        "source document"@ko,
+        "source document"@nl,
+        "source document"@zh ;
+    rdfs:comment "Identifies the original data source in the five-hop lineage chain."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range av-ops:DataSource .
+
+av-rpt:standardRef a owl:DatatypeProperty ;
+    rdfs:label "standard reference"@en ;
+    rdfs:comment "Stores the standard reference string such as GRI 305-1 or ESRS E1-6."@en ;
+    rdfs:domain av-rpt:IndexEntry ;
+    rdfs:range xsd:string .
+
+av-rpt:standardReference a owl:DatatypeProperty ;
+    rdfs:label "referenced standard"@en ;
+    rdfs:comment "Stores the external standard or method referenced."@en ;
+    rdfs:domain av-rpt:CalculationNote ;
+    rdfs:range xsd:string .
+
+av-rpt:submissionDate a owl:DatatypeProperty ;
+    rdfs:label "submission date"@ar,
+        "submission date"@de,
+        "submission date"@en,
+        "submission date"@es,
+        "submission date"@id,
+        "submission date"@it,
+        "submission date"@ja,
+        "submission date"@ko,
+        "submission date"@nl,
+        "submission date"@zh ;
+    rdfs:comment "Stores the submission date."@en ;
+    rdfs:domain av-rpt:RegulatorySubmission ;
+    rdfs:range xsd:date .
+
+av-rpt:submissionFormat a owl:DatatypeProperty ;
+    rdfs:label "submission format"@ar,
+        "submission format"@de,
+        "submission format"@en,
+        "submission format"@es,
+        "submission format"@id,
+        "submission format"@it,
+        "submission format"@ja,
+        "submission format"@ko,
+        "submission format"@nl,
+        "submission format"@zh ;
+    rdfs:comment "Stores the submission format such as iXBRL, PDF, or XBRL."@en ;
+    rdfs:domain av-rpt:RegulatorySubmission ;
+    rdfs:range xsd:string .
+
+av-rpt:submissionReference a owl:DatatypeProperty ;
+    rdfs:label "submission reference"@ar,
+        "submission reference"@de,
+        "submission reference"@en,
+        "submission reference"@es,
+        "submission reference"@id,
+        "submission reference"@it,
+        "submission reference"@ja,
+        "submission reference"@ko,
+        "submission reference"@nl,
+        "submission reference"@zh ;
+    rdfs:comment "Stores the external submission reference."@en ;
+    rdfs:domain av-rpt:RegulatorySubmission ;
+    rdfs:range xsd:string .
+
+av-rpt:submittedTo a owl:ObjectProperty ;
+    rdfs:label "submitted to"@ar,
+        "submitted to"@de,
+        "submitted to"@en,
+        "submitted to"@es,
+        "submitted to"@id,
+        "submitted to"@it,
+        "submitted to"@ja,
+        "submitted to"@ko,
+        "submitted to"@nl,
+        "submitted to"@zh ;
+    rdfs:comment "Links a regulatory submission to the regulatory body that received it."@en ;
+    rdfs:domain av-rpt:RegulatorySubmission ;
+    rdfs:range av-core:RegulatoryBody .
+
+av-rpt:tenantId a owl:DatatypeProperty ;
+    rdfs:label "tenant ID"@ar,
+        "tenant ID"@de,
+        "tenant ID"@en,
+        "tenant ID"@es,
+        "tenant ID"@id,
+        "tenant ID"@it,
+        "tenant ID"@ja,
+        "tenant ID"@ko,
+        "tenant ID"@nl,
+        "tenant ID"@zh ;
+    rdfs:comment "Stores tenant identifier for cross-store audit correlation."@en ;
+    rdfs:domain av-rpt:AuditLog ;
+    rdfs:range xsd:string .
+
+av-rpt:throughCoreValue a owl:ObjectProperty ;
+    rdfs:label "through core قيمة"@ar,
+        "Through Core Wert"@de,
+        "through core value"@en,
+        "Through Core Valor"@es,
+        "Through Core Nilai"@id,
+        "Through Core Valore"@it,
+        "through core 値"@ja,
+        "through core 값"@ko,
+        "Through Core Waarde"@nl,
+        "through core 值"@zh ;
+    rdfs:comment "Identifies the core indicator value in the five-hop lineage chain."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range av-asmnt:CoreIndicatorValue .
+
+av-rpt:throughMeasurement a owl:ObjectProperty ;
+    rdfs:label "through القياس"@ar,
+        "Through Messung"@de,
+        "through measurement"@en,
+        "Through Medición"@es,
+        "Through Pengukuran"@id,
+        "Through Misurazione"@it,
+        "through 測定"@ja,
+        "through 측정"@ko,
+        "Through Meting"@nl,
+        "through 测量"@zh ;
+    rdfs:comment "Identifies the measurement node in the five-hop lineage chain."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range av-ops:Measurement .
+
+av-rpt:throughStandardValue a owl:ObjectProperty ;
+    rdfs:label "through standard قيمة"@ar,
+        "Through Standard Wert"@de,
+        "through standard value"@en,
+        "Through Standard Valor"@es,
+        "Through Standard Nilai"@id,
+        "Through Standard Valore"@it,
+        "through standard 値"@ja,
+        "through standard 값"@ko,
+        "Through Standard Waarde"@nl,
+        "through standard 值"@zh ;
+    rdfs:comment "Identifies the standard indicator value in the five-hop lineage chain."@en ;
+    rdfs:domain av-rpt:DataLineage ;
+    rdfs:range av-asmnt:StandardIndicatorValue .
+
+av-rpt:verifiedBy a owl:ObjectProperty ;
+    rdfs:label "verified by"@ar,
+        "verified by"@de,
+        "verified by"@en,
+        "verified by"@es,
+        "verified by"@id,
+        "verified by"@it,
+        "verified by"@ja,
+        "verified by"@ko,
+        "verified by"@nl,
+        "verified by"@zh ;
+    rdfs:comment "Links a reporting value to the auditor that verified it."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-rpt:Auditor .
+
+av-rpt:xbrlContextRef a owl:DatatypeProperty ;
+    rdfs:label "XBRL context reference"@ar,
+        "XBRL context reference"@de,
+        "XBRL context reference"@en,
+        "XBRL context reference"@es,
+        "XBRL context reference"@id,
+        "XBRL context reference"@it,
+        "XBRL context reference"@ja,
+        "XBRL context reference"@ko,
+        "XBRL context reference"@nl,
+        "XBRL context reference"@zh ;
+    rdfs:comment "Stores the XBRL context reference."@en ;
+    rdfs:domain av-rpt:iXBRLTag ;
+    rdfs:range xsd:string .
+
+av-rpt:xbrlDecimals a owl:DatatypeProperty ;
+    rdfs:label "XBRL decimals"@ar,
+        "XBRL decimals"@de,
+        "XBRL decimals"@en,
+        "XBRL decimals"@es,
+        "XBRL decimals"@id,
+        "XBRL decimals"@it,
+        "XBRL decimals"@ja,
+        "XBRL decimals"@ko,
+        "XBRL decimals"@nl,
+        "XBRL decimals"@zh ;
+    rdfs:comment "Stores XBRL decimals precision."@en ;
+    rdfs:domain av-rpt:iXBRLTag ;
+    rdfs:range xsd:integer .
+
+av-rpt:xbrlElementName a owl:DatatypeProperty ;
+    rdfs:label "XBRL element name"@ar,
+        "XBRL element name"@de,
+        "XBRL element name"@en,
+        "XBRL element name"@es,
+        "XBRL element name"@id,
+        "XBRL element name"@it,
+        "XBRL element name"@ja,
+        "XBRL element name"@ko,
+        "XBRL element name"@nl,
+        "XBRL element name"@zh ;
+    rdfs:comment "Stores the iXBRL element QName or equivalent tag name."@en ;
+    rdfs:domain av-rpt:iXBRLTag ;
+    rdfs:range xsd:string .
+
+av-rpt:xbrlTaggedAs a owl:ObjectProperty ;
+    rdfs:label "XBRL tagged as"@ar,
+        "XBRL tagged as"@de,
+        "XBRL tagged as"@en,
+        "XBRL tagged as"@es,
+        "XBRL tagged as"@id,
+        "XBRL tagged as"@it,
+        "XBRL tagged as"@ja,
+        "XBRL tagged as"@ko,
+        "XBRL tagged as"@nl,
+        "XBRL tagged as"@zh ;
+    rdfs:comment "Links a reporting value to an iXBRL tag definition."@en ;
+    rdfs:domain av-rpt:ReportingValue ;
+    rdfs:range av-rpt:iXBRLTag .
+
+av-rpt:xbrlTaxonomy a owl:DatatypeProperty ;
+    rdfs:label "XBRL taxonomy"@ar,
+        "XBRL taxonomy"@de,
+        "XBRL taxonomy"@en,
+        "XBRL taxonomy"@es,
+        "XBRL taxonomy"@id,
+        "XBRL taxonomy"@it,
+        "XBRL taxonomy"@ja,
+        "XBRL taxonomy"@ko,
+        "XBRL taxonomy"@nl,
+        "XBRL taxonomy"@zh ;
+    rdfs:comment "Stores the XBRL taxonomy identifier."@en ;
+    rdfs:domain av-rpt:iXBRLTag ;
+    rdfs:range xsd:string .
+
+av-rpt:LimitedAssurance a owl:Class ;
+    rdfs:label "Limited Assurance"@ar,
+        "Limited Assurance"@de,
+        "Limited Assurance"@en,
+        "Limited Assurance"@es,
+        "Limited Assurance"@fr,
+        "Limited Assurance"@id,
+        "Limited Assurance"@it,
+        "Limited Assurance"@ja,
+        "Limited Assurance"@ko,
+        "Limited Assurance"@nl,
+        "Limited Assurance"@ru,
+        "Limited Assurance"@zh ;
+    rdfs:comment "Limited Assurance is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Asurans Terbatas"@id ;
+    rdfs:subClassOf av-rpt:Assurance ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:NoAssurance a owl:Class ;
+    rdfs:label "No Assurance"@ar,
+        "No Assurance"@de,
+        "No Assurance"@en,
+        "No Assurance"@es,
+        "No Assurance"@fr,
+        "No Assurance"@id,
+        "No Assurance"@it,
+        "No Assurance"@ja,
+        "No Assurance"@ko,
+        "No Assurance"@nl,
+        "No Assurance"@ru,
+        "No Assurance"@zh ;
+    rdfs:comment "No Assurance is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Tanpa Asurans"@id ;
+    rdfs:subClassOf av-rpt:Assurance ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:ReasonableAssurance a owl:Class ;
+    rdfs:label "Reasonable Assurance"@ar,
+        "Reasonable Assurance"@de,
+        "Reasonable Assurance"@en,
+        "Reasonable Assurance"@es,
+        "Reasonable Assurance"@fr,
+        "Reasonable Assurance"@id,
+        "Reasonable Assurance"@it,
+        "Reasonable Assurance"@ja,
+        "Reasonable Assurance"@ko,
+        "Reasonable Assurance"@nl,
+        "Reasonable Assurance"@ru,
+        "Reasonable Assurance"@zh ;
+    rdfs:comment "Reasonable Assurance is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Asurans Wajar"@id ;
+    rdfs:subClassOf av-rpt:Assurance ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:DisclosureIndex a owl:Class ;
+    rdfs:label "Disclosure Index"@ar,
+        "Disclosure Index"@de,
+        "Disclosure Index"@en,
+        "Disclosure Index"@es,
+        "Disclosure Index"@fr,
+        "Disclosure Index"@id,
+        "Disclosure Index"@it,
+        "Disclosure Index"@ja,
+        "Disclosure Index"@ko,
+        "Disclosure Index"@nl,
+        "Disclosure Index"@ru,
+        "Disclosure Index"@zh ;
+    rdfs:comment "Disclosure Index is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Indeks Pengungkapan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:NarrativeDisclosure a owl:Class ;
+    rdfs:label "Narrative Disclosure"@ar,
+        "Narrative Disclosure"@de,
+        "Narrative Disclosure"@en,
+        "Narrative Disclosure"@es,
+        "Narrative Disclosure"@fr,
+        "Narrative Disclosure"@id,
+        "Narrative Disclosure"@it,
+        "Narrative Disclosure"@ja,
+        "Narrative Disclosure"@ko,
+        "Narrative Disclosure"@nl,
+        "Narrative Disclosure"@ru,
+        "Narrative Disclosure"@zh ;
+    rdfs:comment "Narrative Disclosure is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Pengungkapan Naratif"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:UnqualifiedOpinion a owl:NamedIndividual,
+        av-rpt:AuditOpinion ;
+    rdfs:label "Unqualified opinion"@ar,
+        "Unqualified opinion"@de,
+        "Unqualified opinion"@en,
+        "Unqualified opinion"@es,
+        "Unqualified opinion"@id,
+        "Unqualified opinion"@it,
+        "Unqualified opinion"@ja,
+        "Unqualified opinion"@ko,
+        "Unqualified opinion"@nl,
+        "Unqualified opinion"@zh ;
+    av-rpt:opinionDate "2026-04-12"^^xsd:date ;
+    av-rpt:opinionText "The subject matter is fairly stated in all material respects." ;
+    av-rpt:opinionType "Unqualified" .
+
+av-rpt:Auditor a owl:Class ;
+    rdfs:label "Auditor"@ar,
+        "Auditor"@de,
+        "Auditor"@en,
+        "Auditor"@es,
+        "Auditor"@fr,
+        "Auditor"@id,
+        "Auditor"@it,
+        "Auditor"@ja,
+        "Auditor"@ko,
+        "Auditor"@nl,
+        "Auditor"@ru,
+        "Auditor"@zh ;
+    rdfs:comment "Auditor is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Auditor"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:BoardApproval a owl:Class ;
+    rdfs:label "Board Approval"@ar,
+        "Board Approval"@de,
+        "Board Approval"@en,
+        "Board Approval"@es,
+        "Board Approval"@fr,
+        "Board Approval"@id,
+        "Board Approval"@it,
+        "Board Approval"@ja,
+        "Board Approval"@ko,
+        "Board Approval"@nl,
+        "Board Approval"@ru,
+        "Board Approval"@zh ;
+    rdfs:comment "Board Approval is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Persetujuan Dewan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:IndexEntry a owl:Class ;
+    rdfs:label "Index Entry"@ar,
+        "Index Entry"@de,
+        "Index Entry"@en,
+        "Index Entry"@es,
+        "Index Entry"@fr,
+        "Index Entry"@id,
+        "Index Entry"@it,
+        "Index Entry"@ja,
+        "Index Entry"@ko,
+        "Index Entry"@nl,
+        "Index Entry"@ru,
+        "Index Entry"@zh ;
+    rdfs:comment "Index Entry is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Entri Indeks"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:RestatedValue a owl:Class ;
+    rdfs:label "Restated قيمة"@ar,
+        "Restated Wert"@de,
+        "Restated Value"@en,
+        "Restated Valor"@es,
+        "Restated Value"@fr,
+        "Restated Nilai"@id,
+        "Restated Valore"@it,
+        "Restated 値"@ja,
+        "Restated 값"@ko,
+        "Restated Waarde"@nl,
+        "Restated Value"@ru,
+        "Restated 值"@zh ;
+    rdfs:comment "Restated Value is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Nilai Disajikan Ulang"@id ;
+    rdfs:subClassOf av-rpt:ReportingValue ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:AuditOpinion a owl:Class ;
+    rdfs:label "Audit Opinion"@ar,
+        "Audit Opinion"@de,
+        "Audit Opinion"@en,
+        "Audit Opinion"@es,
+        "Audit Opinion"@fr,
+        "Audit Opinion"@id,
+        "Audit Opinion"@it,
+        "Audit Opinion"@ja,
+        "Audit Opinion"@ko,
+        "Audit Opinion"@nl,
+        "Audit Opinion"@ru,
+        "Audit Opinion"@zh ;
+    rdfs:comment "Audit Opinion is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Opini Audit"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:CalculationNote a owl:Class ;
+    rdfs:label "Calculation Note"@ar,
+        "Calculation Note"@de,
+        "Calculation Note"@en,
+        "Calculation Note"@es,
+        "Calculation Note"@fr,
+        "Calculation Note"@id,
+        "Calculation Note"@it,
+        "Calculation Note"@ja,
+        "Calculation Note"@ko,
+        "Calculation Note"@nl,
+        "Calculation Note"@ru,
+        "Calculation Note"@zh ;
+    rdfs:comment "Calculation Note is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Catatan Perhitungan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:RegulatorySubmission a owl:Class ;
+    rdfs:label "Regulatory Submission"@ar,
+        "Regulatory Submission"@de,
+        "Regulatory Submission"@en,
+        "Regulatory Submission"@es,
+        "Regulatory Submission"@fr,
+        "Regulatory Submission"@id,
+        "Regulatory Submission"@it,
+        "Regulatory Submission"@ja,
+        "Regulatory Submission"@ko,
+        "Regulatory Submission"@nl,
+        "Regulatory Submission"@ru,
+        "Regulatory Submission"@zh ;
+    rdfs:comment "Regulatory Submission is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Pengajuan Regulasi"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:iXBRLTag a owl:Class ;
+    rdfs:label "iXBRL Tag"@ar,
+        "iXBRL Tag"@de,
+        "iXBRL Tag"@en,
+        "iXBRL Tag"@es,
+        "iXBRL Tag"@fr,
+        "iXBRL Tag"@id,
+        "iXBRL Tag"@it,
+        "iXBRL Tag"@ja,
+        "iXBRL Tag"@ko,
+        "iXBRL Tag"@nl,
+        "iXBRL Tag"@ru,
+        "iXBRL Tag"@zh ;
+    rdfs:comment "iXBRL Tag is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Tag iXBRL"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:Assurance a owl:Class ;
+    rdfs:label "توكيد"@ar,
+        "Prüfung"@de,
+        "Assurance"@en,
+        "Aseguramiento"@es,
+        "Assurance"@fr,
+        "Asurans"@id,
+        "Attestazione"@it,
+        "保証"@ja,
+        "보증"@ko,
+        "Assurance"@nl,
+        "Assurance"@ru,
+        "鉴证"@zh ;
+    rdfs:comment "Assurance is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Asurans"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:ComplianceStatement a owl:Class ;
+    rdfs:label "Compliance Statement"@ar,
+        "Compliance Statement"@de,
+        "Compliance Statement"@en,
+        "Compliance Statement"@es,
+        "Compliance Statement"@fr,
+        "Compliance Statement"@id,
+        "Compliance Statement"@it,
+        "Compliance Statement"@ja,
+        "Compliance Statement"@ko,
+        "Compliance Statement"@nl,
+        "Compliance Statement"@ru,
+        "Compliance Statement"@zh ;
+    rdfs:comment "Compliance Statement is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Pernyataan Kepatuhan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:DataLineage a owl:Class ;
+    rdfs:label "سجل منشأ البيانات"@ar,
+        "Datenherkunft"@de,
+        "Data Lineage"@en,
+        "Linaje de datos"@es,
+        "Data Lineage"@fr,
+        "Lineage Data"@id,
+        "Tracciabilità dei dati"@it,
+        "データ来歴"@ja,
+        "데이터 계보"@ko,
+        "Datalijnage"@nl,
+        "Data Lineage"@ru,
+        "数据血缘"@zh ;
+    rdfs:comment "Data Lineage is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Lineage Data"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:AuditLog a owl:Class ;
+    rdfs:label "Audit Log"@ar,
+        "Audit Log"@de,
+        "Audit Log"@en,
+        "Audit Log"@es,
+        "Audit Log"@fr,
+        "Audit Log"@id,
+        "Audit Log"@it,
+        "Audit Log"@ja,
+        "Audit Log"@ko,
+        "Audit Log"@nl,
+        "Audit Log"@ru,
+        "Audit Log"@zh ;
+    rdfs:comment "Audit Log is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Log Audit"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+
+av-rpt:ReportingValue a owl:Class ;
+    rdfs:label "قيمة الإبلاغ"@ar,
+        "Berichtswert"@de,
+        "Reporting Value"@en,
+        "Valor reportado"@es,
+        "Reporting Value"@fr,
+        "Nilai Pelaporan"@id,
+        "Valore di rendicontazione"@it,
+        "報告値"@ja,
+        "보고 값"@ko,
+        "Rapportagewaarde"@nl,
+        "Reporting Value"@ru,
+        "报告值"@zh ;
+    rdfs:comment "Reporting Value is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Nilai Pelaporan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy <https://annasvijaya.com/ontology/core#Datapoint> .
+
+av-rpt:SustainabilityReport a owl:Class ;
+    rdfs:label "تقرير الاستدامة"@ar,
+        "Nachhaltigkeitsbericht"@de,
+        "Sustainability Report"@en,
+        "Informe de sostenibilidad"@es,
+        "Sustainability Report"@fr,
+        "Laporan Keberlanjutan"@id,
+        "Relazione di sostenibilità"@it,
+        "サステナビリティ報告書"@ja,
+        "지속가능성 보고서"@ko,
+        "Duurzaamheidsrapport"@nl,
+        "Sustainability Report"@ru,
+        "可持续发展报告"@zh ;
+    rdfs:comment "Sustainability Report is part of the shared reporting vocabulary used for reported disclosures, auditability, assurance, or regulatory filing."@en,
+        "Laporan Keberlanjutan"@id ;
+    skos:definition "A schema class in the reporting module used to model ESG reports, published values, lineage, assurance, and filing metadata."@en .
+

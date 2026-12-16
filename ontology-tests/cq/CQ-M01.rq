@@ -1,0 +1,4 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?term ?dp WHERE {
+  ?term av-std:mapsToESRSDataPoint ?dp .
+}

@@ -1,0 +1,1848 @@
+@prefix av-asmnt: <https://annasvijaya.com/ontology/assessment#> .
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://annasvijaya.com/ontology/assessment> a owl:Ontology ;
+    rdfs:label "AV ESG تقييم Ontology"@ar,
+        "AV ESG Bewertung Ontology"@de,
+        "AV ESG Assessment Ontology"@en,
+        "AV ESG Evaluación Ontology"@es,
+        "AV ESG Penilaian Ontology"@id,
+        "AV ESG Valutazione Ontology"@it,
+        "AV ESG 評価 Ontology"@ja,
+        "AV ESG 평가 Ontology"@ko,
+        "AV ESG Beoordeling Ontology"@nl,
+        "AV ESG 评估 Ontology"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Defines shared assessment structures for ESG indicator values, maturity scoring, SDG contribution, climate-related risk and opportunity assessment, and double materiality semantics across all tenants."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "AV ESG Assessment Ontology"@en ;
+    vann:preferredNamespacePrefix "av-asmnt" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/ontology/assessment#" ;
+    rdfs:comment "Shared assessment vocabulary for indicator values, maturity, SDG alignment, climate risk, and double materiality."@en,
+        "Kosakata penilaian bersama untuk nilai indikator, kematangan, keterkaitan SDG, risiko iklim, dan materialitas ganda."@id ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/operations>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/assessment/1.1.0> .
+
+av-asmnt:AcutePhysicalRisk a owl:Class ;
+    rdfs:label "Acute مادي مخاطر"@ar,
+        "Acute Physisch Risiko"@de,
+        "Acute Physical Risk"@en,
+        "Acute Físico Riesgo"@es,
+        "Acute Physical Risk"@fr,
+        "Acute Fisik Risiko"@id,
+        "Acute Fisico Rischio"@it,
+        "Acute 物理的 リスク"@ja,
+        "Acute 물리 위험"@ko,
+        "Acute Fysiek Risico"@nl,
+        "Acute Physical Risk"@ru,
+        "Acute 物理 风险"@zh ;
+    rdfs:comment "Acute Physical Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Fisik Akut"@id ;
+    rdfs:subClassOf av-asmnt:PhysicalRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:BestInClassBenchmark a owl:Class ;
+    rdfs:label "Best-in-Class Benchmark"@ar,
+        "Best-in-Class Benchmark"@de,
+        "Best-in-Class Benchmark"@en,
+        "Best-in-Class Benchmark"@es,
+        "Best-in-Class Benchmark"@fr,
+        "Best-in-Class Benchmark"@id,
+        "Best-in-Class Benchmark"@it,
+        "Best-in-Class Benchmark"@ja,
+        "Best-in-Class Benchmark"@ko,
+        "Best-in-Class Benchmark"@nl,
+        "Best-in-Class Benchmark"@ru,
+        "Best-in-Class Benchmark"@zh ;
+    rdfs:comment "Best-in-Class Benchmark is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Tolok Ukur Terbaik di Kelas"@id ;
+    rdfs:subClassOf av-asmnt:Benchmark ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ChronicPhysicalRisk a owl:Class ;
+    rdfs:label "Chronic مادي مخاطر"@ar,
+        "Chronic Physisch Risiko"@de,
+        "Chronic Physical Risk"@en,
+        "Chronic Físico Riesgo"@es,
+        "Chronic Physical Risk"@fr,
+        "Chronic Fisik Risiko"@id,
+        "Chronic Fisico Rischio"@it,
+        "Chronic 物理的 リスク"@ja,
+        "Chronic 물리 위험"@ko,
+        "Chronic Fysiek Risico"@nl,
+        "Chronic Physical Risk"@ru,
+        "Chronic 物理 风险"@zh ;
+    rdfs:comment "Chronic Physical Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Fisik Kronis"@id ;
+    rdfs:subClassOf av-asmnt:PhysicalRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:EnergySourceOpportunity a owl:Class ;
+    rdfs:label "الطاقة Source Opportunity"@ar,
+        "Energie Source Opportunity"@de,
+        "Energy Source Opportunity"@en,
+        "Energía Source Opportunity"@es,
+        "Energy Source Opportunity"@fr,
+        "Energi Source Opportunity"@id,
+        "Energia Source Opportunity"@it,
+        "エネルギー Source Opportunity"@ja,
+        "에너지 Source Opportunity"@ko,
+        "Energie Source Opportunity"@nl,
+        "Energy Source Opportunity"@ru,
+        "能源 Source Opportunity"@zh ;
+    rdfs:comment "Energy Source Opportunity is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Peluang Sumber Energi"@id ;
+    rdfs:subClassOf av-asmnt:ClimateOpportunity ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:IndustryBenchmark a owl:Class ;
+    rdfs:label "Industry Benchmark"@ar,
+        "Industry Benchmark"@de,
+        "Industry Benchmark"@en,
+        "Industry Benchmark"@es,
+        "Industry Benchmark"@fr,
+        "Industry Benchmark"@id,
+        "Industry Benchmark"@it,
+        "Industry Benchmark"@ja,
+        "Industry Benchmark"@ko,
+        "Industry Benchmark"@nl,
+        "Industry Benchmark"@ru,
+        "Industry Benchmark"@zh ;
+    rdfs:comment "Industry Benchmark is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Tolok Ukur Industri"@id ;
+    rdfs:subClassOf av-asmnt:Benchmark ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:MarketRisk a owl:Class ;
+    rdfs:label "Market مخاطر"@ar,
+        "Market Risiko"@de,
+        "Market Risk"@en,
+        "Market Riesgo"@es,
+        "Market Risk"@fr,
+        "Market Risiko"@id,
+        "Market Rischio"@it,
+        "Market リスク"@ja,
+        "Market 위험"@ko,
+        "Market Risico"@nl,
+        "Market Risk"@ru,
+        "Market 风险"@zh ;
+    rdfs:comment "Market Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Pasar"@id ;
+    rdfs:subClassOf av-asmnt:TransitionRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:PolicyRegulatoryRisk a owl:Class ;
+    rdfs:label "Policy and Regulatory مخاطر"@ar,
+        "Policy And Regulatory Risiko"@de,
+        "Policy and Regulatory Risk"@en,
+        "Policy And Regulatory Riesgo"@es,
+        "Policy and Regulatory Risk"@fr,
+        "Policy And Regulatory Risiko"@id,
+        "Policy And Regulatory Rischio"@it,
+        "Policy and Regulatory リスク"@ja,
+        "Policy and Regulatory 위험"@ko,
+        "Policy And Regulatory Risico"@nl,
+        "Policy and Regulatory Risk"@ru,
+        "Policy and Regulatory 风险"@zh ;
+    rdfs:comment "Policy and Regulatory Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Kebijakan dan Regulasi"@id ;
+    rdfs:subClassOf av-asmnt:TransitionRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ProductServiceOpportunity a owl:Class ;
+    rdfs:label "Product and Service Opportunity"@ar,
+        "Product and Service Opportunity"@de,
+        "Product and Service Opportunity"@en,
+        "Product and Service Opportunity"@es,
+        "Product and Service Opportunity"@fr,
+        "Product and Service Opportunity"@id,
+        "Product and Service Opportunity"@it,
+        "Product and Service Opportunity"@ja,
+        "Product and Service Opportunity"@ko,
+        "Product and Service Opportunity"@nl,
+        "Product and Service Opportunity"@ru,
+        "Product and Service Opportunity"@zh ;
+    rdfs:comment "Product and Service Opportunity is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Peluang Produk dan Layanan"@id ;
+    rdfs:subClassOf av-asmnt:ClimateOpportunity ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:RegulatoryThreshold a owl:Class ;
+    rdfs:label "Regulatory Threshold"@ar,
+        "Regulatory Threshold"@de,
+        "Regulatory Threshold"@en,
+        "Regulatory Threshold"@es,
+        "Regulatory Threshold"@fr,
+        "Regulatory Threshold"@id,
+        "Regulatory Threshold"@it,
+        "Regulatory Threshold"@ja,
+        "Regulatory Threshold"@ko,
+        "Regulatory Threshold"@nl,
+        "Regulatory Threshold"@ru,
+        "Regulatory Threshold"@zh ;
+    rdfs:comment "Regulatory Threshold is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Ambang Regulasi"@id ;
+    rdfs:subClassOf av-asmnt:Benchmark ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ReputationRisk a owl:Class ;
+    rdfs:label "Reputation مخاطر"@ar,
+        "Reputation Risiko"@de,
+        "Reputation Risk"@en,
+        "Reputation Riesgo"@es,
+        "Reputation Risk"@fr,
+        "Reputation Risiko"@id,
+        "Reputation Rischio"@it,
+        "Reputation リスク"@ja,
+        "Reputation 위험"@ko,
+        "Reputation Risico"@nl,
+        "Reputation Risk"@ru,
+        "Reputation 风险"@zh ;
+    rdfs:comment "Reputation Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Reputasi"@id ;
+    rdfs:subClassOf av-asmnt:TransitionRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ResourceEfficiencyOpportunity a owl:Class ;
+    rdfs:label "Resource Efficiency Opportunity"@ar,
+        "Resource Efficiency Opportunity"@de,
+        "Resource Efficiency Opportunity"@en,
+        "Resource Efficiency Opportunity"@es,
+        "Resource Efficiency Opportunity"@fr,
+        "Resource Efficiency Opportunity"@id,
+        "Resource Efficiency Opportunity"@it,
+        "Resource Efficiency Opportunity"@ja,
+        "Resource Efficiency Opportunity"@ko,
+        "Resource Efficiency Opportunity"@nl,
+        "Resource Efficiency Opportunity"@ru,
+        "Resource Efficiency Opportunity"@zh ;
+    rdfs:comment "Resource Efficiency Opportunity is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Peluang Efisiensi Sumber Daya"@id ;
+    rdfs:subClassOf av-asmnt:ClimateOpportunity ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:SDG11 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 11 — Sustainable Cities and Communities"@ar,
+        "SDG 11 — Sustainable Cities and Communities"@de,
+        "SDG 11 — Sustainable Cities and Communities"@en,
+        "SDG 11 — Sustainable Cities and Communities"@es,
+        "SDG 11 — Sustainable Cities and Communities"@id,
+        "SDG 11 — Sustainable Cities and Communities"@it,
+        "SDG 11 — Sustainable Cities and Communities"@ja,
+        "SDG 11 — Sustainable Cities and Communities"@ko,
+        "SDG 11 — Sustainable Cities and Communities"@nl,
+        "SDG 11 — Sustainable Cities and Communities"@zh ;
+    av-asmnt:sdgNumber 11 ;
+    av-asmnt:sdgTitle "Sustainable Cities and Communities" .
+
+av-asmnt:SDG12 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 12 — Responsible Consumption and Production"@ar,
+        "SDG 12 — Responsible Consumption and Production"@de,
+        "SDG 12 — Responsible Consumption and Production"@en,
+        "SDG 12 — Responsible Consumption and Production"@es,
+        "SDG 12 — Responsible Consumption and Production"@id,
+        "SDG 12 — Responsible Consumption and Production"@it,
+        "SDG 12 — Responsible Consumption and Production"@ja,
+        "SDG 12 — Responsible Consumption and Production"@ko,
+        "SDG 12 — Responsible Consumption and Production"@nl,
+        "SDG 12 — Responsible Consumption and Production"@zh ;
+    av-asmnt:sdgNumber 12 ;
+    av-asmnt:sdgTitle "Responsible Consumption and Production" .
+
+av-asmnt:SDG17 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 17 — Partnerships for the Goals"@ar,
+        "SDG 17 — Partnerships for the Goals"@de,
+        "SDG 17 — Partnerships for the Goals"@en,
+        "SDG 17 — Partnerships for the Goals"@es,
+        "SDG 17 — Partnerships for the Goals"@id,
+        "SDG 17 — Partnerships for the Goals"@it,
+        "SDG 17 — Partnerships for the Goals"@ja,
+        "SDG 17 — Partnerships for the Goals"@ko,
+        "SDG 17 — Partnerships for the Goals"@nl,
+        "SDG 17 — Partnerships for the Goals"@zh ;
+    av-asmnt:sdgNumber 17 ;
+    av-asmnt:sdgTitle "Partnerships for the Goals" .
+
+av-asmnt:SDG2 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 2 — Zero Hunger"@ar,
+        "SDG 2 — Zero Hunger"@de,
+        "SDG 2 — Zero Hunger"@en,
+        "SDG 2 — Zero Hunger"@es,
+        "SDG 2 — Zero Hunger"@id,
+        "SDG 2 — Zero Hunger"@it,
+        "SDG 2 — Zero Hunger"@ja,
+        "SDG 2 — Zero Hunger"@ko,
+        "SDG 2 — Zero Hunger"@nl,
+        "SDG 2 — Zero Hunger"@zh ;
+    av-asmnt:sdgNumber 2 ;
+    av-asmnt:sdgTitle "Zero Hunger" .
+
+av-asmnt:SDG3 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 3 — Good Health and Well-Being"@ar,
+        "SDG 3 — Good Health and Well-Being"@de,
+        "SDG 3 — Good Health and Well-Being"@en,
+        "SDG 3 — Good Health and Well-Being"@es,
+        "SDG 3 — Good Health and Well-Being"@id,
+        "SDG 3 — Good Health and Well-Being"@it,
+        "SDG 3 — Good Health and Well-Being"@ja,
+        "SDG 3 — Good Health and Well-Being"@ko,
+        "SDG 3 — Good Health and Well-Being"@nl,
+        "SDG 3 — Good Health and Well-Being"@zh ;
+    av-asmnt:sdgNumber 3 ;
+    av-asmnt:sdgTitle "Good Health and Well-Being" .
+
+av-asmnt:SDG4 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 4 — الجودة Education"@ar,
+        "SDG 4 — Qualität Education"@de,
+        "SDG 4 — Quality Education"@en,
+        "SDG 4 — Calidad Education"@es,
+        "SDG 4 — Kualitas Education"@id,
+        "SDG 4 — Qualità Education"@it,
+        "SDG 4 — 品質 Education"@ja,
+        "SDG 4 — 품질 Education"@ko,
+        "SDG 4 — Kwaliteit Education"@nl,
+        "SDG 4 — 质量 Education"@zh ;
+    av-asmnt:sdgNumber 4 ;
+    av-asmnt:sdgTitle "Quality Education" .
+
+av-asmnt:SDG5 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 5 — Gender Equality"@ar,
+        "SDG 5 — Gender Equality"@de,
+        "SDG 5 — Gender Equality"@en,
+        "SDG 5 — Gender Equality"@es,
+        "SDG 5 — Gender Equality"@id,
+        "SDG 5 — Gender Equality"@it,
+        "SDG 5 — Gender Equality"@ja,
+        "SDG 5 — Gender Equality"@ko,
+        "SDG 5 — Gender Equality"@nl,
+        "SDG 5 — Gender Equality"@zh ;
+    av-asmnt:sdgNumber 5 ;
+    av-asmnt:sdgTitle "Gender Equality" .
+
+av-asmnt:SDG9 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 9 — Industry, Innovation and Infrastructure"@ar,
+        "SDG 9 — Industry, Innovation and Infrastructure"@de,
+        "SDG 9 — Industry, Innovation and Infrastructure"@en,
+        "SDG 9 — Industry, Innovation and Infrastructure"@es,
+        "SDG 9 — Industry, Innovation and Infrastructure"@id,
+        "SDG 9 — Industry, Innovation and Infrastructure"@it,
+        "SDG 9 — Industry, Innovation and Infrastructure"@ja,
+        "SDG 9 — Industry, Innovation and Infrastructure"@ko,
+        "SDG 9 — Industry, Innovation and Infrastructure"@nl,
+        "SDG 9 — Industry, Innovation and Infrastructure"@zh ;
+    av-asmnt:sdgNumber 9 ;
+    av-asmnt:sdgTitle "Industry, Innovation and Infrastructure" .
+
+av-asmnt:Scenario_1_5C a owl:NamedIndividual,
+        av-asmnt:ClimateScenario ;
+    rdfs:label "1.5°C scenario"@ar,
+        "1.5°C scenario"@de,
+        "1.5°C scenario"@en,
+        "1.5°C scenario"@es,
+        "1.5°C scenario"@id,
+        "1.5°C scenario"@it,
+        "1.5°C scenario"@ja,
+        "1.5°C scenario"@ko,
+        "1.5°C scenario"@nl,
+        "1.5°C scenario"@zh ;
+    av-asmnt:scenarioHorizon "2050" ;
+    av-asmnt:scenarioName "1.5°C" ;
+    av-asmnt:scenarioSource "IPCC" .
+
+av-asmnt:Scenario_2C a owl:NamedIndividual,
+        av-asmnt:ClimateScenario ;
+    rdfs:label "2°C scenario"@ar,
+        "2°C scenario"@de,
+        "2°C scenario"@en,
+        "2°C scenario"@es,
+        "2°C scenario"@id,
+        "2°C scenario"@it,
+        "2°C scenario"@ja,
+        "2°C scenario"@ko,
+        "2°C scenario"@nl,
+        "2°C scenario"@zh ;
+    av-asmnt:scenarioHorizon "2050" ;
+    av-asmnt:scenarioName "2°C" ;
+    av-asmnt:scenarioSource "IEA" .
+
+av-asmnt:TechnologyRisk a owl:Class ;
+    rdfs:label "Technology مخاطر"@ar,
+        "Technology Risiko"@de,
+        "Technology Risk"@en,
+        "Technology Riesgo"@es,
+        "Technology Risk"@fr,
+        "Technology Risiko"@id,
+        "Technology Rischio"@it,
+        "Technology リスク"@ja,
+        "Technology 위험"@ko,
+        "Technology Risico"@nl,
+        "Technology Risk"@ru,
+        "Technology 风险"@zh ;
+    rdfs:comment "Technology Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Teknologi"@id ;
+    rdfs:subClassOf av-asmnt:TransitionRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:assessesIndicator a owl:ObjectProperty ;
+    rdfs:label "assesses indicator"@ar,
+        "assesses indicator"@de,
+        "assesses indicator"@en,
+        "assesses indicator"@es,
+        "assesses indicator"@id,
+        "assesses indicator"@it,
+        "assesses indicator"@ja,
+        "assesses indicator"@ko,
+        "assesses indicator"@nl,
+        "assesses indicator"@zh ;
+    rdfs:comment "Links an assessment node to the indicator it evaluates."@en ;
+    rdfs:domain av-asmnt:AssessmentNode ;
+    rdfs:range av-std:Indicator .
+
+av-asmnt:assessesRisk a owl:ObjectProperty ;
+    rdfs:label "assesses مخاطر"@ar,
+        "Assesses Risiko"@de,
+        "assesses risk"@en,
+        "Assesses Riesgo"@es,
+        "Assesses Risiko"@id,
+        "Assesses Rischio"@it,
+        "assesses リスク"@ja,
+        "assesses 위험"@ko,
+        "Assesses Risico"@nl,
+        "assesses 风险"@zh ;
+    rdfs:comment "Links a climate risk assessment to the risk being assessed."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range av-asmnt:ClimateRisk .
+
+av-asmnt:baselineValue a owl:DatatypeProperty ;
+    rdfs:label "baseline numeric value"@en ;
+    rdfs:comment "Stores the baseline numeric value."@en ;
+    rdfs:domain av-asmnt:BaselineValue ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:baselineYear a owl:DatatypeProperty ;
+    rdfs:label "baseline year"@ar,
+        "baseline year"@de,
+        "baseline year"@en,
+        "baseline year"@es,
+        "baseline year"@id,
+        "baseline year"@it,
+        "baseline year"@ja,
+        "baseline year"@ko,
+        "baseline year"@nl,
+        "baseline year"@zh ;
+    rdfs:comment "Stores the baseline year."@en ;
+    rdfs:domain av-asmnt:BaselineValue ;
+    rdfs:range xsd:gYear .
+
+av-asmnt:calculationDate a owl:DatatypeProperty ;
+    rdfs:label "calculation date"@ar,
+        "calculation date"@de,
+        "calculation date"@en,
+        "calculation date"@es,
+        "calculation date"@id,
+        "calculation date"@it,
+        "calculation date"@ja,
+        "calculation date"@ko,
+        "calculation date"@nl,
+        "calculation date"@zh ;
+    rdfs:comment "Stores the date-time of the calculation."@en ;
+    rdfs:domain av-asmnt:CalculatedValue ;
+    rdfs:range xsd:dateTime .
+
+av-asmnt:calculationMethod a owl:DatatypeProperty ;
+    rdfs:label "calculation method"@ar,
+        "calculation method"@de,
+        "calculation method"@en,
+        "calculation method"@es,
+        "calculation method"@id,
+        "calculation method"@it,
+        "calculation method"@ja,
+        "calculation method"@ko,
+        "calculation method"@nl,
+        "calculation method"@zh ;
+    rdfs:comment "Describes the method used to calculate the value."@en ;
+    rdfs:domain av-asmnt:CalculatedValue ;
+    rdfs:range xsd:string .
+
+av-asmnt:computedAt a owl:DatatypeProperty ;
+    rdfs:label "computed at"@ar,
+        "computed at"@de,
+        "computed at"@en,
+        "computed at"@es,
+        "computed at"@id,
+        "computed at"@it,
+        "computed at"@ja,
+        "computed at"@ko,
+        "computed at"@nl,
+        "computed at"@zh ;
+    rdfs:comment "Stores the timestamp when the indicator value was computed."@en ;
+    rdfs:domain av-asmnt:IndicatorValue ;
+    rdfs:range xsd:dateTime .
+
+av-asmnt:contributionLevel a owl:DatatypeProperty ;
+    rdfs:label "contribution level"@ar,
+        "contribution level"@de,
+        "contribution level"@en,
+        "contribution level"@es,
+        "contribution level"@id,
+        "contribution level"@it,
+        "contribution level"@ja,
+        "contribution level"@ko,
+        "contribution level"@nl,
+        "contribution level"@zh ;
+    rdfs:comment "Stores whether contribution is direct or indirect."@en ;
+    rdfs:domain av-asmnt:SDGContribution ;
+    rdfs:range xsd:string .
+
+av-asmnt:contributionScore a owl:DatatypeProperty ;
+    rdfs:label "contribution score"@ar,
+        "contribution score"@de,
+        "contribution score"@en,
+        "contribution score"@es,
+        "contribution score"@id,
+        "contribution score"@it,
+        "contribution score"@ja,
+        "contribution score"@ko,
+        "contribution score"@nl,
+        "contribution score"@zh ;
+    rdfs:comment "Stores a numeric contribution score."@en ;
+    rdfs:domain av-asmnt:SDGContribution ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:conversionApplied a owl:ObjectProperty ;
+    rdfs:label "conversion applied"@ar,
+        "conversion applied"@de,
+        "conversion applied"@en,
+        "conversion applied"@es,
+        "conversion applied"@id,
+        "conversion applied"@it,
+        "conversion applied"@ja,
+        "conversion applied"@ko,
+        "conversion applied"@nl,
+        "conversion applied"@zh ;
+    rdfs:comment "Links a standard indicator value to the conversion mapping used."@en ;
+    rdfs:domain av-asmnt:StandardIndicatorValue ;
+    rdfs:range av-std:UnitConversionMapping .
+
+av-asmnt:derivedFromCore a owl:ObjectProperty ;
+    rdfs:label "derived from core"@ar,
+        "derived from core"@de,
+        "derived from core"@en,
+        "derived from core"@es,
+        "derived from core"@id,
+        "derived from core"@it,
+        "derived from core"@ja,
+        "derived from core"@ko,
+        "derived from core"@nl,
+        "derived from core"@zh ;
+    rdfs:comment "Links a standard-specific indicator value to its source core indicator value."@en ;
+    rdfs:domain av-asmnt:StandardIndicatorValue ;
+    rdfs:range av-asmnt:CoreIndicatorValue ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+av-asmnt:environmentalScore a owl:DatatypeProperty ;
+    rdfs:label "environmental score"@ar,
+        "environmental score"@de,
+        "environmental score"@en,
+        "environmental score"@es,
+        "environmental score"@id,
+        "environmental score"@it,
+        "environmental score"@ja,
+        "environmental score"@ko,
+        "environmental score"@nl,
+        "environmental score"@zh ;
+    rdfs:comment "Stores the environmental maturity score."@en ;
+    rdfs:domain av-asmnt:MaturityScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:financialImpactHigh a owl:DatatypeProperty ;
+    rdfs:label "financial impact high"@ar,
+        "financial impact high"@de,
+        "financial impact high"@en,
+        "financial impact high"@es,
+        "financial impact high"@id,
+        "financial impact high"@it,
+        "financial impact high"@ja,
+        "financial impact high"@ko,
+        "financial impact high"@nl,
+        "financial impact high"@zh ;
+    rdfs:comment "Stores the upper bound of estimated financial impact."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:financialImpactLow a owl:DatatypeProperty ;
+    rdfs:label "financial impact low"@ar,
+        "financial impact low"@de,
+        "financial impact low"@en,
+        "financial impact low"@es,
+        "financial impact low"@id,
+        "financial impact low"@it,
+        "financial impact low"@ja,
+        "financial impact low"@ko,
+        "financial impact low"@nl,
+        "financial impact low"@zh ;
+    rdfs:comment "Stores the lower bound of estimated financial impact."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:financialMaterialityScore a owl:DatatypeProperty ;
+    rdfs:label "financial materiality score"@ar,
+        "financial materiality score"@de,
+        "financial materiality score"@en,
+        "financial materiality score"@es,
+        "financial materiality score"@id,
+        "financial materiality score"@it,
+        "financial materiality score"@ja,
+        "financial materiality score"@ko,
+        "financial materiality score"@nl,
+        "financial materiality score"@zh ;
+    rdfs:comment "Stores the outside-in materiality score."@en ;
+    rdfs:domain av-asmnt:DoubleMaterialityAssessment ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:forESGCategory a owl:ObjectProperty ;
+    rdfs:label "for ESG category"@ar,
+        "for ESG category"@de,
+        "for ESG category"@en,
+        "for ESG category"@es,
+        "for ESG category"@id,
+        "for ESG category"@it,
+        "for ESG category"@ja,
+        "for ESG category"@ko,
+        "for ESG category"@nl,
+        "for ESG category"@zh ;
+    rdfs:comment "Links a category maturity assessment to the ESG topic it covers."@en ;
+    rdfs:domain av-asmnt:CategoryMaturity ;
+    rdfs:range av-core:ESGTopic .
+
+av-asmnt:forPeriod a owl:ObjectProperty ;
+    rdfs:label "for فترة"@ar,
+        "For Zeitraum"@de,
+        "for period"@en,
+        "For Período"@es,
+        "For Periode"@id,
+        "For Periodo"@it,
+        "for 期間"@ja,
+        "for 기간"@ko,
+        "For Periode"@nl,
+        "for 期间"@zh ;
+    rdfs:comment "Links an indicator value to the reporting period it covers."@en ;
+    rdfs:domain av-asmnt:IndicatorValue ;
+    rdfs:range av-core:ReportingPeriod .
+
+av-asmnt:forStandardIndicator a owl:ObjectProperty ;
+    rdfs:label "for standard indicator"@ar,
+        "for standard indicator"@de,
+        "for standard indicator"@en,
+        "for standard indicator"@es,
+        "for standard indicator"@id,
+        "for standard indicator"@it,
+        "for standard indicator"@ja,
+        "for standard indicator"@ko,
+        "for standard indicator"@nl,
+        "for standard indicator"@zh ;
+    rdfs:comment "Links a standard-ready indicator value to its standard indicator."@en ;
+    rdfs:domain av-asmnt:StandardIndicatorValue ;
+    rdfs:range av-std:StandardIndicator .
+
+av-asmnt:gapToTarget a owl:DatatypeProperty ;
+    rdfs:label "gap to target"@ar,
+        "gap to target"@de,
+        "gap to target"@en,
+        "gap to target"@es,
+        "gap to target"@id,
+        "gap to target"@it,
+        "gap to target"@ja,
+        "gap to target"@ko,
+        "gap to target"@nl,
+        "gap to target"@zh ;
+    rdfs:comment "Stores the maturity-level gap between current and target levels."@en ;
+    rdfs:domain av-asmnt:CategoryMaturity ;
+    rdfs:range xsd:integer .
+
+av-asmnt:governanceScore a owl:DatatypeProperty ;
+    rdfs:label "governance score"@ar,
+        "governance score"@de,
+        "governance score"@en,
+        "governance score"@es,
+        "governance score"@id,
+        "governance score"@it,
+        "governance score"@ja,
+        "governance score"@ko,
+        "governance score"@nl,
+        "governance score"@zh ;
+    rdfs:comment "Stores the governance maturity score."@en ;
+    rdfs:domain av-asmnt:MaturityScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:hasBaselineValue a owl:ObjectProperty ;
+    rdfs:label "has baseline قيمة"@ar,
+        "Has Baseline Wert"@de,
+        "has baseline value"@en,
+        "Has Baseline Valor"@es,
+        "Has Baseline Nilai"@id,
+        "Has Baseline Valore"@it,
+        "has baseline 値"@ja,
+        "has baseline 값"@ko,
+        "Has Baseline Waarde"@nl,
+        "has baseline 值"@zh ;
+    rdfs:comment "Links an assessment node to its baseline value."@en ;
+    rdfs:domain av-asmnt:AssessmentNode ;
+    rdfs:range av-asmnt:BaselineValue .
+
+av-asmnt:hasComputedValue a owl:DatatypeProperty ;
+    rdfs:label "has computed قيمة"@ar,
+        "Has Computed Wert"@de,
+        "has computed value"@en,
+        "Has Computed Valor"@es,
+        "Has Computed Nilai"@id,
+        "Has Computed Valore"@it,
+        "has computed 値"@ja,
+        "has computed 값"@ko,
+        "Has Computed Waarde"@nl,
+        "has computed 值"@zh ;
+    rdfs:comment "Stores the computed numeric value of an indicator."@en ;
+    rdfs:domain av-asmnt:IndicatorValue ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:hasConfidence a owl:DatatypeProperty ;
+    rdfs:label "has confidence"@ar,
+        "has confidence"@de,
+        "has confidence"@en,
+        "has confidence"@es,
+        "has confidence"@id,
+        "has confidence"@it,
+        "has confidence"@ja,
+        "has confidence"@ko,
+        "has confidence"@nl,
+        "has confidence"@zh ;
+    rdfs:comment "Stores a confidence score between 0.0 and 1.0 for the value."@en ;
+    rdfs:domain av-asmnt:IndicatorValue ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:hasCurrentLevel a owl:ObjectProperty ;
+    rdfs:label "has current level"@ar,
+        "has current level"@de,
+        "has current level"@en,
+        "has current level"@es,
+        "has current level"@id,
+        "has current level"@it,
+        "has current level"@ja,
+        "has current level"@ko,
+        "has current level"@nl,
+        "has current level"@zh ;
+    rdfs:comment "Links category maturity to the current maturity level."@en ;
+    rdfs:domain av-asmnt:CategoryMaturity ;
+    rdfs:range av-asmnt:MaturityLevel .
+
+av-asmnt:hasIndicatorValue a owl:ObjectProperty ;
+    rdfs:label "has indicator قيمة"@ar,
+        "Has Indicator Wert"@de,
+        "has indicator value"@en,
+        "Has Indicator Valor"@es,
+        "Has Indicator Nilai"@id,
+        "Has Indicator Valore"@it,
+        "has indicator 値"@ja,
+        "has indicator 값"@ko,
+        "Has Indicator Waarde"@nl,
+        "has indicator 值"@zh ;
+    rdfs:comment "Links an assessment node to the indicator value under assessment."@en ;
+    rdfs:domain av-asmnt:AssessmentNode ;
+    rdfs:range av-asmnt:IndicatorValue .
+
+av-asmnt:hasTargetLevel a owl:ObjectProperty ;
+    rdfs:label "has target level"@ar,
+        "has target level"@de,
+        "has target level"@en,
+        "has target level"@es,
+        "has target level"@id,
+        "has target level"@it,
+        "has target level"@ja,
+        "has target level"@ko,
+        "has target level"@nl,
+        "has target level"@zh ;
+    rdfs:comment "Links category maturity to the desired target maturity level."@en ;
+    rdfs:domain av-asmnt:CategoryMaturity ;
+    rdfs:range av-asmnt:MaturityLevel .
+
+av-asmnt:hasTargetValue a owl:ObjectProperty ;
+    rdfs:label "has target قيمة"@ar,
+        "Has Target Wert"@de,
+        "has target value"@en,
+        "Has Target Valor"@es,
+        "Has Target Nilai"@id,
+        "Has Target Valore"@it,
+        "has target 値"@ja,
+        "has target 값"@ko,
+        "Has Target Waarde"@nl,
+        "has target 值"@zh ;
+    rdfs:comment "Links an assessment node to its target value."@en ;
+    rdfs:domain av-asmnt:AssessmentNode ;
+    rdfs:range av-asmnt:TargetValue .
+
+av-asmnt:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has وحدة"@ar,
+        "Has Einheit"@de,
+        "has unit"@en,
+        "Has Unidad"@es,
+        "Has Unit"@id,
+        "Has Unità"@it,
+        "has 単位"@ja,
+        "has 단위"@ko,
+        "Has Eenheid"@nl,
+        "has 单元"@zh ;
+    rdfs:comment "Associates an indicator value with a QUDT unit."@en ;
+    rdfs:domain av-asmnt:IndicatorValue ;
+    rdfs:range qudt:Unit .
+
+av-asmnt:impactCurrency a owl:DatatypeProperty ;
+    rdfs:label "impact currency"@ar,
+        "impact currency"@de,
+        "impact currency"@en,
+        "impact currency"@es,
+        "impact currency"@id,
+        "impact currency"@it,
+        "impact currency"@ja,
+        "impact currency"@ko,
+        "impact currency"@nl,
+        "impact currency"@zh ;
+    rdfs:comment "Stores the currency used for climate-risk impact estimation."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range xsd:string .
+
+av-asmnt:impactMaterialityScore a owl:DatatypeProperty ;
+    rdfs:label "impact materiality score"@ar,
+        "impact materiality score"@de,
+        "impact materiality score"@en,
+        "impact materiality score"@es,
+        "impact materiality score"@id,
+        "impact materiality score"@it,
+        "impact materiality score"@ja,
+        "impact materiality score"@ko,
+        "impact materiality score"@nl,
+        "impact materiality score"@zh ;
+    rdfs:comment "Stores the inside-out materiality score."@en ;
+    rdfs:domain av-asmnt:DoubleMaterialityAssessment ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:improvementActions a owl:DatatypeProperty ;
+    rdfs:label "improvement actions"@ar,
+        "improvement actions"@de,
+        "improvement actions"@en,
+        "improvement actions"@es,
+        "improvement actions"@id,
+        "improvement actions"@it,
+        "improvement actions"@ja,
+        "improvement actions"@ko,
+        "improvement actions"@nl,
+        "improvement actions"@zh ;
+    rdfs:comment "Stores recommended improvement actions."@en ;
+    rdfs:domain av-asmnt:CategoryMaturity ;
+    rdfs:range xsd:string .
+
+av-asmnt:isMaterial a owl:DatatypeProperty ;
+    rdfs:label "is material"@ar,
+        "is material"@de,
+        "is material"@en,
+        "is material"@es,
+        "is material"@id,
+        "is material"@it,
+        "is material"@ja,
+        "is material"@ko,
+        "is material"@nl,
+        "is material"@zh ;
+    rdfs:comment "Indicates whether the topic is considered material."@en ;
+    rdfs:domain av-asmnt:DoubleMaterialityAssessment ;
+    rdfs:range xsd:boolean .
+
+av-asmnt:materialTopic a owl:ObjectProperty ;
+    rdfs:label "material topic"@ar,
+        "material topic"@de,
+        "material topic"@en,
+        "material topic"@es,
+        "material topic"@id,
+        "material topic"@it,
+        "material topic"@ja,
+        "material topic"@ko,
+        "material topic"@nl,
+        "material topic"@zh ;
+    rdfs:comment "Links a double materiality assessment to the assessed ESG topic."@en ;
+    rdfs:domain av-asmnt:DoubleMaterialityAssessment ;
+    rdfs:range av-core:ESGTopic .
+
+av-asmnt:materialityRationale a owl:DatatypeProperty ;
+    rdfs:label "materiality rationale"@ar,
+        "materiality rationale"@de,
+        "materiality rationale"@en,
+        "materiality rationale"@es,
+        "materiality rationale"@id,
+        "materiality rationale"@it,
+        "materiality rationale"@ja,
+        "materiality rationale"@ko,
+        "materiality rationale"@nl,
+        "materiality rationale"@zh ;
+    rdfs:comment "Stores the rationale for the materiality decision."@en ;
+    rdfs:domain av-asmnt:DoubleMaterialityAssessment ;
+    rdfs:range xsd:string .
+
+av-asmnt:meetsTarget a owl:DatatypeProperty ;
+    rdfs:label "meets target"@ar,
+        "meets target"@de,
+        "meets target"@en,
+        "meets target"@es,
+        "meets target"@id,
+        "meets target"@it,
+        "meets target"@ja,
+        "meets target"@ko,
+        "meets target"@nl,
+        "meets target"@zh ;
+    rdfs:comment "Indicates whether the assessed value meets its target."@en ;
+    rdfs:domain av-asmnt:AssessmentNode ;
+    rdfs:range xsd:boolean .
+
+av-asmnt:overallScore a owl:DatatypeProperty ;
+    rdfs:label "overall score"@ar,
+        "overall score"@de,
+        "overall score"@en,
+        "overall score"@es,
+        "overall score"@id,
+        "overall score"@it,
+        "overall score"@ja,
+        "overall score"@ko,
+        "overall score"@nl,
+        "overall score"@zh ;
+    rdfs:comment "Stores the weighted overall maturity score."@en ;
+    rdfs:domain av-asmnt:MaturityScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:partOfSDG a owl:ObjectProperty ;
+    rdfs:label "part of SDG"@ar,
+        "part of SDG"@de,
+        "part of SDG"@en,
+        "part of SDG"@es,
+        "part of SDG"@id,
+        "part of SDG"@it,
+        "part of SDG"@ja,
+        "part of SDG"@ko,
+        "part of SDG"@nl,
+        "part of SDG"@zh ;
+    rdfs:comment "Links an SDG target to its parent SDG goal."@en ;
+    rdfs:domain av-asmnt:SDGTarget ;
+    rdfs:range av-asmnt:SDGGoal .
+
+av-asmnt:riskLevel a owl:DatatypeProperty ;
+    rdfs:label "مخاطر level"@ar,
+        "Risiko Level"@de,
+        "risk level"@en,
+        "Riesgo Level"@es,
+        "Risiko Level"@id,
+        "Rischio Level"@it,
+        "リスク level"@ja,
+        "위험 level"@ko,
+        "Risico Level"@nl,
+        "风险 level"@zh ;
+    rdfs:comment "Stores the assessed risk level."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range xsd:string .
+
+av-asmnt:scenarioHorizon a owl:DatatypeProperty ;
+    rdfs:label "scenario horizon"@ar,
+        "scenario horizon"@de,
+        "scenario horizon"@en,
+        "scenario horizon"@es,
+        "scenario horizon"@id,
+        "scenario horizon"@it,
+        "scenario horizon"@ja,
+        "scenario horizon"@ko,
+        "scenario horizon"@nl,
+        "scenario horizon"@zh ;
+    rdfs:comment "Stores the time horizon of the scenario."@en ;
+    rdfs:domain av-asmnt:ClimateScenario ;
+    rdfs:range xsd:string .
+
+av-asmnt:scenarioName a owl:DatatypeProperty ;
+    rdfs:label "scenario name"@ar,
+        "scenario name"@de,
+        "scenario name"@en,
+        "scenario name"@es,
+        "scenario name"@id,
+        "scenario name"@it,
+        "scenario name"@ja,
+        "scenario name"@ko,
+        "scenario name"@nl,
+        "scenario name"@zh ;
+    rdfs:comment "Stores the climate scenario name such as 1.5°C or 2°C."@en ;
+    rdfs:domain av-asmnt:ClimateScenario ;
+    rdfs:range xsd:string .
+
+av-asmnt:scenarioSource a owl:DatatypeProperty ;
+    rdfs:label "scenario source"@ar,
+        "scenario source"@de,
+        "scenario source"@en,
+        "scenario source"@es,
+        "scenario source"@id,
+        "scenario source"@it,
+        "scenario source"@ja,
+        "scenario source"@ko,
+        "scenario source"@nl,
+        "scenario source"@zh ;
+    rdfs:comment "Stores the scenario source such as IPCC or IEA."@en ;
+    rdfs:domain av-asmnt:ClimateScenario ;
+    rdfs:range xsd:string .
+
+av-asmnt:scoreMax a owl:DatatypeProperty ;
+    rdfs:label "score max"@ar,
+        "score max"@de,
+        "score max"@en,
+        "score max"@es,
+        "score max"@id,
+        "score max"@it,
+        "score max"@ja,
+        "score max"@ko,
+        "score max"@nl,
+        "score max"@zh ;
+    rdfs:comment "Stores the maximum possible score."@en ;
+    rdfs:domain av-asmnt:AssessmentScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:scoreMethod a owl:DatatypeProperty ;
+    rdfs:label "score method"@ar,
+        "score method"@de,
+        "score method"@en,
+        "score method"@es,
+        "score method"@id,
+        "score method"@it,
+        "score method"@ja,
+        "score method"@ko,
+        "score method"@nl,
+        "score method"@zh ;
+    rdfs:comment "Describes the method used to calculate the score."@en ;
+    rdfs:domain av-asmnt:AssessmentScore ;
+    rdfs:range xsd:string .
+
+av-asmnt:scorePct a owl:DatatypeProperty ;
+    rdfs:label "score percentage"@ar,
+        "score percentage"@de,
+        "score percentage"@en,
+        "score percentage"@es,
+        "score percentage"@id,
+        "score percentage"@it,
+        "score percentage"@ja,
+        "score percentage"@ko,
+        "score percentage"@nl,
+        "score percentage"@zh ;
+    rdfs:comment "Stores the percentage score."@en ;
+    rdfs:domain av-asmnt:AssessmentScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:scoreValue a owl:DatatypeProperty ;
+    rdfs:label "score قيمة"@ar,
+        "Score Wert"@de,
+        "score value"@en,
+        "Score Valor"@es,
+        "Score Nilai"@id,
+        "Score Valore"@it,
+        "score 値"@ja,
+        "score 값"@ko,
+        "Score Waarde"@nl,
+        "score 值"@zh ;
+    rdfs:comment "Stores the raw score value."@en ;
+    rdfs:domain av-asmnt:AssessmentScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:sdgNumber a owl:DatatypeProperty ;
+    rdfs:label "SDG number"@ar,
+        "SDG number"@de,
+        "SDG number"@en,
+        "SDG number"@es,
+        "SDG number"@id,
+        "SDG number"@it,
+        "SDG number"@ja,
+        "SDG number"@ko,
+        "SDG number"@nl,
+        "SDG number"@zh ;
+    rdfs:comment "Stores the SDG number from 1 to 17."@en ;
+    rdfs:domain av-asmnt:SDGGoal ;
+    rdfs:range xsd:integer .
+
+av-asmnt:sdgTitle a owl:DatatypeProperty ;
+    rdfs:label "SDG title"@ar,
+        "SDG title"@de,
+        "SDG title"@en,
+        "SDG title"@es,
+        "SDG title"@id,
+        "SDG title"@it,
+        "SDG title"@ja,
+        "SDG title"@ko,
+        "SDG title"@nl,
+        "SDG title"@zh ;
+    rdfs:comment "Stores the official SDG title."@en ;
+    rdfs:domain av-asmnt:SDGGoal ;
+    rdfs:range xsd:string .
+
+av-asmnt:socialScore a owl:DatatypeProperty ;
+    rdfs:label "social score"@ar,
+        "social score"@de,
+        "social score"@en,
+        "social score"@es,
+        "social score"@id,
+        "social score"@it,
+        "social score"@ja,
+        "social score"@ko,
+        "social score"@nl,
+        "social score"@zh ;
+    rdfs:comment "Stores the social maturity score."@en ;
+    rdfs:domain av-asmnt:MaturityScore ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:supportsSDG a owl:ObjectProperty ;
+    rdfs:label "supports SDG"@ar,
+        "supports SDG"@de,
+        "supports SDG"@en,
+        "supports SDG"@es,
+        "supports SDG"@id,
+        "supports SDG"@it,
+        "supports SDG"@ja,
+        "supports SDG"@ko,
+        "supports SDG"@nl,
+        "supports SDG"@zh ;
+    rdfs:comment "Links an ESG topic to SDG goals it directly supports."@en ;
+    rdfs:domain av-core:ESGTopic ;
+    rdfs:range av-asmnt:SDGGoal .
+
+av-asmnt:targetCode a owl:DatatypeProperty ;
+    rdfs:label "target code"@ar,
+        "target code"@de,
+        "target code"@en,
+        "target code"@es,
+        "target code"@id,
+        "target code"@it,
+        "target code"@ja,
+        "target code"@ko,
+        "target code"@nl,
+        "target code"@zh ;
+    rdfs:comment "Stores the SDG target code."@en ;
+    rdfs:domain av-asmnt:SDGTarget ;
+    rdfs:range xsd:string .
+
+av-asmnt:targetDescription a owl:DatatypeProperty ;
+    rdfs:label "target description"@ar,
+        "target description"@de,
+        "target description"@en,
+        "target description"@es,
+        "target description"@id,
+        "target description"@it,
+        "target description"@ja,
+        "target description"@ko,
+        "target description"@nl,
+        "target description"@zh ;
+    rdfs:comment "Stores the SDG target description."@en ;
+    rdfs:domain av-asmnt:SDGTarget ;
+    rdfs:range xsd:string .
+
+av-asmnt:targetType a owl:DatatypeProperty ;
+    rdfs:label "target type"@ar,
+        "target type"@de,
+        "target type"@en,
+        "target type"@es,
+        "target type"@id,
+        "target type"@it,
+        "target type"@ja,
+        "target type"@ko,
+        "target type"@nl,
+        "target type"@zh ;
+    rdfs:comment "Stores the target type such as absolute or intensity."@en ;
+    rdfs:domain av-asmnt:TargetValue ;
+    rdfs:range xsd:string .
+
+av-asmnt:targetValue a owl:DatatypeProperty ;
+    rdfs:label "target numeric value"@en ;
+    rdfs:comment "Stores the numeric target value."@en ;
+    rdfs:domain av-asmnt:TargetValue ;
+    rdfs:range xsd:decimal .
+
+av-asmnt:targetYear a owl:DatatypeProperty ;
+    rdfs:label "target year"@ar,
+        "target year"@de,
+        "target year"@en,
+        "target year"@es,
+        "target year"@id,
+        "target year"@it,
+        "target year"@ja,
+        "target year"@ko,
+        "target year"@nl,
+        "target year"@zh ;
+    rdfs:comment "Stores the target year."@en ;
+    rdfs:domain av-asmnt:TargetValue ;
+    rdfs:range xsd:gYear .
+
+av-asmnt:underScenario a owl:ObjectProperty ;
+    rdfs:label "under scenario"@ar,
+        "under scenario"@de,
+        "under scenario"@en,
+        "under scenario"@es,
+        "under scenario"@id,
+        "under scenario"@it,
+        "under scenario"@ja,
+        "under scenario"@ko,
+        "under scenario"@nl,
+        "under scenario"@zh ;
+    rdfs:comment "Links a climate risk assessment to a climate scenario."@en ;
+    rdfs:domain av-asmnt:ClimateRiskAssessment ;
+    rdfs:range av-asmnt:ClimateScenario .
+
+av-core:AffectedCommunities av-asmnt:supportsSDG av-asmnt:SDG1,
+        av-asmnt:SDG10 .
+
+av-core:BiodiversityAndEcosystems av-asmnt:supportsSDG av-asmnt:SDG14,
+        av-asmnt:SDG15 .
+
+av-core:BusinessConduct av-asmnt:supportsSDG av-asmnt:SDG16 .
+
+av-core:ClimateChange av-asmnt:supportsSDG av-asmnt:SDG13,
+        av-asmnt:SDG7 .
+
+av-core:OwnWorkforce av-asmnt:supportsSDG av-asmnt:SDG1,
+        av-asmnt:SDG8 .
+
+av-core:WaterAndMarineResources av-asmnt:supportsSDG av-asmnt:SDG14,
+        av-asmnt:SDG6 .
+
+av-asmnt:CoreIndicatorValue a owl:Class ;
+    rdfs:label "Core Indicator قيمة"@ar,
+        "Core Indicator Wert"@de,
+        "Core Indicator Value"@en,
+        "Core Indicator Valor"@es,
+        "Core Indicator Value"@fr,
+        "Core Indicator Nilai"@id,
+        "Core Indicator Valore"@it,
+        "Core Indicator 値"@ja,
+        "Core Indicator 값"@ko,
+        "Core Indicator Waarde"@nl,
+        "Core Indicator Value"@ru,
+        "Core Indicator 值"@zh ;
+    rdfs:comment "Core Indicator Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Indikator Inti"@id ;
+    rdfs:subClassOf av-asmnt:IndicatorValue ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:Level0_Nonexistent a owl:NamedIndividual,
+        av-asmnt:MaturityLevel ;
+    rdfs:label "Level 0 — Nonexistent"@ar,
+        "Level 0 — Nonexistent"@de,
+        "Level 0 — Nonexistent"@en,
+        "Level 0 — Nonexistent"@es,
+        "Level 0 — Nonexistent"@id,
+        "Level 0 — Nonexistent"@it,
+        "Level 0 — Nonexistent"@ja,
+        "Level 0 — Nonexistent"@ko,
+        "Level 0 — Nonexistent"@nl,
+        "Level 0 — Nonexistent"@zh ;
+    rdfs:comment "No ESG awareness, no structured data collection, and no repeatable reporting capability."@en ;
+    skos:definition "Maturity level representing absent ESG governance and absent reporting processes."@en .
+
+av-asmnt:Level1_Reactive a owl:NamedIndividual,
+        av-asmnt:MaturityLevel ;
+    rdfs:label "Level 1 — Reactive"@ar,
+        "Level 1 — Reactive"@de,
+        "Level 1 — Reactive"@en,
+        "Level 1 — Reactive"@es,
+        "Level 1 — Reactive"@id,
+        "Level 1 — Reactive"@it,
+        "Level 1 — Reactive"@ja,
+        "Level 1 — Reactive"@ko,
+        "Level 1 — Reactive"@nl,
+        "Level 1 — Reactive"@zh ;
+    rdfs:comment "Ad-hoc responses to ESG pressure, limited controls, and basic compliance-oriented reporting only."@en ;
+    skos:definition "Maturity level representing reactive ESG management with limited structure."@en .
+
+av-asmnt:Level2_Structured a owl:NamedIndividual,
+        av-asmnt:MaturityLevel ;
+    rdfs:label "Level 2 — Structured"@ar,
+        "Level 2 — Structured"@de,
+        "Level 2 — Structured"@en,
+        "Level 2 — Structured"@es,
+        "Level 2 — Structured"@id,
+        "Level 2 — Structured"@it,
+        "Level 2 — Structured"@ja,
+        "Level 2 — Structured"@ko,
+        "Level 2 — Structured"@nl,
+        "Level 2 — Structured"@zh ;
+    rdfs:comment "Systematic data collection, defined KPIs, and periodic annual reporting are in place."@en ;
+    skos:definition "Maturity level representing formalized ESG processes and repeatable reporting."@en .
+
+av-asmnt:Level3_Integrated a owl:NamedIndividual,
+        av-asmnt:MaturityLevel ;
+    rdfs:label "Level 3 — Integrated"@ar,
+        "Level 3 — Integrated"@de,
+        "Level 3 — Integrated"@en,
+        "Level 3 — Integrated"@es,
+        "Level 3 — Integrated"@id,
+        "Level 3 — Integrated"@it,
+        "Level 3 — Integrated"@ja,
+        "Level 3 — Integrated"@ko,
+        "Level 3 — Integrated"@nl,
+        "Level 3 — Integrated"@zh ;
+    rdfs:comment "ESG is integrated into strategy, linked to targets, and supported by stronger controls and assurance."@en ;
+    skos:definition "Maturity level representing integration of ESG into operating and strategic management."@en .
+
+av-asmnt:Level4_Optimized a owl:NamedIndividual,
+        av-asmnt:MaturityLevel ;
+    rdfs:label "Level 4 — Optimized"@ar,
+        "Level 4 — Optimized"@de,
+        "Level 4 — Optimized"@en,
+        "Level 4 — Optimized"@es,
+        "Level 4 — Optimized"@id,
+        "Level 4 — Optimized"@it,
+        "Level 4 — Optimized"@ja,
+        "Level 4 — Optimized"@ko,
+        "Level 4 — Optimized"@nl,
+        "Level 4 — Optimized"@zh ;
+    rdfs:comment "Continuous improvement, science-based targets, advanced analytics, and near real-time monitoring are established."@en ;
+    skos:definition "Maturity level representing optimized and continuously improved ESG performance management."@en .
+
+av-asmnt:MaterialityAssessment a owl:Class ;
+    rdfs:label "Materiality تقييم"@ar,
+        "Materiality Bewertung"@de,
+        "Materiality Assessment"@en,
+        "Materiality Evaluación"@es,
+        "Materiality Assessment"@fr,
+        "Materiality Penilaian"@id,
+        "Materiality Valutazione"@it,
+        "Materiality 評価"@ja,
+        "Materiality 평가"@ko,
+        "Materiality Beoordeling"@nl,
+        "Materiality Assessment"@ru,
+        "Materiality 评估"@zh ;
+    rdfs:comment "Materiality Assessment is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Penilaian Materialitas"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:SDG10 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 10 — Reduced Inequalities"@ar,
+        "SDG 10 — Reduced Inequalities"@de,
+        "SDG 10 — Reduced Inequalities"@en,
+        "SDG 10 — Reduced Inequalities"@es,
+        "SDG 10 — Reduced Inequalities"@id,
+        "SDG 10 — Reduced Inequalities"@it,
+        "SDG 10 — Reduced Inequalities"@ja,
+        "SDG 10 — Reduced Inequalities"@ko,
+        "SDG 10 — Reduced Inequalities"@nl,
+        "SDG 10 — Reduced Inequalities"@zh ;
+    av-asmnt:sdgNumber 10 ;
+    av-asmnt:sdgTitle "Reduced Inequalities" .
+
+av-asmnt:SDG13 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 13 — المناخ Action"@ar,
+        "SDG 13 — Klima Action"@de,
+        "SDG 13 — Climate Action"@en,
+        "SDG 13 — Clima Action"@es,
+        "SDG 13 — Iklim Action"@id,
+        "SDG 13 — Clima Action"@it,
+        "SDG 13 — 気候 Action"@ja,
+        "SDG 13 — 기후 Action"@ko,
+        "SDG 13 — Klimaat Action"@nl,
+        "SDG 13 — 气候 Action"@zh ;
+    av-asmnt:sdgNumber 13 ;
+    av-asmnt:sdgTitle "Climate Action" .
+
+av-asmnt:SDG15 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 15 — Life on Land"@ar,
+        "SDG 15 — Life on Land"@de,
+        "SDG 15 — Life on Land"@en,
+        "SDG 15 — Life on Land"@es,
+        "SDG 15 — Life on Land"@id,
+        "SDG 15 — Life on Land"@it,
+        "SDG 15 — Life on Land"@ja,
+        "SDG 15 — Life on Land"@ko,
+        "SDG 15 — Life on Land"@nl,
+        "SDG 15 — Life on Land"@zh ;
+    av-asmnt:sdgNumber 15 ;
+    av-asmnt:sdgTitle "Life on Land" .
+
+av-asmnt:SDG16 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 16 — Peace, Justice and Strong Institutions"@ar,
+        "SDG 16 — Peace, Justice and Strong Institutions"@de,
+        "SDG 16 — Peace, Justice and Strong Institutions"@en,
+        "SDG 16 — Peace, Justice and Strong Institutions"@es,
+        "SDG 16 — Peace, Justice and Strong Institutions"@id,
+        "SDG 16 — Peace, Justice and Strong Institutions"@it,
+        "SDG 16 — Peace, Justice and Strong Institutions"@ja,
+        "SDG 16 — Peace, Justice and Strong Institutions"@ko,
+        "SDG 16 — Peace, Justice and Strong Institutions"@nl,
+        "SDG 16 — Peace, Justice and Strong Institutions"@zh ;
+    av-asmnt:sdgNumber 16 ;
+    av-asmnt:sdgTitle "Peace, Justice and Strong Institutions" .
+
+av-asmnt:SDG6 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 6 — Clean Water and Sanitation"@ar,
+        "SDG 6 — Clean Water and Sanitation"@de,
+        "SDG 6 — Clean Water and Sanitation"@en,
+        "SDG 6 — Clean Water and Sanitation"@es,
+        "SDG 6 — Clean Water and Sanitation"@id,
+        "SDG 6 — Clean Water and Sanitation"@it,
+        "SDG 6 — Clean Water and Sanitation"@ja,
+        "SDG 6 — Clean Water and Sanitation"@ko,
+        "SDG 6 — Clean Water and Sanitation"@nl,
+        "SDG 6 — Clean Water and Sanitation"@zh ;
+    av-asmnt:sdgNumber 6 ;
+    av-asmnt:sdgTitle "Clean Water and Sanitation" .
+
+av-asmnt:SDG7 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 7 — Affordable and Clean الطاقة"@ar,
+        "SDG 7 — Affordable And Clean Energie"@de,
+        "SDG 7 — Affordable and Clean Energy"@en,
+        "SDG 7 — Affordable And Clean Energía"@es,
+        "SDG 7 — Affordable And Clean Energi"@id,
+        "SDG 7 — Affordable And Clean Energia"@it,
+        "SDG 7 — Affordable and Clean エネルギー"@ja,
+        "SDG 7 — Affordable and Clean 에너지"@ko,
+        "SDG 7 — Affordable And Clean Energie"@nl,
+        "SDG 7 — Affordable and Clean 能源"@zh ;
+    av-asmnt:sdgNumber 7 ;
+    av-asmnt:sdgTitle "Affordable and Clean Energy" .
+
+av-asmnt:SDG8 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 8 — Decent Work and Economic Growth"@ar,
+        "SDG 8 — Decent Work and Economic Growth"@de,
+        "SDG 8 — Decent Work and Economic Growth"@en,
+        "SDG 8 — Decent Work and Economic Growth"@es,
+        "SDG 8 — Decent Work and Economic Growth"@id,
+        "SDG 8 — Decent Work and Economic Growth"@it,
+        "SDG 8 — Decent Work and Economic Growth"@ja,
+        "SDG 8 — Decent Work and Economic Growth"@ko,
+        "SDG 8 — Decent Work and Economic Growth"@nl,
+        "SDG 8 — Decent Work and Economic Growth"@zh ;
+    av-asmnt:sdgNumber 8 ;
+    av-asmnt:sdgTitle "Decent Work and Economic Growth" .
+
+av-asmnt:CalculatedValue a owl:Class ;
+    rdfs:label "Calculated قيمة"@ar,
+        "Calculated Wert"@de,
+        "Calculated Value"@en,
+        "Calculated Valor"@es,
+        "Calculated Value"@fr,
+        "Calculated Nilai"@id,
+        "Calculated Valore"@it,
+        "Calculated 値"@ja,
+        "Calculated 값"@ko,
+        "Calculated Waarde"@nl,
+        "Calculated Value"@ru,
+        "Calculated 值"@zh ;
+    rdfs:comment "Calculated Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Terhitung"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:PhysicalRisk a owl:Class ;
+    rdfs:label "مخاطر مادية"@ar,
+        "Physisches Risiko"@de,
+        "Physical Risk"@en,
+        "Riesgo físico"@es,
+        "Physical Risk"@fr,
+        "Risiko Fisik"@id,
+        "Rischio fisico"@it,
+        "物理的リスク"@ja,
+        "물리적 위험"@ko,
+        "Fysiek risico"@nl,
+        "Physical Risk"@ru,
+        "物理风险"@zh ;
+    rdfs:comment "Physical Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Fisik"@id ;
+    rdfs:subClassOf av-asmnt:ClimateRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:SDG1 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 1 — No Poverty"@ar,
+        "SDG 1 — No Poverty"@de,
+        "SDG 1 — No Poverty"@en,
+        "SDG 1 — No Poverty"@es,
+        "SDG 1 — No Poverty"@id,
+        "SDG 1 — No Poverty"@it,
+        "SDG 1 — No Poverty"@ja,
+        "SDG 1 — No Poverty"@ko,
+        "SDG 1 — No Poverty"@nl,
+        "SDG 1 — No Poverty"@zh ;
+    av-asmnt:sdgNumber 1 ;
+    av-asmnt:sdgTitle "No Poverty" .
+
+av-asmnt:SDG14 a owl:NamedIndividual,
+        av-asmnt:SDGGoal ;
+    rdfs:label "SDG 14 — Life Below Water"@ar,
+        "SDG 14 — Life Below Water"@de,
+        "SDG 14 — Life Below Water"@en,
+        "SDG 14 — Life Below Water"@es,
+        "SDG 14 — Life Below Water"@id,
+        "SDG 14 — Life Below Water"@it,
+        "SDG 14 — Life Below Water"@ja,
+        "SDG 14 — Life Below Water"@ko,
+        "SDG 14 — Life Below Water"@nl,
+        "SDG 14 — Life Below Water"@zh ;
+    av-asmnt:sdgNumber 14 ;
+    av-asmnt:sdgTitle "Life Below Water" .
+
+av-asmnt:SDGContribution a owl:Class ;
+    rdfs:label "SDG Contribution"@ar,
+        "SDG Contribution"@de,
+        "SDG Contribution"@en,
+        "SDG Contribution"@es,
+        "SDG Contribution"@fr,
+        "SDG Contribution"@id,
+        "SDG Contribution"@it,
+        "SDG Contribution"@ja,
+        "SDG Contribution"@ko,
+        "SDG Contribution"@nl,
+        "SDG Contribution"@ru,
+        "SDG Contribution"@zh ;
+    rdfs:comment "SDG Contribution is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Kontribusi SDG"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:BaselineValue a owl:Class ;
+    rdfs:label "Baseline قيمة"@ar,
+        "Baseline Wert"@de,
+        "Baseline Value"@en,
+        "Baseline Valor"@es,
+        "Baseline Value"@fr,
+        "Baseline Nilai"@id,
+        "Baseline Valore"@it,
+        "Baseline 値"@ja,
+        "Baseline 값"@ko,
+        "Baseline Waarde"@nl,
+        "Baseline Value"@ru,
+        "Baseline 值"@zh ;
+    rdfs:comment "Baseline Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Dasar"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:Benchmark a owl:Class ;
+    rdfs:label "Benchmark"@ar,
+        "Benchmark"@de,
+        "Benchmark"@en,
+        "Benchmark"@es,
+        "Benchmark"@fr,
+        "Benchmark"@id,
+        "Benchmark"@it,
+        "Benchmark"@ja,
+        "Benchmark"@ko,
+        "Benchmark"@nl,
+        "Benchmark"@ru,
+        "Benchmark"@zh ;
+    rdfs:comment "Benchmark is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Tolok Ukur"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ClimateOpportunity a owl:Class ;
+    rdfs:label "المناخ Opportunity"@ar,
+        "Klima Opportunity"@de,
+        "Climate Opportunity"@en,
+        "Clima Opportunity"@es,
+        "Climate Opportunity"@fr,
+        "Iklim Opportunity"@id,
+        "Clima Opportunity"@it,
+        "気候 Opportunity"@ja,
+        "기후 Opportunity"@ko,
+        "Klimaat Opportunity"@nl,
+        "Climate Opportunity"@ru,
+        "气候 Opportunity"@zh ;
+    rdfs:comment "Climate Opportunity is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Peluang Iklim"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ClimateRisk a owl:Class ;
+    rdfs:label "المناخ مخاطر"@ar,
+        "Klima Risiko"@de,
+        "Climate Risk"@en,
+        "Clima Riesgo"@es,
+        "Climate Risk"@fr,
+        "Iklim Risiko"@id,
+        "Clima Rischio"@it,
+        "気候 リスク"@ja,
+        "기후 위험"@ko,
+        "Klimaat Risico"@nl,
+        "Climate Risk"@ru,
+        "气候 风险"@zh ;
+    rdfs:comment "Climate Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Iklim"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:SDGTarget a owl:Class ;
+    rdfs:label "SDG Target"@ar,
+        "SDG Target"@de,
+        "SDG Target"@en,
+        "SDG Target"@es,
+        "SDG Target"@fr,
+        "SDG Target"@id,
+        "SDG Target"@it,
+        "SDG Target"@ja,
+        "SDG Target"@ko,
+        "SDG Target"@nl,
+        "SDG Target"@ru,
+        "SDG Target"@zh ;
+    rdfs:comment "SDG Target is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Target SDG"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:StandardIndicatorValue a owl:Class ;
+    rdfs:label "Standard Indicator قيمة"@ar,
+        "Standard Indicator Wert"@de,
+        "Standard Indicator Value"@en,
+        "Standard Indicator Valor"@es,
+        "Standard Indicator Value"@fr,
+        "Standard Indicator Nilai"@id,
+        "Standard Indicator Valore"@it,
+        "Standard Indicator 値"@ja,
+        "Standard Indicator 값"@ko,
+        "Standard Indicator Waarde"@nl,
+        "Standard Indicator Value"@ru,
+        "Standard Indicator 值"@zh ;
+    rdfs:comment "Standard Indicator Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Indikator Standar"@id ;
+    rdfs:subClassOf av-asmnt:IndicatorValue ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:AssessmentScore a owl:Class ;
+    rdfs:label "تقييم Score"@ar,
+        "Bewertung Score"@de,
+        "Assessment Score"@en,
+        "Evaluación Score"@es,
+        "Assessment Score"@fr,
+        "Penilaian Score"@id,
+        "Valutazione Score"@it,
+        "評価 Score"@ja,
+        "평가 Score"@ko,
+        "Beoordeling Score"@nl,
+        "Assessment Score"@ru,
+        "评估 Score"@zh ;
+    rdfs:comment "Assessment Score is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Skor Penilaian"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:MaturityScore a owl:Class ;
+    rdfs:label "Maturity Score"@ar,
+        "Maturity Score"@de,
+        "Maturity Score"@en,
+        "Maturity Score"@es,
+        "Maturity Score"@fr,
+        "Maturity Score"@id,
+        "Maturity Score"@it,
+        "Maturity Score"@ja,
+        "Maturity Score"@ko,
+        "Maturity Score"@nl,
+        "Maturity Score"@ru,
+        "Maturity Score"@zh ;
+    rdfs:comment "Maturity Score is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Skor Kematangan"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:TargetValue a owl:Class ;
+    rdfs:label "Target قيمة"@ar,
+        "Target Wert"@de,
+        "Target Value"@en,
+        "Target Valor"@es,
+        "Target Value"@fr,
+        "Target Nilai"@id,
+        "Target Valore"@it,
+        "Target 値"@ja,
+        "Target 값"@ko,
+        "Target Waarde"@nl,
+        "Target Value"@ru,
+        "Target 值"@zh ;
+    rdfs:comment "Target Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Target"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:TransitionRisk a owl:Class ;
+    rdfs:label "مخاطر الانتقال"@ar,
+        "Transitionsrisiko"@de,
+        "Transition Risk"@en,
+        "Riesgo de transición"@es,
+        "Transition Risk"@fr,
+        "Risiko Transisi"@id,
+        "Rischio di transizione"@it,
+        "移行リスク"@ja,
+        "전환 위험"@ko,
+        "Transitierisico"@nl,
+        "Transition Risk"@ru,
+        "转型风险"@zh ;
+    rdfs:comment "Transition Risk is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Risiko Transisi"@id ;
+    rdfs:subClassOf av-asmnt:ClimateRisk ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:AssessmentNode a owl:Class ;
+    rdfs:label "تقييم Node"@ar,
+        "Bewertung Node"@de,
+        "Assessment Node"@en,
+        "Evaluación Node"@es,
+        "Assessment Node"@fr,
+        "Penilaian Node"@id,
+        "Valutazione Node"@it,
+        "評価 Node"@ja,
+        "평가 Node"@ko,
+        "Beoordeling Node"@nl,
+        "Assessment Node"@ru,
+        "评估 Node"@zh ;
+    rdfs:comment "Assessment Node is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Node Penilaian"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:CategoryMaturity a owl:Class ;
+    rdfs:label "Category Maturity"@ar,
+        "Category Maturity"@de,
+        "Category Maturity"@en,
+        "Category Maturity"@es,
+        "Category Maturity"@fr,
+        "Category Maturity"@id,
+        "Category Maturity"@it,
+        "Category Maturity"@ja,
+        "Category Maturity"@ko,
+        "Category Maturity"@nl,
+        "Category Maturity"@ru,
+        "Category Maturity"@zh ;
+    rdfs:comment "Category Maturity is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Kematangan Kategori"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:DoubleMaterialityAssessment a owl:Class ;
+    rdfs:label "Double Materiality تقييم"@ar,
+        "Double Materiality Bewertung"@de,
+        "Double Materiality Assessment"@en,
+        "Double Materiality Evaluación"@es,
+        "Double Materiality Assessment"@fr,
+        "Double Materiality Penilaian"@id,
+        "Double Materiality Valutazione"@it,
+        "Double Materiality 評価"@ja,
+        "Double Materiality 평가"@ko,
+        "Double Materiality Beoordeling"@nl,
+        "Double Materiality Assessment"@ru,
+        "Double Materiality 评估"@zh ;
+    rdfs:comment "Double Materiality Assessment is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Penilaian Materialitas Ganda"@id ;
+    rdfs:subClassOf av-asmnt:MaterialityAssessment ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ClimateRiskAssessment a owl:Class ;
+    rdfs:label "تقييم مخاطر المناخ"@ar,
+        "Klimarisikobewertung"@de,
+        "Climate Risk Assessment"@en,
+        "Evaluación del riesgo climático"@es,
+        "Climate Risk Assessment"@fr,
+        "Penilaian Risiko Iklim"@id,
+        "Valutazione del rischio climatico"@it,
+        "気候リスク評価"@ja,
+        "기후 위험 평가"@ko,
+        "Klimaatrisicobeoordeling"@nl,
+        "Climate Risk Assessment"@ru,
+        "气候风险评估"@zh ;
+    rdfs:comment "Climate Risk Assessment is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Penilaian Risiko Iklim"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:ClimateScenario a owl:Class ;
+    rdfs:label "المناخ Scenario"@ar,
+        "Klima Scenario"@de,
+        "Climate Scenario"@en,
+        "Clima Scenario"@es,
+        "Climate Scenario"@fr,
+        "Iklim Scenario"@id,
+        "Clima Scenario"@it,
+        "気候 Scenario"@ja,
+        "기후 Scenario"@ko,
+        "Klimaat Scenario"@nl,
+        "Climate Scenario"@ru,
+        "气候 Scenario"@zh ;
+    rdfs:comment "Climate Scenario is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Skenario Iklim"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:MaturityLevel a owl:Class ;
+    rdfs:label "Maturity Level"@ar,
+        "Maturity Level"@de,
+        "Maturity Level"@en,
+        "Maturity Level"@es,
+        "Maturity Level"@fr,
+        "Maturity Level"@id,
+        "Maturity Level"@it,
+        "Maturity Level"@ja,
+        "Maturity Level"@ko,
+        "Maturity Level"@nl,
+        "Maturity Level"@ru,
+        "Maturity Level"@zh ;
+    rdfs:comment "Maturity Level is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Tingkat Kematangan"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( av-asmnt:Level0_Nonexistent av-asmnt:Level1_Reactive av-asmnt:Level2_Structured av-asmnt:Level3_Integrated av-asmnt:Level4_Optimized ) ] ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:IndicatorValue a owl:Class ;
+    rdfs:label "Indicator قيمة"@ar,
+        "Indicator Wert"@de,
+        "Indicator Value"@en,
+        "Indicator Valor"@es,
+        "Indicator Value"@fr,
+        "Indicator Nilai"@id,
+        "Indicator Valore"@it,
+        "Indicator 値"@ja,
+        "Indicator 값"@ko,
+        "Indicator Waarde"@nl,
+        "Indicator Value"@ru,
+        "Indicator 值"@zh ;
+    rdfs:comment "Indicator Value is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Nilai Indikator"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+av-asmnt:SDGGoal a owl:Class ;
+    rdfs:label "SDG Goal"@ar,
+        "SDG Goal"@de,
+        "SDG Goal"@en,
+        "SDG Goal"@es,
+        "SDG Goal"@fr,
+        "SDG Goal"@id,
+        "SDG Goal"@it,
+        "SDG Goal"@ja,
+        "SDG Goal"@ko,
+        "SDG Goal"@nl,
+        "SDG Goal"@ru,
+        "SDG Goal"@zh ;
+    rdfs:comment "SDG Goal is part of the shared ESG assessment vocabulary used for performance evaluation, maturity, SDG alignment, or climate-related assessment."@en,
+        "Tujuan SDG"@id ;
+    skos:definition "A schema class in the assessment module used to evaluate indicator values, scores, maturity, SDG links, risk, opportunity, or materiality."@en .
+
+
+# Labels for imported core topic classes referenced in assessment axioms (ROBOT per-module).
+av-core:AffectedCommunities rdfs:label "Affected Communities"@en .
+av-core:BiodiversityAndEcosystems rdfs:label "Biodiversity and Ecosystems"@en .
+av-core:BusinessConduct rdfs:label "Business Conduct"@en .
+av-core:ClimateChange rdfs:label "Climate Change"@en .
+av-core:OwnWorkforce rdfs:label "Own Workforce"@en .
+av-core:WaterAndMarineResources rdfs:label "Water and Marine Resources"@en .

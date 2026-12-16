@@ -1,0 +1,393 @@
+@prefix av-asmnt: <https://annasvijaya.com/ontology/assessment#> .
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ops: <https://annasvijaya.com/ontology/operations#> .
+@prefix av-rpt: <https://annasvijaya.com/ontology/reporting#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shav: <https://annasvijaya.com/shapes/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shav:DataLineageShape a sh:NodeShape ;
+    rdfs:label "البيانات المنشأ شكل"@ar,
+        "Daten Herkunft Shape"@de,
+        "Data lineage shape"@en,
+        "Datos Linaje Shape"@es,
+        "Data Lineage Bentuk"@id,
+        "Dati Tracciabilità Shape"@it,
+        "データ 来歴 シェイプ"@ja,
+        "데이터 계보 셰이프"@ko,
+        "Data Lineage Shape"@nl,
+        "数据 血缘 形状"@zh ;
+    rdfs:comment "Enforces the required 5-hop lineage support structure for every ReportingValue."@en ;
+    sh:property [ sh:class av-core:TenantProfile ;
+            sh:maxCount 1 ;
+            sh:message "DataLineage must belong to exactly one TenantProfile."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToTenant ],
+        [ sh:maxCount 1 ;
+            sh:message "DataLineage must link to exactly one source document."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:sourceDocument ],
+        [ sh:maxCount 1 ;
+            sh:message "DataLineage must link to exactly one measurement."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:throughMeasurement ],
+        [ sh:maxCount 1 ;
+            sh:message "DataLineage must link to exactly one core indicator value."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:throughCoreValue ],
+        [ sh:maxCount 1 ;
+            sh:message "DataLineage must link to exactly one standard indicator value."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:throughStandardValue ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "DataLineage must carry one creation timestamp."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:lineageCreatedAt ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "DataLineage must identify one creating user or service."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:createdBy ] ;
+    sh:targetClass av-rpt:DataLineage .
+
+shav:IndicatorValueShape a sh:NodeShape ;
+    rdfs:label "Indicator قيمة شكل"@ar,
+        "Indicator Wert Shape"@de,
+        "Indicator value shape"@en,
+        "Indicator Valor Shape"@es,
+        "Indicator Nilai Bentuk"@id,
+        "Indicator Valore Shape"@it,
+        "Indicator 値 シェイプ"@ja,
+        "Indicator 값 셰이프"@ko,
+        "Indicator Waarde Shape"@nl,
+        "Indicator 值 形状"@zh ;
+    rdfs:comment "Shared validation for computed indicator values in assessment graphs."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1 ;
+            sh:message "IndicatorValue confidence must be a decimal between 0 and 1."@en ;
+            sh:minInclusive 0 ;
+            sh:path av-asmnt:hasConfidence ],
+        [ sh:class av-core:TenantProfile ;
+            sh:maxCount 1 ;
+            sh:message "IndicatorValue must belong to exactly one TenantProfile."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToTenant ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "IndicatorValue must have exactly one computed decimal value."@en ;
+            sh:minCount 1 ;
+            sh:path av-asmnt:hasComputedValue ],
+        [ sh:maxCount 1 ;
+            sh:message "IndicatorValue must have exactly one unit."@en ;
+            sh:minCount 1 ;
+            sh:path av-asmnt:hasUnit ],
+        [ sh:maxCount 1 ;
+            sh:message "IndicatorValue must reference exactly one reporting period."@en ;
+            sh:minCount 1 ;
+            sh:path av-asmnt:forPeriod ] ;
+    sh:targetClass av-asmnt:IndicatorValue .
+
+shav:MeasurementSeriesShape a sh:NodeShape ;
+    rdfs:label "القياس series شكل"@ar,
+        "Messung Series Shape"@de,
+        "Measurement series shape"@en,
+        "Medición Series Shape"@es,
+        "Pengukuran Series Bentuk"@id,
+        "Misurazione Series Shape"@it,
+        "測定 series シェイプ"@ja,
+        "측정 series 셰이프"@ko,
+        "Meting Series Shape"@nl,
+        "测量 series 形状"@zh ;
+    rdfs:comment "Ensures a series contains at least one measurement and a declared granularity."@en ;
+    sh:property [ sh:message "MeasurementSeries must contain at least one measurement."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:hasMeasurement ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "MeasurementSeries must declare a granularity such as monthly or annual."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:seriesGranularity ] ;
+    sh:targetClass av-ops:MeasurementSeries .
+
+shav:MeasurementShape a sh:NodeShape ;
+    rdfs:label "القياس شكل"@ar,
+        "Messung Shape"@de,
+        "Measurement shape"@en,
+        "Medición Shape"@es,
+        "Pengukuran Bentuk"@id,
+        "Misurazione Shape"@it,
+        "測定 シェイプ"@ja,
+        "측정 셰이프"@ko,
+        "Meting Shape"@nl,
+        "测量 形状"@zh ;
+    rdfs:comment "Validates the minimum quantitative structure for operational measurements and their traceability hooks."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "Measurement must have exactly one decimal numerical value."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:hasNumericalValue ],
+        [ sh:maxCount 1 ;
+            sh:message "Measurement must have exactly one unit."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:hasUnit ],
+        [ sh:maxCount 1 ;
+            sh:message "Measurement must reference one covered period."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:coveredPeriod ],
+        [ sh:maxCount 1 ;
+            sh:message "Measurement must declare one measurement type."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:hasMeasurementType ],
+        [ sh:message "Measurement must link to at least one data source."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:hasDataSource ] ;
+    sh:targetClass av-ops:Measurement .
+
+shav:NoSchemaObjectsInTenantDataShape a sh:NodeShape ;
+    rdfs:label "No shared schema objects in tenant البيانات شكل"@ar,
+        "No Shared Schema Objects In Tenant Daten Shape"@de,
+        "No shared schema objects in tenant data shape"@en,
+        "No Shared Schema Objects In Tenant Datos Shape"@es,
+        "No Shared Schema Objects In Tenant Data Bentuk"@id,
+        "No Shared Schema Objects In Tenant Dati Shape"@it,
+        "No shared schema objects in tenant データ シェイプ"@ja,
+        "No shared schema objects in tenant 데이터 셰이프"@ko,
+        "No Shared Schema Objects In Tenant Data Shape"@nl,
+        "No shared schema objects in tenant 数据 形状"@zh ;
+    rdfs:comment "Smoke-test constraint that discourages using shared schema individuals as tenant-scoped data records."@en ;
+    sh:not [ sh:in ( av-core:ESRSFramework av-core:GRIFramework av-core:SASBFramework av-core:IFRSSustainabilityFramework av-core:TNFDFramework av-core:TCFDFramework ) ] ;
+    sh:targetSubjectsOf av-core:belongsToTenant .
+
+shav:OperationalUnitShape a sh:NodeShape ;
+    rdfs:label "تشغيلي وحدة شكل"@ar,
+        "Betrieblich Einheit Shape"@de,
+        "Operational unit shape"@en,
+        "Operativo Unidad Shape"@es,
+        "Operasional Unit Bentuk"@id,
+        "Operativo Unità Shape"@it,
+        "運用 単位 シェイプ"@ja,
+        "운영 단위 셰이프"@ko,
+        "Operationeel Eenheid Shape"@nl,
+        "运营 单元 形状"@zh ;
+    rdfs:comment "Validates tenant scoping and basic location metadata for facilities, sites, and business units."@en ;
+    sh:property [ sh:class av-core:TenantProfile ;
+            sh:maxCount 1 ;
+            sh:message "OperationalUnit must link to exactly one TenantProfile."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToTenant ],
+        [ sh:message "OperationalUnit should declare a jurisdiction."@en ;
+            sh:minCount 1 ;
+            sh:path av-ops:locatedIn ] ;
+    sh:targetClass av-ops:OperationalUnit .
+
+shav:OverlayActivationGuide a sh:NodeShape ;
+    rdfs:label "Overlay activation guide"@ar,
+        "Overlay activation guide"@de,
+        "Overlay activation guide"@en,
+        "Overlay activation guide"@es,
+        "Overlay activation guide"@id,
+        "Overlay activation guide"@it,
+        "Overlay activation guide"@ja,
+        "Overlay activation guide"@ko,
+        "Overlay activation guide"@nl,
+        "Overlay activation guide"@zh ;
+    rdfs:comment "Base shapes apply to all tenants. Sector overlays are activated from tenantProfile sectorProfile values manufacturing, banking, retail, or energy."@en ;
+    sh:property [ sh:in ( "general"^^xsd:string "manufacturing"^^xsd:string "banking"^^xsd:string "retail"^^xsd:string "energy"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:message "tenantProfile sectorProfile must be one of general, manufacturing, banking, retail, or energy."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:sectorProfile ] ;
+    sh:targetClass av-core:TenantProfile .
+
+shav:ReportingOrganizationShape a sh:NodeShape ;
+    rdfs:label "الإبلاغ مؤسسة شكل"@ar,
+        "Bericht Organisation Shape"@de,
+        "Reporting organization shape"@en,
+        "Reporte Organización Shape"@es,
+        "Pelaporan Organisasi Bentuk"@id,
+        "Rendicontazione Organizzazione Shape"@it,
+        "報告 組織 シェイプ"@ja,
+        "보고 조직 셰이프"@ko,
+        "Rapportage Organisatie Shape"@nl,
+        "报告 组织 形状"@zh ;
+    rdfs:comment "Ensures reporting organizations are linked to tenant and sector, and are ready for named-graph-isolated tenant data."@en ;
+    sh:property [ sh:class av-core:TenantProfile ;
+            sh:maxCount 1 ;
+            sh:message "ReportingOrganization must link to exactly one TenantProfile."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToTenant ],
+        [ sh:maxCount 1 ;
+            sh:message "ReportingOrganization must link to exactly one sector classification individual."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToSector ],
+        [ sh:message "ReportingOrganization should declare at least one jurisdiction."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:operatesIn ] ;
+    sh:targetClass av-core:ReportingOrganization .
+
+shav:ReportingValueShape a sh:NodeShape ;
+    rdfs:label "الإبلاغ قيمة شكل"@ar,
+        "Bericht Wert Shape"@de,
+        "Reporting value shape"@en,
+        "Reporte Valor Shape"@es,
+        "Pelaporan Nilai Bentuk"@id,
+        "Rendicontazione Valore Shape"@it,
+        "報告 値 シェイプ"@ja,
+        "보고 값 셰이프"@ko,
+        "Rapportage Waarde Shape"@nl,
+        "报告 值 形状"@zh ;
+    rdfs:comment "Validates published reporting values and enforces linkage to standard indicators and data lineage."@en ;
+    sh:property [ sh:class av-core:TenantProfile ;
+            sh:maxCount 1 ;
+            sh:message "ReportingValue must belong to exactly one TenantProfile."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:belongsToTenant ],
+        [ sh:maxCount 1 ;
+            sh:message "ReportingValue must report exactly one standard indicator."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:reportsIndicator ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "ReportingValue must have exactly one decimal numeric value."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:hasNumericValue ],
+        [ sh:maxCount 1 ;
+            sh:message "ReportingValue must have exactly one unit."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:hasUnit ],
+        [ sh:maxCount 1 ;
+            sh:message "ReportingValue must link to one StandardIndicatorValue."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:derivedFromValue ],
+        [ sh:maxCount 1 ;
+            sh:message "ReportingValue must link to one DataLineage record."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:hasDataLineage ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "Reported"^^xsd:string "Omitted"^^xsd:string "Estimated"^^xsd:string "Restated"^^xsd:string "NotApplicable"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:message "ReportingValue disclosureStatus must be one approved lifecycle value."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:disclosureStatus ] ;
+    sh:targetClass av-rpt:ReportingValue .
+
+shav:StandardIndicatorValueShape a sh:NodeShape ;
+    rdfs:label "Standard indicator قيمة شكل"@ar,
+        "Standard Indicator Wert Shape"@de,
+        "Standard indicator value shape"@en,
+        "Standard Indicator Valor Shape"@es,
+        "Standard Indicator Nilai Bentuk"@id,
+        "Standard Indicator Valore Shape"@it,
+        "Standard indicator 値 シェイプ"@ja,
+        "Standard indicator 값 셰이프"@ko,
+        "Standard Indicator Waarde Shape"@nl,
+        "Standard indicator 值 形状"@zh ;
+    rdfs:comment "Extends the base indicator-value rule with explicit standard indicator linkage and core-value provenance."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "StandardIndicatorValue must point to exactly one standard indicator."@en ;
+            sh:minCount 1 ;
+            sh:path av-asmnt:forStandardIndicator ],
+        [ sh:maxCount 1 ;
+            sh:message "StandardIndicatorValue must identify one source CoreIndicatorValue."@en ;
+            sh:minCount 1 ;
+            sh:path av-asmnt:derivedFromCore ] ;
+    sh:targetClass av-asmnt:StandardIndicatorValue .
+
+shav:SustainabilityReportShape a sh:NodeShape ;
+    rdfs:label "الاستدامة تقرير شكل"@ar,
+        "Nachhaltigkeit Bericht Shape"@de,
+        "Sustainability report shape"@en,
+        "Sostenibilidad Informe Shape"@es,
+        "Keberlanjutan Laporan Bentuk"@id,
+        "Sostenibilità Report Shape"@it,
+        "サステナビリティ 報告書 シェイプ"@ja,
+        "지속가능성 보고서 셰이프"@ko,
+        "Duurzaamheid Rapport Shape"@nl,
+        "可持续发展 报告 形状"@zh ;
+    rdfs:comment "Validates minimum metadata for publishable ESG reports across frameworks."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "SustainabilityReport must identify the reporting organization."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:reportsOn ],
+        [ sh:maxCount 1 ;
+            sh:message "SustainabilityReport must identify one reporting period."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:forPeriod ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "SustainabilityReport must have one report title."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:reportTitle ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "SustainabilityReport must have one report date."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:reportDate ],
+        [ sh:message "SustainabilityReport must reference at least one framework."@en ;
+            sh:minCount 1 ;
+            sh:path av-rpt:hasFramework ] ;
+    sh:targetClass av-rpt:SustainabilityReport .
+
+shav:TenantProfileShape a sh:NodeShape ;
+    rdfs:label "Tenant profile شكل"@ar,
+        "Tenant Profile Shape"@de,
+        "Tenant profile shape"@en,
+        "Tenant Profile Shape"@es,
+        "Tenant Profile Bentuk"@id,
+        "Tenant Profile Shape"@it,
+        "Tenant profile シェイプ"@ja,
+        "Tenant profile 셰이프"@ko,
+        "Tenant Profile Shape"@nl,
+        "Tenant profile 形状"@zh ;
+    rdfs:comment "Validates the minimum tenant identity and sector profile needed for overlay selection and tenant isolation."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "TenantProfile must have exactly one tenantId string."@en ;
+            sh:minCount 1 ;
+            sh:minLength 2 ;
+            sh:path av-core:tenantId ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "TenantProfile must have exactly one tenantName string."@en ;
+            sh:minCount 1 ;
+            sh:minLength 2 ;
+            sh:path av-core:tenantName ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "general"^^xsd:string "manufacturing"^^xsd:string "banking"^^xsd:string "retail"^^xsd:string "energy"^^xsd:string ) ;
+            sh:maxCount 1 ;
+            sh:message "TenantProfile sectorProfile is mandatory and must be in the approved sector list."@en ;
+            sh:minCount 1 ;
+            sh:path av-core:sectorProfile ] ;
+    sh:targetClass av-core:TenantProfile .
+
+shav:base-shapes a owl:Ontology ;
+    rdfs:label "AV ESG أساسي SHACL Shapes"@ar,
+        "AV ESG Basis SHACL Shapes"@de,
+        "AV ESG Base SHACL Shapes"@en,
+        "AV ESG Base SHACL Shapes"@es,
+        "AV ESG Dasar SHACL Shapes"@id,
+        "AV ESG Base SHACL Shapes"@it,
+        "AV ESG 基本 SHACL Shapes"@ja,
+        "AV ESG 기본 SHACL Shapes"@ko,
+        "AV ESG Basis SHACL Shapes"@nl,
+        "AV ESG 基础 SHACL Shapes"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "shav" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/shapes/" ;
+    rdfs:comment "Shared base validation shapes for all tenants, covering tenant profile, organization, measurement, indicator value, reporting value, and lineage."@en ;
+    owl:imports <https://annasvijaya.com/ontology/assessment>,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/operations>,
+        <https://annasvijaya.com/ontology/reporting>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/shapes/base-shapes/1.1.0> .
+

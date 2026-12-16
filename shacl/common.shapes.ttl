@@ -1,0 +1,65 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-prov: <https://annasvijaya.com/ontology/provenance#> .
+
+av-core:DatapointShape a sh:NodeShape ;
+    sh:targetClass av-core:Datapoint ;
+    sh:property [
+        sh:path av-core:hasUnit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( <http://qudt.org/vocab/unit/TONNE> <http://qudt.org/vocab/unit/KiloGM> <http://qudt.org/vocab/unit/M3> ) ;
+        sh:message "Datapoint must have exactly one allowed unit (plausibility rule)." ;
+    ] ;
+    sh:property [
+        sh:path av-core:hasReportingPeriod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Datapoint must have exactly one reporting period." ;
+    ] ;
+    sh:property [
+        sh:path av-prov:hasProvenance ;
+        sh:minCount 1 ;
+        sh:message "Datapoint must have provenance." ;
+    ] .
+
+av-prov:ProvenanceShape a sh:NodeShape ;
+    sh:targetClass av-prov:ProvenanceRecord ;
+    sh:property [
+        sh:path av-prov:sourceDocument ;
+        sh:minCount 1 ;
+        sh:message "Provenance must reference a source document." ;
+    ] ;
+    sh:property [
+        sh:path av-prov:page ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:message "Provenance must have a page number." ;
+    ] ;
+    sh:property [
+        sh:path av-prov:reviewStatus ;
+        sh:in ( "pending" "approved" "rejected" ) ;
+        sh:message "Review status must be pending, approved, or rejected." ;
+    ] .
+
+av-core:ReportingPeriodShape a sh:NodeShape ;
+    sh:targetClass av-core:ReportingPeriod ;
+    sh:property [
+        sh:path av-core:startDate ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Reporting period must have a start date." ;
+    ] ;
+    sh:property [
+        sh:path av-core:endDate ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Reporting period must have an end date." ;
+    ] ;
+    sh:sparql [
+        sh:message "Start date must be before end date." ;
+        sh:select """SELECT $this WHERE { $this av-core:startDate ?s ; av-core:endDate ?e . FILTER(?s >= ?e) }""" ;
+    ] .

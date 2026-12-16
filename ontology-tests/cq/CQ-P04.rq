@@ -1,0 +1,5 @@
+PREFIX av-prov: <https://annasvijaya.com/ontology/provenance#>
+SELECT ?value ?promptVersion WHERE {
+  ?value av-prov:hasProvenance ?p .
+  ?p av-prov:promptVersion ?promptVersion .
+}

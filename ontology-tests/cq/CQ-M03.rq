@@ -1,0 +1,3 @@
+SELECT (COUNT(?m) AS ?mapped) WHERE {
+  ?m a <https://annasvijaya.com/ontology/standards#ESRSMapping> .
+}

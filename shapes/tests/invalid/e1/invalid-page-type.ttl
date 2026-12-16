@@ -1,0 +1,14 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-prov: <https://annasvijaya.com/ontology/provenance#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+<https://ex.org/dp/x> a av-core:Datapoint ;
+    av-core:hasUnit <http://qudt.org/vocab/unit/TONNE> ;
+    av-core:hasReportingPeriod <https://ex.org/period/2024> ;
+    av-prov:hasProvenance <https://ex.org/prov/p> .
+<https://ex.org/period/2024> a av-core:ReportingPeriod .
+<https://ex.org/prov/p> a av-prov:ProvenanceRecord ; av-prov:sourceDocument <https://ex.org/doc> ; av-prov:page "abc" ; av-prov:reviewStatus "approved" .
+<https://ex.org/doc> a av-prov:SourceDocument .

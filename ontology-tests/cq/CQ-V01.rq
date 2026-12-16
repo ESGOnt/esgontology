@@ -1,0 +1,5 @@
+PREFIX av-rpt: <https://annasvijaya.com/ontology/reporting#>
+SELECT ?value WHERE {
+  ?value a av-rpt:ReportedValue .
+  FILTER NOT EXISTS { ?value av-rpt:hasUnit ?u }
+}

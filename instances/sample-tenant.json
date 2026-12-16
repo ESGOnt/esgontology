@@ -1,0 +1,13 @@
+{
+  "tenant_id": "sample-sme",
+  "company": "Acme Manufacturing GmbH",
+  "period": "2024",
+  "datapoints": [
+    {"metric": "Scope 1 GHG emissions", "value": 1234.5, "unit": "tCO2e", "confidence": 0.92},
+    {"metric": "Total energy consumption", "value": 5600.0, "unit": "MWh", "confidence": 0.87},
+    {"metric": "Number of employees", "value": 120, "unit": "headcount", "confidence": 0.95},
+    {"metric": "Gender pay gap", "value": 8.5, "unit": "percent", "confidence": 0.71}
+  ]
+}
+EOF
+echo done

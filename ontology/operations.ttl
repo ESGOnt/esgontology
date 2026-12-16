@@ -1,0 +1,2425 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ops: <https://annasvijaya.com/ontology/operations#> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://annasvijaya.com/ontology/operations> a owl:Ontology ;
+    rdfs:label "AV ESG Operations Ontology"@ar,
+        "AV ESG Operations Ontology"@de,
+        "AV ESG Operations Ontology"@en,
+        "AV ESG Operations Ontology"@es,
+        "AV ESG Operations Ontology"@id,
+        "AV ESG Operations Ontology"@it,
+        "AV ESG Operations Ontology"@ja,
+        "AV ESG Operations Ontology"@ko,
+        "AV ESG Operations Ontology"@nl,
+        "AV ESG Operations Ontology"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Defines operational units, business activity hierarchy, measurements, provenance-aware sources, emission factors, and reusable SPARQL templates for deriving core ESG indicators in tenant-isolated graphs."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "AV ESG Operations Ontology"@en ;
+    vann:preferredNamespacePrefix "av-ops" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/ontology/operations#" ;
+    rdfs:comment "Shared operational schema for ESG activities, measurements, data sources, factors, and derivation templates."@en,
+        "Skema operasional bersama untuk aktivitas ESG, pengukuran, sumber data, faktor, dan template derivasi."@id ;
+    owl:imports qudt:,
+        prov:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/operations/1.1.0> .
+
+av-ops:APIDataSource a owl:Class ;
+    rdfs:label "API البيانات Source"@ar,
+        "API Daten Source"@de,
+        "API Data Source"@en,
+        "API Datos Source"@es,
+        "API Data Source"@fr,
+        "API Data Source"@id,
+        "API Dati Source"@it,
+        "API データ Source"@ja,
+        "API 데이터 Source"@ko,
+        "API Data Source"@nl,
+        "API Data Source"@ru,
+        "API 数据 Source"@zh ;
+    rdfs:comment "API Data Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Data API"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:ActivityBasedFactor a owl:Class ;
+    rdfs:label "Activity-Based Factor"@ar,
+        "Activity-Based Factor"@de,
+        "Activity-Based Factor"@en,
+        "Activity-Based Factor"@es,
+        "Activity-Based Factor"@fr,
+        "Activity-Based Factor"@id,
+        "Activity-Based Factor"@it,
+        "Activity-Based Factor"@ja,
+        "Activity-Based Factor"@ko,
+        "Activity-Based Factor"@nl,
+        "Activity-Based Factor"@ru,
+        "Activity-Based Factor"@zh ;
+    rdfs:comment "Activity-Based Factor is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Faktor Berbasis Aktivitas"@id ;
+    rdfs:subClassOf av-ops:EmissionFactor ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:BuildingAsset a owl:Class ;
+    rdfs:label "Building Asset"@ar,
+        "Building Asset"@de,
+        "Building Asset"@en,
+        "Building Asset"@es,
+        "Building Asset"@fr,
+        "Building Asset"@id,
+        "Building Asset"@it,
+        "Building Asset"@ja,
+        "Building Asset"@ko,
+        "Building Asset"@nl,
+        "Building Asset"@ru,
+        "Building Asset"@zh ;
+    rdfs:comment "Building Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset Bangunan"@id ;
+    rdfs:subClassOf av-ops:Asset ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:BusinessTravelActivity a owl:Class ;
+    rdfs:label "Business Travel Activity"@ar,
+        "Business Travel Activity"@de,
+        "Business Travel Activity"@en,
+        "Business Travel Activity"@es,
+        "Business Travel Activity"@fr,
+        "Business Travel Activity"@id,
+        "Business Travel Activity"@it,
+        "Business Travel Activity"@ja,
+        "Business Travel Activity"@ko,
+        "Business Travel Activity"@nl,
+        "Business Travel Activity"@ru,
+        "Business Travel Activity"@zh ;
+    rdfs:comment "Business Travel Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Perjalanan Dinas"@id ;
+    rdfs:subClassOf av-ops:TransportActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:BusinessUnit a owl:Class ;
+    rdfs:label "Business وحدة"@ar,
+        "Business Einheit"@de,
+        "Business Unit"@en,
+        "Business Unidad"@es,
+        "Business Unit"@fr,
+        "Business Unit"@id,
+        "Business Unità"@it,
+        "Business 単位"@ja,
+        "Business 단위"@ko,
+        "Business Eenheid"@nl,
+        "Business Unit"@ru,
+        "Business 单元"@zh ;
+    rdfs:comment "Business Unit is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Unit Bisnis"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:CapitalGoods a owl:Class ;
+    rdfs:label "Capital Goods"@ar,
+        "Capital Goods"@de,
+        "Capital Goods"@en,
+        "Capital Goods"@es,
+        "Capital Goods"@fr,
+        "Capital Goods"@id,
+        "Capital Goods"@it,
+        "Capital Goods"@ja,
+        "Capital Goods"@ko,
+        "Capital Goods"@nl,
+        "Capital Goods"@ru,
+        "Capital Goods"@zh ;
+    rdfs:comment "Capital Goods is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Barang Modal"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:CoalCombustion a owl:Class ;
+    rdfs:label "Coal Combustion"@ar,
+        "Coal Combustion"@de,
+        "Coal Combustion"@en,
+        "Coal Combustion"@es,
+        "Coal Combustion"@fr,
+        "Coal Combustion"@id,
+        "Coal Combustion"@it,
+        "Coal Combustion"@ja,
+        "Coal Combustion"@ko,
+        "Coal Combustion"@nl,
+        "Coal Combustion"@ru,
+        "Coal Combustion"@zh ;
+    rdfs:comment "Coal Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Batubara"@id ;
+    rdfs:subClassOf av-ops:FuelCombustion ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:CompanyVehicleCombustion a owl:Class ;
+    rdfs:label "Company Vehicle Combustion"@ar,
+        "Company Vehicle Combustion"@de,
+        "Company Vehicle Combustion"@en,
+        "Company Vehicle Combustion"@es,
+        "Company Vehicle Combustion"@fr,
+        "Company Vehicle Combustion"@id,
+        "Company Vehicle Combustion"@it,
+        "Company Vehicle Combustion"@ja,
+        "Company Vehicle Combustion"@ko,
+        "Company Vehicle Combustion"@nl,
+        "Company Vehicle Combustion"@ru,
+        "Company Vehicle Combustion"@zh ;
+    rdfs:comment "Company Vehicle Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Kendaraan Perusahaan"@id ;
+    rdfs:subClassOf av-ops:MobileCombustion ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:DataCenter a owl:Class ;
+    rdfs:label "البيانات Center"@ar,
+        "Daten Center"@de,
+        "Data Center"@en,
+        "Datos Center"@es,
+        "Data Center"@fr,
+        "Data Center"@id,
+        "Dati Center"@it,
+        "データ Center"@ja,
+        "데이터 Center"@ko,
+        "Data Center"@nl,
+        "Data Center"@ru,
+        "数据 Center"@zh ;
+    rdfs:comment "Data Center is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pusat Data"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:DieselCombustion a owl:Class ;
+    rdfs:label "Diesel Combustion"@ar,
+        "Diesel Combustion"@de,
+        "Diesel Combustion"@en,
+        "Diesel Combustion"@es,
+        "Diesel Combustion"@fr,
+        "Diesel Combustion"@id,
+        "Diesel Combustion"@it,
+        "Diesel Combustion"@ja,
+        "Diesel Combustion"@ko,
+        "Diesel Combustion"@nl,
+        "Diesel Combustion"@ru,
+        "Diesel Combustion"@zh ;
+    rdfs:comment "Diesel Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Diesel"@id ;
+    rdfs:subClassOf av-ops:FuelCombustion ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:DownstreamTransportation a owl:Class ;
+    rdfs:label "Downstream Transportation"@ar,
+        "Downstream Transportation"@de,
+        "Downstream Transportation"@en,
+        "Downstream Transportation"@es,
+        "Downstream Transportation"@fr,
+        "Downstream Transportation"@id,
+        "Downstream Transportation"@it,
+        "Downstream Transportation"@ja,
+        "Downstream Transportation"@ko,
+        "Downstream Transportation"@nl,
+        "Downstream Transportation"@ru,
+        "Downstream Transportation"@zh ;
+    rdfs:comment "Downstream Transportation is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Transportasi Hilir"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:EmployeeCommuteActivity a owl:Class ;
+    rdfs:label "Employee Commute Activity"@ar,
+        "Employee Commute Activity"@de,
+        "Employee Commute Activity"@en,
+        "Employee Commute Activity"@es,
+        "Employee Commute Activity"@fr,
+        "Employee Commute Activity"@id,
+        "Employee Commute Activity"@it,
+        "Employee Commute Activity"@ja,
+        "Employee Commute Activity"@ko,
+        "Employee Commute Activity"@nl,
+        "Employee Commute Activity"@ru,
+        "Employee Commute Activity"@zh ;
+    rdfs:comment "Employee Commute Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Perjalanan Karyawan"@id ;
+    rdfs:subClassOf av-ops:TransportActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:EmployeeHiring a owl:Class ;
+    rdfs:label "Employee Hiring"@ar,
+        "Employee Hiring"@de,
+        "Employee Hiring"@en,
+        "Employee Hiring"@es,
+        "Employee Hiring"@fr,
+        "Employee Hiring"@id,
+        "Employee Hiring"@it,
+        "Employee Hiring"@ja,
+        "Employee Hiring"@ko,
+        "Employee Hiring"@nl,
+        "Employee Hiring"@ru,
+        "Employee Hiring"@zh ;
+    rdfs:comment "Employee Hiring is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Perekrutan Karyawan"@id ;
+    rdfs:subClassOf av-ops:WorkforceActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:EmployeeTraining a owl:Class ;
+    rdfs:label "Employee Training"@ar,
+        "Employee Training"@de,
+        "Employee Training"@en,
+        "Employee Training"@es,
+        "Employee Training"@fr,
+        "Employee Training"@id,
+        "Employee Training"@it,
+        "Employee Training"@ja,
+        "Employee Training"@ko,
+        "Employee Training"@nl,
+        "Employee Training"@ru,
+        "Employee Training"@zh ;
+    rdfs:comment "Employee Training is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pelatihan Karyawan"@id ;
+    rdfs:subClassOf av-ops:WorkforceActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:Facility a owl:Class ;
+    rdfs:label "Facility"@ar,
+        "Facility"@de,
+        "Facility"@en,
+        "Facility"@es,
+        "Facility"@fr,
+        "Facility"@id,
+        "Facility"@it,
+        "Facility"@ja,
+        "Facility"@ko,
+        "Facility"@nl,
+        "Facility"@ru,
+        "Facility"@zh ;
+    rdfs:comment "Facility is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Fasilitas"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:FatalityIncident a owl:Class ;
+    rdfs:label "Fatality Incident"@ar,
+        "Fatality Incident"@de,
+        "Fatality Incident"@en,
+        "Fatality Incident"@es,
+        "Fatality Incident"@fr,
+        "Fatality Incident"@id,
+        "Fatality Incident"@it,
+        "Fatality Incident"@ja,
+        "Fatality Incident"@ko,
+        "Fatality Incident"@nl,
+        "Fatality Incident"@ru,
+        "Fatality Incident"@zh ;
+    rdfs:comment "Fatality Incident is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Insiden Fatalitas"@id ;
+    rdfs:subClassOf av-ops:WorkplaceIncident ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:Fleet a owl:Class ;
+    rdfs:label "Fleet"@ar,
+        "Fleet"@de,
+        "Fleet"@en,
+        "Fleet"@es,
+        "Fleet"@fr,
+        "Fleet"@id,
+        "Fleet"@it,
+        "Fleet"@ja,
+        "Fleet"@ko,
+        "Fleet"@nl,
+        "Fleet"@ru,
+        "Fleet"@zh ;
+    rdfs:comment "Fleet is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Armada"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:FreightTransportActivity a owl:Class ;
+    rdfs:label "Freight Transport Activity"@ar,
+        "Freight Transport Activity"@de,
+        "Freight Transport Activity"@en,
+        "Freight Transport Activity"@es,
+        "Freight Transport Activity"@fr,
+        "Freight Transport Activity"@id,
+        "Freight Transport Activity"@it,
+        "Freight Transport Activity"@ja,
+        "Freight Transport Activity"@ko,
+        "Freight Transport Activity"@nl,
+        "Freight Transport Activity"@ru,
+        "Freight Transport Activity"@zh ;
+    rdfs:comment "Freight Transport Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Pengangkutan Barang"@id ;
+    rdfs:subClassOf av-ops:TransportActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:FuelEmissionFactor a owl:Class ;
+    rdfs:label "Fuel Emission Factor"@ar,
+        "Fuel Emission Factor"@de,
+        "Fuel Emission Factor"@en,
+        "Fuel Emission Factor"@es,
+        "Fuel Emission Factor"@fr,
+        "Fuel Emission Factor"@id,
+        "Fuel Emission Factor"@it,
+        "Fuel Emission Factor"@ja,
+        "Fuel Emission Factor"@ko,
+        "Fuel Emission Factor"@nl,
+        "Fuel Emission Factor"@ru,
+        "Fuel Emission Factor"@zh ;
+    rdfs:comment "Fuel Emission Factor is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Faktor Emisi Bahan Bakar"@id ;
+    rdfs:subClassOf av-ops:EmissionFactor ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:GridElectricityConsumption a owl:Class ;
+    rdfs:label "Grid Electricity Consumption"@ar,
+        "Grid Electricity Consumption"@de,
+        "Grid Electricity Consumption"@en,
+        "Grid Electricity Consumption"@es,
+        "Grid Electricity Consumption"@fr,
+        "Grid Electricity Consumption"@id,
+        "Grid Electricity Consumption"@it,
+        "Grid Electricity Consumption"@ja,
+        "Grid Electricity Consumption"@ko,
+        "Grid Electricity Consumption"@nl,
+        "Grid Electricity Consumption"@ru,
+        "Grid Electricity Consumption"@zh ;
+    rdfs:comment "Grid Electricity Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Listrik Jaringan"@id ;
+    rdfs:subClassOf av-ops:PurchasedElectricityConsumption ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:GridEmissionFactor a owl:Class ;
+    rdfs:label "Grid Emission Factor"@ar,
+        "Grid Emission Factor"@de,
+        "Grid Emission Factor"@en,
+        "Grid Emission Factor"@es,
+        "Grid Emission Factor"@fr,
+        "Grid Emission Factor"@id,
+        "Grid Emission Factor"@it,
+        "Grid Emission Factor"@ja,
+        "Grid Emission Factor"@ko,
+        "Grid Emission Factor"@nl,
+        "Grid Emission Factor"@ru,
+        "Grid Emission Factor"@zh ;
+    rdfs:comment "Grid Emission Factor is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Faktor Emisi Jaringan"@id ;
+    rdfs:subClassOf av-ops:EmissionFactor ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:GroundwaterWithdrawal a owl:Class ;
+    rdfs:label "Groundwater Withdrawal"@ar,
+        "Groundwater Withdrawal"@de,
+        "Groundwater Withdrawal"@en,
+        "Groundwater Withdrawal"@es,
+        "Groundwater Withdrawal"@fr,
+        "Groundwater Withdrawal"@id,
+        "Groundwater Withdrawal"@it,
+        "Groundwater Withdrawal"@ja,
+        "Groundwater Withdrawal"@ko,
+        "Groundwater Withdrawal"@nl,
+        "Groundwater Withdrawal"@ru,
+        "Groundwater Withdrawal"@zh ;
+    rdfs:comment "Groundwater Withdrawal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengambilan Air Tanah"@id ;
+    rdfs:subClassOf av-ops:WaterWithdrawal ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:HazardousWasteGeneration a owl:Class ;
+    rdfs:label "Hazardous Waste Generation"@ar,
+        "Hazardous Waste Generation"@de,
+        "Hazardous Waste Generation"@en,
+        "Hazardous Waste Generation"@es,
+        "Hazardous Waste Generation"@fr,
+        "Hazardous Waste Generation"@id,
+        "Hazardous Waste Generation"@it,
+        "Hazardous Waste Generation"@ja,
+        "Hazardous Waste Generation"@ko,
+        "Hazardous Waste Generation"@nl,
+        "Hazardous Waste Generation"@ru,
+        "Hazardous Waste Generation"@zh ;
+    rdfs:comment "Hazardous Waste Generation is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Timbulan Limbah B3"@id ;
+    rdfs:subClassOf av-ops:WasteGeneration ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:ITAsset a owl:Class ;
+    rdfs:label "IT Asset"@ar,
+        "IT Asset"@de,
+        "IT Asset"@en,
+        "IT Asset"@es,
+        "IT Asset"@fr,
+        "IT Asset"@id,
+        "IT Asset"@it,
+        "IT Asset"@ja,
+        "IT Asset"@ko,
+        "IT Asset"@nl,
+        "IT Asset"@ru,
+        "IT Asset"@zh ;
+    rdfs:comment "IT Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset TI"@id ;
+    rdfs:subClassOf av-ops:Asset ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:IncinerationDisposal a owl:Class ;
+    rdfs:label "Incineration Disposal"@ar,
+        "Incineration Disposal"@de,
+        "Incineration Disposal"@en,
+        "Incineration Disposal"@es,
+        "Incineration Disposal"@fr,
+        "Incineration Disposal"@id,
+        "Incineration Disposal"@it,
+        "Incineration Disposal"@ja,
+        "Incineration Disposal"@ko,
+        "Incineration Disposal"@nl,
+        "Incineration Disposal"@ru,
+        "Incineration Disposal"@zh ;
+    rdfs:comment "Incineration Disposal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembuangan melalui Insinerasi"@id ;
+    rdfs:subClassOf av-ops:WasteDisposal ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:InfrastructureAsset a owl:Class ;
+    rdfs:label "Infrastructure Asset"@ar,
+        "Infrastructure Asset"@de,
+        "Infrastructure Asset"@en,
+        "Infrastructure Asset"@es,
+        "Infrastructure Asset"@fr,
+        "Infrastructure Asset"@id,
+        "Infrastructure Asset"@it,
+        "Infrastructure Asset"@ja,
+        "Infrastructure Asset"@ko,
+        "Infrastructure Asset"@nl,
+        "Infrastructure Asset"@ru,
+        "Infrastructure Asset"@zh ;
+    rdfs:comment "Infrastructure Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset Infrastruktur"@id ;
+    rdfs:subClassOf av-ops:Asset ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:InjuryIncident a owl:Class ;
+    rdfs:label "Injury Incident"@ar,
+        "Injury Incident"@de,
+        "Injury Incident"@en,
+        "Injury Incident"@es,
+        "Injury Incident"@fr,
+        "Injury Incident"@id,
+        "Injury Incident"@it,
+        "Injury Incident"@ja,
+        "Injury Incident"@ko,
+        "Injury Incident"@nl,
+        "Injury Incident"@ru,
+        "Injury Incident"@zh ;
+    rdfs:comment "Injury Incident is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Insiden Cedera"@id ;
+    rdfs:subClassOf av-ops:WorkplaceIncident ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:InvestmentsAndLoans a owl:Class ;
+    rdfs:label "Investments and Loans"@ar,
+        "Investments and Loans"@de,
+        "Investments and Loans"@en,
+        "Investments and Loans"@es,
+        "Investments and Loans"@fr,
+        "Investments and Loans"@id,
+        "Investments and Loans"@it,
+        "Investments and Loans"@ja,
+        "Investments and Loans"@ko,
+        "Investments and Loans"@nl,
+        "Investments and Loans"@ru,
+        "Investments and Loans"@zh ;
+    rdfs:comment "Investments and Loans is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Investasi dan Pinjaman"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:InvoiceDataSource a owl:Class ;
+    rdfs:label "Invoice البيانات Source"@ar,
+        "Invoice Daten Source"@de,
+        "Invoice Data Source"@en,
+        "Invoice Datos Source"@es,
+        "Invoice Data Source"@fr,
+        "Invoice Data Source"@id,
+        "Invoice Dati Source"@it,
+        "Invoice データ Source"@ja,
+        "Invoice 데이터 Source"@ko,
+        "Invoice Data Source"@nl,
+        "Invoice Data Source"@ru,
+        "Invoice 数据 Source"@zh ;
+    rdfs:comment "Invoice Data Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Data Tagihan"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:IoTSensorSource a owl:Class ;
+    rdfs:label "IoT Sensor Source"@ar,
+        "IoT Sensor Source"@de,
+        "IoT Sensor Source"@en,
+        "IoT Sensor Source"@es,
+        "IoT Sensor Source"@fr,
+        "IoT Sensor Source"@id,
+        "IoT Sensor Source"@it,
+        "IoT Sensor Source"@ja,
+        "IoT Sensor Source"@ko,
+        "IoT Sensor Source"@nl,
+        "IoT Sensor Source"@ru,
+        "IoT Sensor Source"@zh ;
+    rdfs:comment "IoT Sensor Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Sensor IoT"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:LPGCombustion a owl:Class ;
+    rdfs:label "LPG Combustion"@ar,
+        "LPG Combustion"@de,
+        "LPG Combustion"@en,
+        "LPG Combustion"@es,
+        "LPG Combustion"@fr,
+        "LPG Combustion"@id,
+        "LPG Combustion"@it,
+        "LPG Combustion"@ja,
+        "LPG Combustion"@ko,
+        "LPG Combustion"@nl,
+        "LPG Combustion"@ru,
+        "LPG Combustion"@zh ;
+    rdfs:comment "LPG Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran LPG"@id ;
+    rdfs:subClassOf av-ops:FuelCombustion ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:LandfillDisposal a owl:Class ;
+    rdfs:label "Landfill Disposal"@ar,
+        "Landfill Disposal"@de,
+        "Landfill Disposal"@en,
+        "Landfill Disposal"@es,
+        "Landfill Disposal"@fr,
+        "Landfill Disposal"@id,
+        "Landfill Disposal"@it,
+        "Landfill Disposal"@ja,
+        "Landfill Disposal"@ko,
+        "Landfill Disposal"@nl,
+        "Landfill Disposal"@ru,
+        "Landfill Disposal"@zh ;
+    rdfs:comment "Landfill Disposal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembuangan ke TPA"@id ;
+    rdfs:subClassOf av-ops:WasteDisposal ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:ManualEntrySource a owl:Class ;
+    rdfs:label "Manual Entry Source"@ar,
+        "Manual Entry Source"@de,
+        "Manual Entry Source"@en,
+        "Manual Entry Source"@es,
+        "Manual Entry Source"@fr,
+        "Manual Entry Source"@id,
+        "Manual Entry Source"@it,
+        "Manual Entry Source"@ja,
+        "Manual Entry Source"@ko,
+        "Manual Entry Source"@nl,
+        "Manual Entry Source"@ru,
+        "Manual Entry Source"@zh ;
+    rdfs:comment "Manual Entry Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Entri Manual"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MaterialProcessing a owl:Class ;
+    rdfs:label "Material Processing"@ar,
+        "Material Processing"@de,
+        "Material Processing"@en,
+        "Material Processing"@es,
+        "Material Processing"@fr,
+        "Material Processing"@id,
+        "Material Processing"@it,
+        "Material Processing"@ja,
+        "Material Processing"@ko,
+        "Material Processing"@nl,
+        "Material Processing"@ru,
+        "Material Processing"@zh ;
+    rdfs:comment "Material Processing is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pemrosesan Material"@id ;
+    rdfs:subClassOf av-ops:MaterialActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MeterReadingSource a owl:Class ;
+    rdfs:label "Meter Reading Source"@ar,
+        "Meter Reading Source"@de,
+        "Meter Reading Source"@en,
+        "Meter Reading Source"@es,
+        "Meter Reading Source"@fr,
+        "Meter Reading Source"@id,
+        "Meter Reading Source"@it,
+        "Meter Reading Source"@ja,
+        "Meter Reading Source"@ko,
+        "Meter Reading Source"@nl,
+        "Meter Reading Source"@ru,
+        "Meter Reading Source"@zh ;
+    rdfs:comment "Meter Reading Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Pembacaan Meter"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MunicipalWaterWithdrawal a owl:Class ;
+    rdfs:label "Municipal Water Withdrawal"@ar,
+        "Municipal Water Withdrawal"@de,
+        "Municipal Water Withdrawal"@en,
+        "Municipal Water Withdrawal"@es,
+        "Municipal Water Withdrawal"@fr,
+        "Municipal Water Withdrawal"@id,
+        "Municipal Water Withdrawal"@it,
+        "Municipal Water Withdrawal"@ja,
+        "Municipal Water Withdrawal"@ko,
+        "Municipal Water Withdrawal"@nl,
+        "Municipal Water Withdrawal"@ru,
+        "Municipal Water Withdrawal"@zh ;
+    rdfs:comment "Municipal Water Withdrawal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengambilan Air Kota"@id ;
+    rdfs:subClassOf av-ops:WaterWithdrawal ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:NaturalGasCombustion a owl:Class ;
+    rdfs:label "Natural Gas Combustion"@ar,
+        "Natural Gas Combustion"@de,
+        "Natural Gas Combustion"@en,
+        "Natural Gas Combustion"@es,
+        "Natural Gas Combustion"@fr,
+        "Natural Gas Combustion"@id,
+        "Natural Gas Combustion"@it,
+        "Natural Gas Combustion"@ja,
+        "Natural Gas Combustion"@ko,
+        "Natural Gas Combustion"@nl,
+        "Natural Gas Combustion"@ru,
+        "Natural Gas Combustion"@zh ;
+    rdfs:comment "Natural Gas Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Gas Alam"@id ;
+    rdfs:subClassOf av-ops:FuelCombustion ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:NonHazardousWasteGeneration a owl:Class ;
+    rdfs:label "Non-Hazardous Waste Generation"@ar,
+        "Non-Hazardous Waste Generation"@de,
+        "Non-Hazardous Waste Generation"@en,
+        "Non-Hazardous Waste Generation"@es,
+        "Non-Hazardous Waste Generation"@fr,
+        "Non-Hazardous Waste Generation"@id,
+        "Non-Hazardous Waste Generation"@it,
+        "Non-Hazardous Waste Generation"@ja,
+        "Non-Hazardous Waste Generation"@ko,
+        "Non-Hazardous Waste Generation"@nl,
+        "Non-Hazardous Waste Generation"@ru,
+        "Non-Hazardous Waste Generation"@zh ;
+    rdfs:comment "Non-Hazardous Waste Generation is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Timbulan Limbah Non-B3"@id ;
+    rdfs:subClassOf av-ops:WasteGeneration ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:NonRenewableMaterialProcurement a owl:Class ;
+    rdfs:label "Non-Renewable Material Procurement"@ar,
+        "Non-Renewable Material Procurement"@de,
+        "Non-Renewable Material Procurement"@en,
+        "Non-Renewable Material Procurement"@es,
+        "Non-Renewable Material Procurement"@fr,
+        "Non-Renewable Material Procurement"@id,
+        "Non-Renewable Material Procurement"@it,
+        "Non-Renewable Material Procurement"@ja,
+        "Non-Renewable Material Procurement"@ko,
+        "Non-Renewable Material Procurement"@nl,
+        "Non-Renewable Material Procurement"@ru,
+        "Non-Renewable Material Procurement"@zh ;
+    rdfs:comment "Non-Renewable Material Procurement is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengadaan Material Tidak Terbarukan"@id ;
+    rdfs:subClassOf av-ops:RawMaterialProcurement ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:OfficeLocation a owl:Class ;
+    rdfs:label "Office Location"@ar,
+        "Office Location"@de,
+        "Office Location"@en,
+        "Office Location"@es,
+        "Office Location"@fr,
+        "Office Location"@id,
+        "Office Location"@it,
+        "Office Location"@ja,
+        "Office Location"@ko,
+        "Office Location"@nl,
+        "Office Location"@ru,
+        "Office Location"@zh ;
+    rdfs:comment "Office Location is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Lokasi Kantor"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:PPAElectricityConsumption a owl:Class ;
+    rdfs:label "PPA Electricity Consumption"@ar,
+        "PPA Electricity Consumption"@de,
+        "PPA Electricity Consumption"@en,
+        "PPA Electricity Consumption"@es,
+        "PPA Electricity Consumption"@fr,
+        "PPA Electricity Consumption"@id,
+        "PPA Electricity Consumption"@it,
+        "PPA Electricity Consumption"@ja,
+        "PPA Electricity Consumption"@ko,
+        "PPA Electricity Consumption"@nl,
+        "PPA Electricity Consumption"@ru,
+        "PPA Electricity Consumption"@zh ;
+    rdfs:comment "PPA Electricity Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Listrik PPA"@id ;
+    rdfs:subClassOf av-ops:PurchasedElectricityConsumption ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:PackagingMaterial a owl:Class ;
+    rdfs:label "Packaging Material"@ar,
+        "Packaging Material"@de,
+        "Packaging Material"@en,
+        "Packaging Material"@es,
+        "Packaging Material"@fr,
+        "Packaging Material"@id,
+        "Packaging Material"@it,
+        "Packaging Material"@ja,
+        "Packaging Material"@ko,
+        "Packaging Material"@nl,
+        "Packaging Material"@ru,
+        "Packaging Material"@zh ;
+    rdfs:comment "Packaging Material is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Material Kemasan"@id ;
+    rdfs:subClassOf av-ops:MaterialActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:PayrollActivity a owl:Class ;
+    rdfs:label "Payroll Activity"@ar,
+        "Payroll Activity"@de,
+        "Payroll Activity"@en,
+        "Payroll Activity"@es,
+        "Payroll Activity"@fr,
+        "Payroll Activity"@id,
+        "Payroll Activity"@it,
+        "Payroll Activity"@ja,
+        "Payroll Activity"@ko,
+        "Payroll Activity"@nl,
+        "Payroll Activity"@ru,
+        "Payroll Activity"@zh ;
+    rdfs:comment "Payroll Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Penggajian"@id ;
+    rdfs:subClassOf av-ops:WorkforceActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:ProductionAsset a owl:Class ;
+    rdfs:label "Production Asset"@ar,
+        "Production Asset"@de,
+        "Production Asset"@en,
+        "Production Asset"@es,
+        "Production Asset"@fr,
+        "Production Asset"@id,
+        "Production Asset"@it,
+        "Production Asset"@ja,
+        "Production Asset"@ko,
+        "Production Asset"@nl,
+        "Production Asset"@ru,
+        "Production Asset"@zh ;
+    rdfs:comment "Production Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset Produksi"@id ;
+    rdfs:subClassOf av-ops:Asset ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:PurchasedGoodsAndServices a owl:Class ;
+    rdfs:label "Purchased Goods and Services"@ar,
+        "Purchased Goods and Services"@de,
+        "Purchased Goods and Services"@en,
+        "Purchased Goods and Services"@es,
+        "Purchased Goods and Services"@fr,
+        "Purchased Goods and Services"@id,
+        "Purchased Goods and Services"@it,
+        "Purchased Goods and Services"@ja,
+        "Purchased Goods and Services"@ko,
+        "Purchased Goods and Services"@nl,
+        "Purchased Goods and Services"@ru,
+        "Purchased Goods and Services"@zh ;
+    rdfs:comment "Purchased Goods and Services is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Barang dan Jasa yang Dibeli"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:RefrigerantRelease a owl:Class ;
+    rdfs:label "Refrigerant Release"@ar,
+        "Refrigerant Release"@de,
+        "Refrigerant Release"@en,
+        "Refrigerant Release"@es,
+        "Refrigerant Release"@fr,
+        "Refrigerant Release"@id,
+        "Refrigerant Release"@it,
+        "Refrigerant Release"@ja,
+        "Refrigerant Release"@ko,
+        "Refrigerant Release"@nl,
+        "Refrigerant Release"@ru,
+        "Refrigerant Release"@zh ;
+    rdfs:comment "Refrigerant Release is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pelepasan Refrigeran"@id ;
+    rdfs:subClassOf av-ops:EnergyActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:RenewableMaterialProcurement a owl:Class ;
+    rdfs:label "Renewable Material Procurement"@ar,
+        "Renewable Material Procurement"@de,
+        "Renewable Material Procurement"@en,
+        "Renewable Material Procurement"@es,
+        "Renewable Material Procurement"@fr,
+        "Renewable Material Procurement"@id,
+        "Renewable Material Procurement"@it,
+        "Renewable Material Procurement"@ja,
+        "Renewable Material Procurement"@ko,
+        "Renewable Material Procurement"@nl,
+        "Renewable Material Procurement"@ru,
+        "Renewable Material Procurement"@zh ;
+    rdfs:comment "Renewable Material Procurement is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengadaan Material Terbarukan"@id ;
+    rdfs:subClassOf av-ops:RawMaterialProcurement ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SelfGeneratedElectricity a owl:Class ;
+    rdfs:label "Self-Generated Electricity"@ar,
+        "Self-Generated Electricity"@de,
+        "Self-Generated Electricity"@en,
+        "Self-Generated Electricity"@es,
+        "Self-Generated Electricity"@fr,
+        "Self-Generated Electricity"@id,
+        "Self-Generated Electricity"@it,
+        "Self-Generated Electricity"@ja,
+        "Self-Generated Electricity"@ko,
+        "Self-Generated Electricity"@nl,
+        "Self-Generated Electricity"@ru,
+        "Self-Generated Electricity"@zh ;
+    rdfs:comment "Self-Generated Electricity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Listrik Dibangkitkan Sendiri"@id ;
+    rdfs:subClassOf av-ops:ElectricityConsumption ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:Site a owl:Class ;
+    rdfs:label "Site"@ar,
+        "Site"@de,
+        "Site"@en,
+        "Site"@es,
+        "Site"@fr,
+        "Site"@id,
+        "Site"@it,
+        "Site"@ja,
+        "Site"@ko,
+        "Site"@nl,
+        "Site"@ru,
+        "Site"@zh ;
+    rdfs:comment "Site is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Situs"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SpendBasedFactor a owl:Class ;
+    rdfs:label "Spend-Based Factor"@ar,
+        "Spend-Based Factor"@de,
+        "Spend-Based Factor"@en,
+        "Spend-Based Factor"@es,
+        "Spend-Based Factor"@fr,
+        "Spend-Based Factor"@id,
+        "Spend-Based Factor"@it,
+        "Spend-Based Factor"@ja,
+        "Spend-Based Factor"@ko,
+        "Spend-Based Factor"@nl,
+        "Spend-Based Factor"@ru,
+        "Spend-Based Factor"@zh ;
+    rdfs:comment "Spend-Based Factor is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Faktor Berbasis Belanja"@id ;
+    rdfs:subClassOf av-ops:EmissionFactor ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SteamHeatConsumption a owl:Class ;
+    rdfs:label "Steam and Heat Consumption"@ar,
+        "Steam and Heat Consumption"@de,
+        "Steam and Heat Consumption"@en,
+        "Steam and Heat Consumption"@es,
+        "Steam and Heat Consumption"@fr,
+        "Steam and Heat Consumption"@id,
+        "Steam and Heat Consumption"@it,
+        "Steam and Heat Consumption"@ja,
+        "Steam and Heat Consumption"@ko,
+        "Steam and Heat Consumption"@nl,
+        "Steam and Heat Consumption"@ru,
+        "Steam and Heat Consumption"@zh ;
+    rdfs:comment "Steam and Heat Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Uap dan Panas"@id ;
+    rdfs:subClassOf av-ops:EnergyActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SupplierDisclosureSource a owl:Class ;
+    rdfs:label "Supplier Disclosure Source"@ar,
+        "Supplier Disclosure Source"@de,
+        "Supplier Disclosure Source"@en,
+        "Supplier Disclosure Source"@es,
+        "Supplier Disclosure Source"@fr,
+        "Supplier Disclosure Source"@id,
+        "Supplier Disclosure Source"@it,
+        "Supplier Disclosure Source"@ja,
+        "Supplier Disclosure Source"@ko,
+        "Supplier Disclosure Source"@nl,
+        "Supplier Disclosure Source"@ru,
+        "Supplier Disclosure Source"@zh ;
+    rdfs:comment "Supplier Disclosure Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Pengungkapan Pemasok"@id ;
+    rdfs:subClassOf av-ops:DataSource ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SupplyChainNode a owl:Class ;
+    rdfs:label "Supply Chain Node"@ar,
+        "Supply Chain Node"@de,
+        "Supply Chain Node"@en,
+        "Supply Chain Node"@es,
+        "Supply Chain Node"@fr,
+        "Supply Chain Node"@id,
+        "Supply Chain Node"@it,
+        "Supply Chain Node"@ja,
+        "Supply Chain Node"@ko,
+        "Supply Chain Node"@nl,
+        "Supply Chain Node"@ru,
+        "Supply Chain Node"@zh ;
+    rdfs:comment "Supply Chain Node is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Node Rantai Pasok"@id ;
+    rdfs:subClassOf av-ops:OperationalUnit ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SurfaceWaterWithdrawal a owl:Class ;
+    rdfs:label "Surface Water Withdrawal"@ar,
+        "Surface Water Withdrawal"@de,
+        "Surface Water Withdrawal"@en,
+        "Surface Water Withdrawal"@es,
+        "Surface Water Withdrawal"@fr,
+        "Surface Water Withdrawal"@id,
+        "Surface Water Withdrawal"@it,
+        "Surface Water Withdrawal"@ja,
+        "Surface Water Withdrawal"@ko,
+        "Surface Water Withdrawal"@nl,
+        "Surface Water Withdrawal"@ru,
+        "Surface Water Withdrawal"@zh ;
+    rdfs:comment "Surface Water Withdrawal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengambilan Air Permukaan"@id ;
+    rdfs:subClassOf av-ops:WaterWithdrawal ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:UpstreamTransportation a owl:Class ;
+    rdfs:label "Upstream Transportation"@ar,
+        "Upstream Transportation"@de,
+        "Upstream Transportation"@en,
+        "Upstream Transportation"@es,
+        "Upstream Transportation"@fr,
+        "Upstream Transportation"@id,
+        "Upstream Transportation"@it,
+        "Upstream Transportation"@ja,
+        "Upstream Transportation"@ko,
+        "Upstream Transportation"@nl,
+        "Upstream Transportation"@ru,
+        "Upstream Transportation"@zh ;
+    rdfs:comment "Upstream Transportation is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Transportasi Hulu"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:UseOfSoldProducts a owl:Class ;
+    rdfs:label "Use of Sold Products"@ar,
+        "Use of Sold Products"@de,
+        "Use of Sold Products"@en,
+        "Use of Sold Products"@es,
+        "Use of Sold Products"@fr,
+        "Use of Sold Products"@id,
+        "Use of Sold Products"@it,
+        "Use of Sold Products"@ja,
+        "Use of Sold Products"@ko,
+        "Use of Sold Products"@nl,
+        "Use of Sold Products"@ru,
+        "Use of Sold Products"@zh ;
+    rdfs:comment "Use of Sold Products is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Penggunaan Produk yang Dijual"@id ;
+    rdfs:subClassOf av-ops:SupplyChainActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:VehicleAsset a owl:Class ;
+    rdfs:label "Vehicle Asset"@ar,
+        "Vehicle Asset"@de,
+        "Vehicle Asset"@en,
+        "Vehicle Asset"@es,
+        "Vehicle Asset"@fr,
+        "Vehicle Asset"@id,
+        "Vehicle Asset"@it,
+        "Vehicle Asset"@ja,
+        "Vehicle Asset"@ko,
+        "Vehicle Asset"@nl,
+        "Vehicle Asset"@ru,
+        "Vehicle Asset"@zh ;
+    rdfs:comment "Vehicle Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset Kendaraan"@id ;
+    rdfs:subClassOf av-ops:Asset ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WasteComposting a owl:Class ;
+    rdfs:label "Waste Composting"@ar,
+        "Waste Composting"@de,
+        "Waste Composting"@en,
+        "Waste Composting"@es,
+        "Waste Composting"@fr,
+        "Waste Composting"@id,
+        "Waste Composting"@it,
+        "Waste Composting"@ja,
+        "Waste Composting"@ko,
+        "Waste Composting"@nl,
+        "Waste Composting"@ru,
+        "Waste Composting"@zh ;
+    rdfs:comment "Waste Composting is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengomposan Limbah"@id ;
+    rdfs:subClassOf av-ops:WasteActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WasteRecycling a owl:Class ;
+    rdfs:label "Waste Recycling"@ar,
+        "Waste Recycling"@de,
+        "Waste Recycling"@en,
+        "Waste Recycling"@es,
+        "Waste Recycling"@fr,
+        "Waste Recycling"@id,
+        "Waste Recycling"@it,
+        "Waste Recycling"@ja,
+        "Waste Recycling"@ko,
+        "Waste Recycling"@nl,
+        "Waste Recycling"@ru,
+        "Waste Recycling"@zh ;
+    rdfs:comment "Waste Recycling is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Daur Ulang Limbah"@id ;
+    rdfs:subClassOf av-ops:WasteActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WaterConsumption a owl:Class ;
+    rdfs:label "Water Consumption"@ar,
+        "Water Consumption"@de,
+        "Water Consumption"@en,
+        "Water Consumption"@es,
+        "Water Consumption"@fr,
+        "Water Consumption"@id,
+        "Water Consumption"@it,
+        "Water Consumption"@ja,
+        "Water Consumption"@ko,
+        "Water Consumption"@nl,
+        "Water Consumption"@ru,
+        "Water Consumption"@zh ;
+    rdfs:comment "Water Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Air"@id ;
+    rdfs:subClassOf av-ops:WaterActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WaterDischarge a owl:Class ;
+    rdfs:label "Water Discharge"@ar,
+        "Water Discharge"@de,
+        "Water Discharge"@en,
+        "Water Discharge"@es,
+        "Water Discharge"@fr,
+        "Water Discharge"@id,
+        "Water Discharge"@it,
+        "Water Discharge"@ja,
+        "Water Discharge"@ko,
+        "Water Discharge"@nl,
+        "Water Discharge"@ru,
+        "Water Discharge"@zh ;
+    rdfs:comment "Water Discharge is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembuangan Air"@id ;
+    rdfs:subClassOf av-ops:WaterActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:atTime a owl:DatatypeProperty ;
+    rdfs:label "at time"@ar,
+        "at time"@de,
+        "at time"@en,
+        "at time"@es,
+        "at time"@id,
+        "at time"@it,
+        "at time"@ja,
+        "at time"@ko,
+        "at time"@nl,
+        "at time"@zh ;
+    rdfs:comment "Timestamp at which the measurement was recorded."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range xsd:dateTime .
+
+av-ops:coveredPeriod a owl:ObjectProperty ;
+    rdfs:label "covered فترة"@ar,
+        "Covered Zeitraum"@de,
+        "covered period"@en,
+        "Covered Período"@es,
+        "Covered Periode"@id,
+        "Covered Periodo"@it,
+        "covered 期間"@ja,
+        "covered 기간"@ko,
+        "Covered Periode"@nl,
+        "covered 期间"@zh ;
+    rdfs:comment "Links a measurement to its covered time period."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range av-core:TimePeriod .
+
+av-ops:derivedFrom a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "derived from"@ar,
+        "derived from"@de,
+        "derived from"@en,
+        "derived from"@es,
+        "derived from"@id,
+        "derived from"@it,
+        "derived from"@ja,
+        "derived from"@ko,
+        "derived from"@nl,
+        "derived from"@zh ;
+    rdfs:comment "Creates an explicit provenance relation among measurements."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range av-ops:Measurement ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+av-ops:factorSource a owl:DatatypeProperty ;
+    rdfs:label "factor source"@ar,
+        "factor source"@de,
+        "factor source"@en,
+        "factor source"@es,
+        "factor source"@id,
+        "factor source"@it,
+        "factor source"@ja,
+        "factor source"@ko,
+        "factor source"@nl,
+        "factor source"@zh ;
+    rdfs:comment "Source publication or database of the factor."@en ;
+    rdfs:domain av-ops:EmissionFactor ;
+    rdfs:range xsd:string .
+
+av-ops:factorUnit a owl:ObjectProperty ;
+    rdfs:label "factor وحدة"@ar,
+        "Factor Einheit"@de,
+        "factor unit"@en,
+        "Factor Unidad"@es,
+        "Factor Unit"@id,
+        "Factor Unità"@it,
+        "factor 単位"@ja,
+        "factor 단위"@ko,
+        "Factor Eenheid"@nl,
+        "factor 单元"@zh ;
+    rdfs:comment "Unit of the emission factor."@en ;
+    rdfs:domain av-ops:EmissionFactor ;
+    rdfs:range qudt:Unit .
+
+av-ops:factorValue a owl:DatatypeProperty ;
+    rdfs:label "factor قيمة"@ar,
+        "Factor Wert"@de,
+        "factor value"@en,
+        "Factor Valor"@es,
+        "Factor Nilai"@id,
+        "Factor Valore"@it,
+        "factor 値"@ja,
+        "factor 값"@ko,
+        "Factor Waarde"@nl,
+        "factor 值"@zh ;
+    rdfs:comment "Numeric value of the emission factor."@en ;
+    rdfs:domain av-ops:EmissionFactor ;
+    rdfs:range xsd:decimal .
+
+av-ops:factorYear a owl:DatatypeProperty ;
+    rdfs:label "factor year"@ar,
+        "factor year"@de,
+        "factor year"@en,
+        "factor year"@es,
+        "factor year"@id,
+        "factor year"@it,
+        "factor year"@ja,
+        "factor year"@ko,
+        "factor year"@nl,
+        "factor year"@zh ;
+    rdfs:comment "Reference year of the factor."@en ;
+    rdfs:domain av-ops:EmissionFactor ;
+    rdfs:range xsd:gYear .
+
+av-ops:hasAsset a owl:ObjectProperty ;
+    rdfs:label "has asset"@ar,
+        "has asset"@de,
+        "has asset"@en,
+        "has asset"@es,
+        "has asset"@id,
+        "has asset"@it,
+        "has asset"@ja,
+        "has asset"@ko,
+        "has asset"@nl,
+        "has asset"@zh ;
+    rdfs:comment "Links an operational unit to one of its assets."@en ;
+    rdfs:domain av-ops:OperationalUnit ;
+    rdfs:range av-ops:Asset .
+
+av-ops:hasDataSource a owl:ObjectProperty ;
+    rdfs:label "has البيانات source"@ar,
+        "Has Daten Source"@de,
+        "has data source"@en,
+        "Has Datos Source"@es,
+        "Has Data Source"@id,
+        "Has Dati Source"@it,
+        "has データ source"@ja,
+        "has 데이터 source"@ko,
+        "Has Data Source"@nl,
+        "has 数据 source"@zh ;
+    rdfs:comment "Links a measurement to its data source."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range av-ops:DataSource .
+
+av-ops:hasDerivedCoreIndicator a owl:ObjectProperty ;
+    rdfs:label "has derived core indicator"@ar,
+        "has derived core indicator"@de,
+        "has derived core indicator"@en,
+        "has derived core indicator"@es,
+        "has derived core indicator"@id,
+        "has derived core indicator"@it,
+        "has derived core indicator"@ja,
+        "has derived core indicator"@ko,
+        "has derived core indicator"@nl,
+        "has derived core indicator"@zh ;
+    rdfs:comment "Links a formula to the core indicator it derives."@en ;
+    rdfs:domain av-ops:ConversionFormula ;
+    rdfs:range av-std:CoreIndicator .
+
+av-ops:hasEmissionFactor a owl:ObjectProperty ;
+    rdfs:label "has emission factor"@ar,
+        "has emission factor"@de,
+        "has emission factor"@en,
+        "has emission factor"@es,
+        "has emission factor"@id,
+        "has emission factor"@it,
+        "has emission factor"@ja,
+        "has emission factor"@ko,
+        "has emission factor"@nl,
+        "has emission factor"@zh ;
+    rdfs:comment "Links an energy activity to an emission factor used in derivation."@en ;
+    rdfs:domain av-ops:EnergyActivity ;
+    rdfs:range av-ops:EmissionFactor .
+
+av-ops:hasMeasurement a owl:ObjectProperty ;
+    rdfs:label "has القياس"@ar,
+        "Has Messung"@de,
+        "has measurement"@en,
+        "Has Medición"@es,
+        "Has Pengukuran"@id,
+        "Has Misurazione"@it,
+        "has 測定"@ja,
+        "has 측정"@ko,
+        "Has Meting"@nl,
+        "has 测量"@zh ;
+    rdfs:comment "Links a business activity to one of its measurements."@en ;
+    rdfs:domain av-ops:BusinessActivity ;
+    rdfs:range av-ops:Measurement .
+
+av-ops:hasMeasurementType a owl:ObjectProperty ;
+    rdfs:label "has القياس type"@ar,
+        "Has Messung Type"@de,
+        "has measurement type"@en,
+        "Has Medición Type"@es,
+        "Has Pengukuran Type"@id,
+        "Has Misurazione Type"@it,
+        "has 測定 type"@ja,
+        "has 측정 type"@ko,
+        "Has Meting Type"@nl,
+        "has 测量 type"@zh ;
+    rdfs:comment "Classifies the way a measurement was obtained."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range av-ops:MeasurementType .
+
+av-ops:hasNumericalValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has numerical قيمة"@ar,
+        "Has Numerical Wert"@de,
+        "has numerical value"@en,
+        "Has Numerical Valor"@es,
+        "Has Numerical Nilai"@id,
+        "Has Numerical Valore"@it,
+        "has numerical 値"@ja,
+        "has numerical 값"@ko,
+        "Has Numerical Waarde"@nl,
+        "has numerical 值"@zh ;
+    rdfs:comment "Numeric value recorded in the measurement."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range xsd:decimal .
+
+av-ops:hasOperationalUnit a owl:ObjectProperty ;
+    rdfs:label "has تشغيلي وحدة"@ar,
+        "Has Betrieblich Einheit"@de,
+        "has operational unit"@en,
+        "Has Operativo Unidad"@es,
+        "Has Operasional Unit"@id,
+        "Has Operativo Unità"@it,
+        "has 運用 単位"@ja,
+        "has 운영 단위"@ko,
+        "Has Operationeel Eenheid"@nl,
+        "has 运营 单元"@zh ;
+    rdfs:comment "Links a reporting organization to an operational unit."@en ;
+    rdfs:domain av-core:ReportingOrganization ;
+    rdfs:range av-ops:OperationalUnit .
+
+av-ops:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has وحدة"@ar,
+        "Has Einheit"@de,
+        "has unit"@en,
+        "Has Unidad"@es,
+        "Has Unit"@id,
+        "Has Unità"@it,
+        "has 単位"@ja,
+        "has 단위"@ko,
+        "Has Eenheid"@nl,
+        "has 单元"@zh ;
+    rdfs:comment "Associates a measurement with a QUDT unit."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range qudt:Unit .
+
+av-ops:inWaterStressArea a owl:DatatypeProperty ;
+    rdfs:label "in water stress area"@ar,
+        "in water stress area"@de,
+        "in water stress area"@en,
+        "in water stress area"@es,
+        "in water stress area"@id,
+        "in water stress area"@it,
+        "in water stress area"@ja,
+        "in water stress area"@ko,
+        "in water stress area"@nl,
+        "in water stress area"@zh ;
+    rdfs:comment "Flags whether the operational unit is in a water-stressed area."@en ;
+    rdfs:domain av-ops:OperationalUnit ;
+    rdfs:range xsd:boolean .
+
+av-ops:inputVariable a owl:ObjectProperty ;
+    rdfs:label "input variable"@ar,
+        "input variable"@de,
+        "input variable"@en,
+        "input variable"@es,
+        "input variable"@id,
+        "input variable"@it,
+        "input variable"@ja,
+        "input variable"@ko,
+        "input variable"@nl,
+        "input variable"@zh ;
+    rdfs:comment "Declares an input variable required by a conversion formula or query template."@en ;
+    rdfs:domain av-ops:ConversionFormula ;
+    rdfs:range av-std:Variable .
+
+av-ops:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in"@ar,
+        "located in"@de,
+        "located in"@en,
+        "located in"@es,
+        "located in"@id,
+        "located in"@it,
+        "located in"@ja,
+        "located in"@ko,
+        "located in"@nl,
+        "located in"@zh ;
+    rdfs:comment "Links an operational unit to a jurisdiction."@en ;
+    rdfs:domain av-ops:OperationalUnit ;
+    rdfs:range av-core:Jurisdiction .
+
+av-ops:outputVariable a owl:ObjectProperty ;
+    rdfs:label "output variable"@ar,
+        "output variable"@de,
+        "output variable"@en,
+        "output variable"@es,
+        "output variable"@id,
+        "output variable"@it,
+        "output variable"@ja,
+        "output variable"@ko,
+        "output variable"@nl,
+        "output variable"@zh ;
+    rdfs:comment "Declares the output variable produced by a conversion formula or query template."@en ;
+    rdfs:domain av-ops:ConversionFormula ;
+    rdfs:range av-std:Variable .
+
+av-ops:performs a owl:ObjectProperty ;
+    rdfs:label "performs"@ar,
+        "performs"@de,
+        "performs"@en,
+        "performs"@es,
+        "performs"@id,
+        "performs"@it,
+        "performs"@ja,
+        "performs"@ko,
+        "performs"@nl,
+        "performs"@zh ;
+    rdfs:comment "Links an operational unit to a business activity it performs."@en ;
+    rdfs:domain av-ops:OperationalUnit ;
+    rdfs:range av-ops:BusinessActivity .
+
+av-ops:seriesGranularity a owl:DatatypeProperty ;
+    rdfs:label "series granularity"@ar,
+        "series granularity"@de,
+        "series granularity"@en,
+        "series granularity"@es,
+        "series granularity"@id,
+        "series granularity"@it,
+        "series granularity"@ja,
+        "series granularity"@ko,
+        "series granularity"@nl,
+        "series granularity"@zh ;
+    rdfs:comment "Granularity of the measurement series such as monthly or annual."@en ;
+    rdfs:domain av-ops:MeasurementSeries ;
+    rdfs:range xsd:string .
+
+av-ops:sparqlQueryTemplate a owl:DatatypeProperty ;
+    rdfs:label "SPARQL query template"@ar,
+        "SPARQL query template"@de,
+        "SPARQL query template"@en,
+        "SPARQL query template"@es,
+        "SPARQL query template"@id,
+        "SPARQL query template"@it,
+        "SPARQL query template"@ja,
+        "SPARQL query template"@ko,
+        "SPARQL query template"@nl,
+        "SPARQL query template"@zh ;
+    rdfs:comment "Parameterized SPARQL template used for derivation."@en ;
+    rdfs:domain av-ops:ConversionFormula ;
+    rdfs:range xsd:string .
+
+av-ops:usesFormula a owl:ObjectProperty ;
+    rdfs:label "uses formula"@ar,
+        "uses formula"@de,
+        "uses formula"@en,
+        "uses formula"@es,
+        "uses formula"@id,
+        "uses formula"@it,
+        "uses formula"@ja,
+        "uses formula"@ko,
+        "uses formula"@nl,
+        "uses formula"@zh ;
+    rdfs:comment "Links a measurement to a reusable formula or SPARQL template."@en ;
+    rdfs:domain av-ops:Measurement ;
+    rdfs:range av-ops:ConversionFormula .
+
+av-ops:CalculatedMeasurement a owl:NamedIndividual,
+        av-ops:MeasurementType ;
+    rdfs:label "Calculated القياس"@ar,
+        "Calculated Messung"@de,
+        "Calculated measurement"@en,
+        "Calculated Medición"@es,
+        "Calculated Pengukuran"@id,
+        "Calculated Misurazione"@it,
+        "Calculated 測定"@ja,
+        "Calculated 측정"@ko,
+        "Calculated Meting"@nl,
+        "Calculated 测量"@zh ;
+    rdfs:comment "Measurement derived from other values, formulas, or factors."@en ;
+    skos:definition "Measurement type for values computed from source data."@en .
+
+av-ops:DirectMeasurement a owl:NamedIndividual,
+        av-ops:MeasurementType ;
+    rdfs:label "Direct القياس"@ar,
+        "Direct Messung"@de,
+        "Direct measurement"@en,
+        "Direct Medición"@es,
+        "Direct Pengukuran"@id,
+        "Direct Misurazione"@it,
+        "Direct 測定"@ja,
+        "Direct 측정"@ko,
+        "Direct Meting"@nl,
+        "Direct 测量"@zh ;
+    rdfs:comment "Measurement sourced directly from physical devices or primary observation."@en ;
+    skos:definition "Measurement type for meter, sensor, or directly observed values."@en .
+
+av-ops:EstimatedMeasurement a owl:NamedIndividual,
+        av-ops:MeasurementType ;
+    rdfs:label "Estimated القياس"@ar,
+        "Estimated Messung"@de,
+        "Estimated measurement"@en,
+        "Estimated Medición"@es,
+        "Estimated Pengukuran"@id,
+        "Estimated Misurazione"@it,
+        "Estimated 測定"@ja,
+        "Estimated 측정"@ko,
+        "Estimated Meting"@nl,
+        "Estimated 测量"@zh ;
+    rdfs:comment "Measurement estimated through proxies, assumptions, or spend/activity methods."@en ;
+    skos:definition "Measurement type for estimated values."@en .
+
+av-ops:MeasurementSeries a owl:Class ;
+    rdfs:label "القياس Series"@ar,
+        "Messung Series"@de,
+        "Measurement Series"@en,
+        "Medición Series"@es,
+        "Measurement Series"@fr,
+        "Pengukuran Series"@id,
+        "Misurazione Series"@it,
+        "測定 Series"@ja,
+        "측정 Series"@ko,
+        "Meting Series"@nl,
+        "Measurement Series"@ru,
+        "测量 Series"@zh ;
+    rdfs:comment "Measurement Series is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Seri Pengukuran"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MobileCombustion a owl:Class ;
+    rdfs:label "Mobile Combustion"@ar,
+        "Mobile Combustion"@de,
+        "Mobile Combustion"@en,
+        "Mobile Combustion"@es,
+        "Mobile Combustion"@fr,
+        "Mobile Combustion"@id,
+        "Mobile Combustion"@it,
+        "Mobile Combustion"@ja,
+        "Mobile Combustion"@ko,
+        "Mobile Combustion"@nl,
+        "Mobile Combustion"@ru,
+        "Mobile Combustion"@zh ;
+    rdfs:comment "Mobile Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Bergerak"@id ;
+    rdfs:subClassOf av-ops:EnergyActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SupplierProvidedMeasurement a owl:NamedIndividual,
+        av-ops:MeasurementType ;
+    rdfs:label "Supplier-provided القياس"@ar,
+        "Supplier-provided Messung"@de,
+        "Supplier-provided measurement"@en,
+        "Supplier-provided Medición"@es,
+        "Supplier-provided Pengukuran"@id,
+        "Supplier-provided Misurazione"@it,
+        "Supplier-provided 測定"@ja,
+        "Supplier-provided 측정"@ko,
+        "Supplier-provided Meting"@nl,
+        "Supplier-provided 测量"@zh ;
+    rdfs:comment "Measurement provided by a supplier or external counterparty."@en ;
+    skos:definition "Measurement type for supplier-disclosed or counterparty-sourced values."@en .
+
+av-ops:ThirdPartyVerifiedMeasurement a owl:NamedIndividual,
+        av-ops:MeasurementType ;
+    rdfs:label "Third-party verified القياس"@ar,
+        "Third-party Verified Messung"@de,
+        "Third-party verified measurement"@en,
+        "Third-party Verified Medición"@es,
+        "Third-party Verified Pengukuran"@id,
+        "Third-party Verified Misurazione"@it,
+        "Third-party verified 測定"@ja,
+        "Third-party verified 측정"@ko,
+        "Third-party Verified Meting"@nl,
+        "Third-party verified 测量"@zh ;
+    rdfs:comment "Measurement independently verified by an external assurance party."@en ;
+    skos:definition "Measurement type for externally verified values."@en .
+
+av-std:CI_EmployeeCountByGender a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Employee Count By Gender"@ar,
+        "CI Employee Count By Gender"@de,
+        "CI Employee Count By Gender"@en,
+        "CI Employee Count By Gender"@es,
+        "CI Employee Count By Gender"@id,
+        "CI Employee Count By Gender"@it,
+        "CI Employee Count By Gender"@ja,
+        "CI Employee Count By Gender"@ko,
+        "CI Employee Count By Gender"@nl,
+        "CI Employee Count By Gender"@zh ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Counts workforce values by gender or equivalent workforce segment."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_EmployeeCountByGender ;
+    av-ops:inputVariable av-std:Var_EmployeeHeadcount ;
+    av-ops:outputVariable av-std:Var_EmployeeHeadcount ;
+    av-ops:sparqlQueryTemplate """SELECT ?segment (SUM(?value) AS ?Headcount) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:EmployeeHiring ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    OPTIONAL { ?m skos:notation ?segment }
+    FILTER(?value >= 0)
+  }
+} GROUP BY ?segment""" ;
+    av-std:hasMeasurementVariable av-std:Var_EmployeeHeadcount ;
+    av-std:hasQueryText """SELECT ?segment (SUM(?value) AS ?Headcount) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:EmployeeHiring ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    OPTIONAL { ?m skos:notation ?segment }
+    FILTER(?value >= 0)
+  }
+} GROUP BY ?segment""" ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+av-std:CI_EnergyRenewablePct a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI الطاقة Renewable Percent"@ar,
+        "CI Energie Renewable Percent"@de,
+        "CI Energy Renewable Percent"@en,
+        "CI Energía Renewable Percent"@es,
+        "CI Energi Renewable Percent"@id,
+        "CI Energia Renewable Percent"@it,
+        "CI エネルギー Renewable Percent"@ja,
+        "CI 에너지 Renewable Percent"@ko,
+        "CI Energie Renewable Percent"@nl,
+        "CI 能源 Renewable Percent"@zh ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Calculates renewable energy as a percentage of total energy."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_EnergyRenewablePct ;
+    av-ops:inputVariable av-std:Var_EnergyConsumed ;
+    av-ops:outputVariable av-std:Var_EnergyConsumed ;
+    av-ops:sparqlQueryTemplate """SELECT ((SUM(?renewable) / SUM(?total)) * 100 AS ?RenewablePct) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:ElectricityConsumption ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?total .
+    OPTIONAL {
+      ?renewAct a av-ops:SelfGeneratedElectricity ; av-ops:hasMeasurement ?rm .
+      ?rm av-ops:hasNumericalValue ?renewable .
+    }
+    FILTER(?total > 0)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_EnergyConsumed ;
+    av-std:hasQueryText """SELECT ((SUM(?renewable) / SUM(?total)) * 100 AS ?RenewablePct) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:ElectricityConsumption ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?total .
+    OPTIONAL {
+      ?renewAct a av-ops:SelfGeneratedElectricity ; av-ops:hasMeasurement ?rm .
+      ?rm av-ops:hasNumericalValue ?renewable .
+    }
+    FILTER(?total > 0)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+av-std:CI_EnergyTotal a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI الطاقة Total"@ar,
+        "CI Energie Total"@de,
+        "CI Energy Total"@en,
+        "CI Energía Total"@es,
+        "CI Energi Total"@id,
+        "CI Energia Total"@it,
+        "CI エネルギー Total"@ja,
+        "CI 에너지 Total"@ko,
+        "CI Energie Total"@nl,
+        "CI 能源 Total"@zh ;
+    qudt:hasUnit unit:MegaWH ;
+    rdfs:comment "Aggregates total energy consumed across electricity, fuels, and heat sources."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_EnergyTotal ;
+    av-ops:inputVariable av-std:Var_EnergyConsumed ;
+    av-ops:outputVariable av-std:Var_EnergyConsumed ;
+    av-ops:sparqlQueryTemplate """SELECT (SUM(?value) AS ?EnergyTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:EnergyActivity ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_EnergyConsumed ;
+    av-std:hasQueryText """SELECT (SUM(?value) AS ?EnergyTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:EnergyActivity ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+av-std:CI_GenderPayGap a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Gender Pay Gap"@ar,
+        "CI Gender Pay Gap"@de,
+        "CI Gender Pay Gap"@en,
+        "CI Gender Pay Gap"@es,
+        "CI Gender Pay Gap"@id,
+        "CI Gender Pay Gap"@it,
+        "CI Gender Pay Gap"@ja,
+        "CI Gender Pay Gap"@ko,
+        "CI Gender Pay Gap"@nl,
+        "CI Gender Pay Gap"@zh ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Computes the average salary difference between women and men as a percentage."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_GenderPayGap ;
+    av-ops:inputVariable av-std:Var_AverageSalaryMen,
+        av-std:Var_AverageSalaryWomen ;
+    av-ops:outputVariable av-std:Var_AverageSalaryWomen ;
+    av-ops:sparqlQueryTemplate """SELECT (((AVG(?women) / AVG(?men)) - 1) * 100 AS ?GenderPayGap) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?payroll a av-ops:PayrollActivity ; av-ops:hasMeasurement ?wm , ?mm .
+    ?wm av-ops:hasNumericalValue ?women .
+    ?mm av-ops:hasNumericalValue ?men .
+    FILTER(?women > 0)
+    FILTER(?men > 0)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_AverageSalaryWomen ;
+    av-std:hasQueryText """SELECT (((AVG(?women) / AVG(?men)) - 1) * 100 AS ?GenderPayGap) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?payroll a av-ops:PayrollActivity ; av-ops:hasMeasurement ?wm , ?mm .
+    ?wm av-ops:hasNumericalValue ?women .
+    ?mm av-ops:hasNumericalValue ?men .
+    FILTER(?women > 0)
+    FILTER(?men > 0)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+av-std:CI_Scope1_Total a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Scope 1 Total"@ar,
+        "CI Scope 1 Total"@de,
+        "CI Scope 1 Total"@en,
+        "CI Scope 1 Total"@es,
+        "CI Scope 1 Total"@id,
+        "CI Scope 1 Total"@it,
+        "CI Scope 1 Total"@ja,
+        "CI Scope 1 Total"@ko,
+        "CI Scope 1 Total"@nl,
+        "CI Scope 1 Total"@zh ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Computes total Scope 1 emissions from stationary fuel combustion measurements and fuel factors."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_Scope1_Total ;
+    av-ops:inputVariable av-std:Var_GHGScope1 ;
+    av-ops:outputVariable av-std:Var_GHGScope1 ;
+    av-ops:sparqlQueryTemplate """SELECT (SUM(?emissionValue) AS ?Scope1Total) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?org a av-core:ReportingOrganization ; av-ops:hasOperationalUnit ?ou .
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:FuelCombustion ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value ; av-ops:hasUnit ?activityUnit .
+    ?activity av-ops:hasEmissionFactor ?ef .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_GHGScope1 ;
+    av-std:hasQueryText """SELECT (SUM(?emissionValue) AS ?Scope1Total) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?org a av-core:ReportingOrganization ; av-ops:hasOperationalUnit ?ou .
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:FuelCombustion ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value ; av-ops:hasUnit ?activityUnit .
+    ?activity av-ops:hasEmissionFactor ?ef .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+av-std:CI_Scope2_LocationBased a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Scope 2 Location-Based"@ar,
+        "CI Scope 2 Location-Based"@de,
+        "CI Scope 2 Location-Based"@en,
+        "CI Scope 2 Location-Based"@es,
+        "CI Scope 2 Location-Based"@id,
+        "CI Scope 2 Location-Based"@it,
+        "CI Scope 2 Location-Based"@ja,
+        "CI Scope 2 Location-Based"@ko,
+        "CI Scope 2 Location-Based"@nl,
+        "CI Scope 2 Location-Based"@zh ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Computes location-based Scope 2 emissions using grid factors."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_Scope2_LocationBased ;
+    av-ops:inputVariable av-std:Var_GHGScope2Location ;
+    av-ops:outputVariable av-std:Var_GHGScope2Location ;
+    av-ops:sparqlQueryTemplate """SELECT (SUM(?emissionValue) AS ?Scope2LocationBased) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:GridElectricityConsumption ; av-ops:hasMeasurement ?m ; av-ops:hasEmissionFactor ?ef .
+    ?m av-ops:hasNumericalValue ?value .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_GHGScope2Location ;
+    av-std:hasQueryText """SELECT (SUM(?emissionValue) AS ?Scope2LocationBased) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:GridElectricityConsumption ; av-ops:hasMeasurement ?m ; av-ops:hasEmissionFactor ?ef .
+    ?m av-ops:hasNumericalValue ?value .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+av-std:CI_Scope2_MarketBased a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Scope 2 Market-Based"@ar,
+        "CI Scope 2 Market-Based"@de,
+        "CI Scope 2 Market-Based"@en,
+        "CI Scope 2 Market-Based"@es,
+        "CI Scope 2 Market-Based"@id,
+        "CI Scope 2 Market-Based"@it,
+        "CI Scope 2 Market-Based"@ja,
+        "CI Scope 2 Market-Based"@ko,
+        "CI Scope 2 Market-Based"@nl,
+        "CI Scope 2 Market-Based"@zh ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Computes market-based Scope 2 emissions using supplier-specific electricity factors."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_Scope2_MarketBased ;
+    av-ops:inputVariable av-std:Var_GHGScope2Market ;
+    av-ops:outputVariable av-std:Var_GHGScope2Market ;
+    av-ops:sparqlQueryTemplate """SELECT (SUM(?emissionValue) AS ?Scope2MarketBased) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:PPAElectricityConsumption ; av-ops:hasMeasurement ?m ; av-ops:hasEmissionFactor ?ef .
+    ?m av-ops:hasNumericalValue ?value .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_GHGScope2Market ;
+    av-std:hasQueryText """SELECT (SUM(?emissionValue) AS ?Scope2MarketBased) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:PPAElectricityConsumption ; av-ops:hasMeasurement ?m ; av-ops:hasEmissionFactor ?ef .
+    ?m av-ops:hasNumericalValue ?value .
+    ?ef av-ops:factorValue ?factor .
+    FILTER(?value > 0)
+    BIND(?value * ?factor AS ?emissionValue)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+av-std:CI_TRIR a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Total Recordable Incident Rate"@ar,
+        "CI Total Recordable Incident Rate"@de,
+        "CI Total Recordable Incident Rate"@en,
+        "CI Total Recordable Incident Rate"@es,
+        "CI Total Recordable Incident Rate"@id,
+        "CI Total Recordable Incident Rate"@it,
+        "CI Total Recordable Incident Rate"@ja,
+        "CI Total Recordable Incident Rate"@ko,
+        "CI Total Recordable Incident Rate"@nl,
+        "CI Total Recordable Incident Rate"@zh ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Computes TRIR as injury incidents times one million divided by total hours worked."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_TRIR ;
+    av-ops:inputVariable av-std:Var_InjuryIncidents,
+        av-std:Var_TotalHoursWorked ;
+    av-ops:outputVariable av-std:Var_InjuryIncidents ;
+    av-ops:sparqlQueryTemplate """SELECT ((SUM(?incidents) * 1000000) / SUM(?hours)) AS ?TRIR WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?injury a av-ops:InjuryIncident ; av-ops:hasMeasurement ?im .
+    ?im av-ops:hasNumericalValue ?incidents .
+    ?payroll a av-ops:PayrollActivity ; av-ops:hasMeasurement ?hm .
+    ?hm av-ops:hasNumericalValue ?hours .
+    FILTER(?incidents >= 0)
+    FILTER(?hours > 0)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_InjuryIncidents ;
+    av-std:hasQueryText """SELECT ((SUM(?incidents) * 1000000) / SUM(?hours)) AS ?TRIR WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?injury a av-ops:InjuryIncident ; av-ops:hasMeasurement ?im .
+    ?im av-ops:hasNumericalValue ?incidents .
+    ?payroll a av-ops:PayrollActivity ; av-ops:hasMeasurement ?hm .
+    ?hm av-ops:hasNumericalValue ?hours .
+    FILTER(?incidents >= 0)
+    FILTER(?hours > 0)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+av-std:CI_WasteByDisposalMethod a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Waste By Disposal Method"@ar,
+        "CI Waste By Disposal Method"@de,
+        "CI Waste By Disposal Method"@en,
+        "CI Waste By Disposal Method"@es,
+        "CI Waste By Disposal Method"@id,
+        "CI Waste By Disposal Method"@it,
+        "CI Waste By Disposal Method"@ja,
+        "CI Waste By Disposal Method"@ko,
+        "CI Waste By Disposal Method"@nl,
+        "CI Waste By Disposal Method"@zh ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Aggregates waste by disposal pathway including landfill, incineration, and recycling."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_WasteByDisposalMethod ;
+    av-ops:inputVariable av-std:Var_WasteGenerated ;
+    av-ops:outputVariable av-std:Var_WasteGenerated ;
+    av-ops:sparqlQueryTemplate """SELECT ?activityType (SUM(?value) AS ?WasteTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a ?activityType ; av-ops:hasMeasurement ?m .
+    VALUES ?activityType { av-ops:LandfillDisposal av-ops:IncinerationDisposal av-ops:WasteRecycling }
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+} GROUP BY ?activityType""" ;
+    av-std:hasMeasurementVariable av-std:Var_WasteGenerated ;
+    av-std:hasQueryText """SELECT ?activityType (SUM(?value) AS ?WasteTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a ?activityType ; av-ops:hasMeasurement ?m .
+    VALUES ?activityType { av-ops:LandfillDisposal av-ops:IncinerationDisposal av-ops:WasteRecycling }
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+} GROUP BY ?activityType""" ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+av-std:CI_WaterWithdrawalTotal a owl:NamedIndividual,
+        av-ops:ConversionFormula,
+        av-std:CoreIndicator ;
+    rdfs:label "CI Water Withdrawal Total"@ar,
+        "CI Water Withdrawal Total"@de,
+        "CI Water Withdrawal Total"@en,
+        "CI Water Withdrawal Total"@es,
+        "CI Water Withdrawal Total"@id,
+        "CI Water Withdrawal Total"@it,
+        "CI Water Withdrawal Total"@ja,
+        "CI Water Withdrawal Total"@ko,
+        "CI Water Withdrawal Total"@nl,
+        "CI Water Withdrawal Total"@zh ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Aggregates total water withdrawal across water sources."@en ;
+    av-ops:hasDerivedCoreIndicator av-std:CI_WaterWithdrawalTotal ;
+    av-ops:inputVariable av-std:Var_WaterWithdrawal ;
+    av-ops:outputVariable av-std:Var_WaterWithdrawal ;
+    av-ops:sparqlQueryTemplate """SELECT (SUM(?value) AS ?WaterWithdrawalTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:WaterWithdrawal ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+}""" ;
+    av-std:hasMeasurementVariable av-std:Var_WaterWithdrawal ;
+    av-std:hasQueryText """SELECT (SUM(?value) AS ?WaterWithdrawalTotal) WHERE {
+  GRAPH <https://annasvijaya.com/graph/tenant/TENANT_PARAM/operations/YEAR_PARAM> {
+    ?ou av-ops:performs ?activity .
+    ?activity a av-ops:WaterWithdrawal ; av-ops:hasMeasurement ?m .
+    ?m av-ops:hasNumericalValue ?value .
+    FILTER(?value > 0)
+  }
+}""" ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+av-ops:ElectricityConsumption a owl:Class ;
+    rdfs:label "Electricity Consumption"@ar,
+        "Electricity Consumption"@de,
+        "Electricity Consumption"@en,
+        "Electricity Consumption"@es,
+        "Electricity Consumption"@fr,
+        "Electricity Consumption"@id,
+        "Electricity Consumption"@it,
+        "Electricity Consumption"@ja,
+        "Electricity Consumption"@ko,
+        "Electricity Consumption"@nl,
+        "Electricity Consumption"@ru,
+        "Electricity Consumption"@zh ;
+    rdfs:comment "Electricity Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Listrik"@id ;
+    rdfs:subClassOf av-ops:EnergyActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:PurchasedElectricityConsumption a owl:Class ;
+    rdfs:label "Purchased Electricity Consumption"@ar,
+        "Purchased Electricity Consumption"@de,
+        "Purchased Electricity Consumption"@en,
+        "Purchased Electricity Consumption"@es,
+        "Purchased Electricity Consumption"@fr,
+        "Purchased Electricity Consumption"@id,
+        "Purchased Electricity Consumption"@it,
+        "Purchased Electricity Consumption"@ja,
+        "Purchased Electricity Consumption"@ko,
+        "Purchased Electricity Consumption"@nl,
+        "Purchased Electricity Consumption"@ru,
+        "Purchased Electricity Consumption"@zh ;
+    rdfs:comment "Purchased Electricity Consumption is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Konsumsi Listrik yang Dibeli"@id ;
+    rdfs:subClassOf av-ops:ElectricityConsumption ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:RawMaterialProcurement a owl:Class ;
+    rdfs:label "Raw Material Procurement"@ar,
+        "Raw Material Procurement"@de,
+        "Raw Material Procurement"@en,
+        "Raw Material Procurement"@es,
+        "Raw Material Procurement"@fr,
+        "Raw Material Procurement"@id,
+        "Raw Material Procurement"@it,
+        "Raw Material Procurement"@ja,
+        "Raw Material Procurement"@ko,
+        "Raw Material Procurement"@nl,
+        "Raw Material Procurement"@ru,
+        "Raw Material Procurement"@zh ;
+    rdfs:comment "Raw Material Procurement is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengadaan Bahan Baku"@id ;
+    rdfs:subClassOf av-ops:MaterialActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WasteDisposal a owl:Class ;
+    rdfs:label "Waste Disposal"@ar,
+        "Waste Disposal"@de,
+        "Waste Disposal"@en,
+        "Waste Disposal"@es,
+        "Waste Disposal"@fr,
+        "Waste Disposal"@id,
+        "Waste Disposal"@it,
+        "Waste Disposal"@ja,
+        "Waste Disposal"@ko,
+        "Waste Disposal"@nl,
+        "Waste Disposal"@ru,
+        "Waste Disposal"@zh ;
+    rdfs:comment "Waste Disposal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembuangan Limbah"@id ;
+    rdfs:subClassOf av-ops:WasteActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WasteGeneration a owl:Class ;
+    rdfs:label "Waste Generation"@ar,
+        "Waste Generation"@de,
+        "Waste Generation"@en,
+        "Waste Generation"@es,
+        "Waste Generation"@fr,
+        "Waste Generation"@id,
+        "Waste Generation"@it,
+        "Waste Generation"@ja,
+        "Waste Generation"@ko,
+        "Waste Generation"@nl,
+        "Waste Generation"@ru,
+        "Waste Generation"@zh ;
+    rdfs:comment "Waste Generation is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Timbulan Limbah"@id ;
+    rdfs:subClassOf av-ops:WasteActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WorkplaceIncident a owl:Class ;
+    rdfs:label "Workplace Incident"@ar,
+        "Workplace Incident"@de,
+        "Workplace Incident"@en,
+        "Workplace Incident"@es,
+        "Workplace Incident"@fr,
+        "Workplace Incident"@id,
+        "Workplace Incident"@it,
+        "Workplace Incident"@ja,
+        "Workplace Incident"@ko,
+        "Workplace Incident"@nl,
+        "Workplace Incident"@ru,
+        "Workplace Incident"@zh ;
+    rdfs:comment "Workplace Incident is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Insiden Tempat Kerja"@id ;
+    rdfs:subClassOf av-ops:WorkforceActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MaterialActivity a owl:Class ;
+    rdfs:label "Material Activity"@ar,
+        "Material Activity"@de,
+        "Material Activity"@en,
+        "Material Activity"@es,
+        "Material Activity"@fr,
+        "Material Activity"@id,
+        "Material Activity"@it,
+        "Material Activity"@ja,
+        "Material Activity"@ko,
+        "Material Activity"@nl,
+        "Material Activity"@ru,
+        "Material Activity"@zh ;
+    rdfs:comment "Material Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Material"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:TransportActivity a owl:Class ;
+    rdfs:label "Transport Activity"@ar,
+        "Transport Activity"@de,
+        "Transport Activity"@en,
+        "Transport Activity"@es,
+        "Transport Activity"@fr,
+        "Transport Activity"@id,
+        "Transport Activity"@it,
+        "Transport Activity"@ja,
+        "Transport Activity"@ko,
+        "Transport Activity"@nl,
+        "Transport Activity"@ru,
+        "Transport Activity"@zh ;
+    rdfs:comment "Transport Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Transportasi"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WaterActivity a owl:Class ;
+    rdfs:label "Water Activity"@ar,
+        "Water Activity"@de,
+        "Water Activity"@en,
+        "Water Activity"@es,
+        "Water Activity"@fr,
+        "Water Activity"@id,
+        "Water Activity"@it,
+        "Water Activity"@ja,
+        "Water Activity"@ko,
+        "Water Activity"@nl,
+        "Water Activity"@ru,
+        "Water Activity"@zh ;
+    rdfs:comment "Water Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Air"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WaterWithdrawal a owl:Class ;
+    rdfs:label "Water Withdrawal"@ar,
+        "Water Withdrawal"@de,
+        "Water Withdrawal"@en,
+        "Water Withdrawal"@es,
+        "Water Withdrawal"@fr,
+        "Water Withdrawal"@id,
+        "Water Withdrawal"@it,
+        "Water Withdrawal"@ja,
+        "Water Withdrawal"@ko,
+        "Water Withdrawal"@nl,
+        "Water Withdrawal"@ru,
+        "Water Withdrawal"@zh ;
+    rdfs:comment "Water Withdrawal is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengambilan Air"@id ;
+    rdfs:subClassOf av-ops:WaterActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:FuelCombustion a owl:Class ;
+    rdfs:label "Fuel Combustion"@ar,
+        "Fuel Combustion"@de,
+        "Fuel Combustion"@en,
+        "Fuel Combustion"@es,
+        "Fuel Combustion"@fr,
+        "Fuel Combustion"@id,
+        "Fuel Combustion"@it,
+        "Fuel Combustion"@ja,
+        "Fuel Combustion"@ko,
+        "Fuel Combustion"@nl,
+        "Fuel Combustion"@ru,
+        "Fuel Combustion"@zh ;
+    rdfs:comment "Fuel Combustion is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pembakaran Bahan Bakar"@id ;
+    rdfs:subClassOf av-ops:EnergyActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WasteActivity a owl:Class ;
+    rdfs:label "Waste Activity"@ar,
+        "Waste Activity"@de,
+        "Waste Activity"@en,
+        "Waste Activity"@es,
+        "Waste Activity"@fr,
+        "Waste Activity"@id,
+        "Waste Activity"@it,
+        "Waste Activity"@ja,
+        "Waste Activity"@ko,
+        "Waste Activity"@nl,
+        "Waste Activity"@ru,
+        "Waste Activity"@zh ;
+    rdfs:comment "Waste Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Limbah"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:WorkforceActivity a owl:Class ;
+    rdfs:label "Workforce Activity"@ar,
+        "Workforce Activity"@de,
+        "Workforce Activity"@en,
+        "Workforce Activity"@es,
+        "Workforce Activity"@fr,
+        "Workforce Activity"@id,
+        "Workforce Activity"@it,
+        "Workforce Activity"@ja,
+        "Workforce Activity"@ko,
+        "Workforce Activity"@nl,
+        "Workforce Activity"@ru,
+        "Workforce Activity"@zh ;
+    rdfs:comment "Workforce Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Tenaga Kerja"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:Asset a owl:Class ;
+    rdfs:label "Asset"@ar,
+        "Asset"@de,
+        "Asset"@en,
+        "Asset"@es,
+        "Asset"@fr,
+        "Asset"@id,
+        "Asset"@it,
+        "Asset"@ja,
+        "Asset"@ko,
+        "Asset"@nl,
+        "Asset"@ru,
+        "Asset"@zh ;
+    rdfs:comment "Asset is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aset"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:EnergyActivity a owl:Class ;
+    rdfs:label "الطاقة Activity"@ar,
+        "Energie Activity"@de,
+        "Energy Activity"@en,
+        "Energía Activity"@es,
+        "Energy Activity"@fr,
+        "Energi Activity"@id,
+        "Energia Activity"@it,
+        "エネルギー Activity"@ja,
+        "에너지 Activity"@ko,
+        "Energie Activity"@nl,
+        "Energy Activity"@ru,
+        "能源 Activity"@zh ;
+    rdfs:comment "Energy Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Energi"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:MeasurementType a owl:Class ;
+    rdfs:label "القياس Type"@ar,
+        "Messung Type"@de,
+        "Measurement Type"@en,
+        "Medición Type"@es,
+        "Measurement Type"@fr,
+        "Pengukuran Type"@id,
+        "Misurazione Type"@it,
+        "測定 Type"@ja,
+        "측정 Type"@ko,
+        "Meting Type"@nl,
+        "Measurement Type"@ru,
+        "测量 Type"@zh ;
+    rdfs:comment "Measurement Type is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Jenis Pengukuran"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( av-ops:DirectMeasurement av-ops:CalculatedMeasurement av-ops:EstimatedMeasurement av-ops:SupplierProvidedMeasurement av-ops:ThirdPartyVerifiedMeasurement ) ] ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:SupplyChainActivity a owl:Class ;
+    rdfs:label "Supply Chain Activity"@ar,
+        "Supply Chain Activity"@de,
+        "Supply Chain Activity"@en,
+        "Supply Chain Activity"@es,
+        "Supply Chain Activity"@fr,
+        "Supply Chain Activity"@id,
+        "Supply Chain Activity"@it,
+        "Supply Chain Activity"@ja,
+        "Supply Chain Activity"@ko,
+        "Supply Chain Activity"@nl,
+        "Supply Chain Activity"@ru,
+        "Supply Chain Activity"@zh ;
+    rdfs:comment "Supply Chain Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Rantai Pasok"@id ;
+    rdfs:subClassOf av-ops:BusinessActivity ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:DataSource a owl:Class ;
+    rdfs:label "البيانات Source"@ar,
+        "Daten Source"@de,
+        "Data Source"@en,
+        "Datos Source"@es,
+        "Data Source"@fr,
+        "Data Source"@id,
+        "Dati Source"@it,
+        "データ Source"@ja,
+        "데이터 Source"@ko,
+        "Data Source"@nl,
+        "Data Source"@ru,
+        "数据 Source"@zh ;
+    rdfs:comment "Data Source is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Sumber Data"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:BusinessActivity a owl:Class ;
+    rdfs:label "Business Activity"@ar,
+        "Business Activity"@de,
+        "Business Activity"@en,
+        "Business Activity"@es,
+        "Business Activity"@fr,
+        "Business Activity"@id,
+        "Business Activity"@it,
+        "Business Activity"@ja,
+        "Business Activity"@ko,
+        "Business Activity"@nl,
+        "Business Activity"@ru,
+        "Business Activity"@zh ;
+    rdfs:comment "Business Activity is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Aktivitas Bisnis"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:EmissionFactor a owl:Class ;
+    rdfs:label "Emission Factor"@ar,
+        "Emission Factor"@de,
+        "Emission Factor"@en,
+        "Emission Factor"@es,
+        "Emission Factor"@fr,
+        "Emission Factor"@id,
+        "Emission Factor"@it,
+        "Emission Factor"@ja,
+        "Emission Factor"@ko,
+        "Emission Factor"@nl,
+        "Emission Factor"@ru,
+        "Emission Factor"@zh ;
+    rdfs:comment "Emission Factor is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Faktor Emisi"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:Measurement a owl:Class ;
+    rdfs:label "القياس"@ar,
+        "Messung"@de,
+        "Measurement"@en,
+        "Medición"@es,
+        "Measurement"@fr,
+        "Pengukuran"@id,
+        "Misurazione"@it,
+        "測定"@ja,
+        "측정"@ko,
+        "Meting"@nl,
+        "Measurement"@ru,
+        "测量"@zh ;
+    rdfs:comment "Measurement is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Pengukuran"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:OperationalUnit a owl:Class ;
+    rdfs:label "وحدة تشغيلية"@ar,
+        "Betriebseinheit"@de,
+        "Operational Unit"@en,
+        "Unidad operativa"@es,
+        "Operational Unit"@fr,
+        "Unit Operasional"@id,
+        "Unità operativa"@it,
+        "事業単位"@ja,
+        "운영 단위"@ko,
+        "Operationele eenheid"@nl,
+        "Operational Unit"@ru,
+        "运营单元"@zh ;
+    rdfs:comment "Operational Unit is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Unit Operasional"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+
+av-ops:ConversionFormula a owl:Class ;
+    rdfs:label "Conversion Formula"@ar,
+        "Conversion Formula"@de,
+        "Conversion Formula"@en,
+        "Conversion Formula"@es,
+        "Conversion Formula"@fr,
+        "Conversion Formula"@id,
+        "Conversion Formula"@it,
+        "Conversion Formula"@ja,
+        "Conversion Formula"@ko,
+        "Conversion Formula"@nl,
+        "Conversion Formula"@ru,
+        "Conversion Formula"@zh ;
+    rdfs:comment "Conversion Formula is part of the shared operational schema for ESG data capture and derivation."@en,
+        "Rumus Konversi"@id ;
+    skos:definition "A schema class in the operations module used to organize operational units, activities, measurements, sources, factors, or derivation logic."@en .
+

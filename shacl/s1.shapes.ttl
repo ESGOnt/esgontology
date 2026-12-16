@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+
+av-core:S1HeadcountShape a sh:NodeShape ;
+    sh:targetClass av-core:Datapoint ;
+    sh:property [
+        sh:path av-core:numericValue ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "Headcount must be non-negative (plausibility rule)." ;
+    ] .
+

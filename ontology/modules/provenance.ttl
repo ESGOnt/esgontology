@@ -1,0 +1,127 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-prov: <https://annasvijaya.com/ontology/provenance#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://annasvijaya.com/ontology/provenance> a owl:Ontology ;
+    rdfs:label "ESGOnt provenance module"@en ;
+    dcterms:title "ESGOnt provenance module"@en ;
+    dcterms:description "PROV-O compatible provenance pattern for extracted ESG values."@en ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:created "2026-10-24"^^xsd:date ;
+    dcterms:modified "2026-10-24"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "av-prov" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/ontology/provenance#" ;
+    owl:imports prov:, <https://annasvijaya.com/ontology/core> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/provenance/0.1.0> ;
+    owl:versionInfo "0.1.0" .
+
+av-prov:ProvenanceRecord a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Provenance record"@en ;
+    skos:definition "A bundle of evidence and activity metadata for one extracted value."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:ExtractionActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Extraction activity"@en ;
+    skos:definition "An LLM extraction run that produced one or more values."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:SourceDocument a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Source document"@en ;
+    skos:definition "A document (e.g. annual report) used as evidence."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:hasProvenance a owl:ObjectProperty ;
+    rdfs:domain av-core:Datapoint ;
+    rdfs:range av-prov:ProvenanceRecord ;
+    rdfs:label "has provenance"@en ;
+    skos:definition "Links a datapoint value to its provenance record."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:sourceDocument a owl:ObjectProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range av-prov:SourceDocument ;
+    rdfs:label "source document"@en ;
+    skos:definition "The document supporting the value."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:page a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:integer ;
+    rdfs:label "page"@en ;
+    skos:definition "Page number in the source document."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:textQuote a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "text quote"@en ;
+    skos:definition "Verbatim text span supporting the value."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:extractedByModel a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "extracted by model"@en ;
+    skos:definition "Software agent (model name and version) that extracted the value."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:promptVersion a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "prompt version"@en ;
+    skos:definition "Version of the extraction prompt used."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:ontologyVersion a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "ontology version"@en ;
+    skos:definition "Ontology version in force at extraction time."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:confidence a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "confidence"@en ;
+    skos:definition "Extraction confidence score (0-1)."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:reviewStatus a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "review status"@en ;
+    skos:definition "Review status: pending, approved, or rejected."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:reviewedBy a owl:ObjectProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range prov:Agent ;
+    rdfs:label "reviewed by"@en ;
+    skos:definition "Human reviewer (agent) of the value."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:extractedAt a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "extracted at"@en ;
+    skos:definition "Timestamp of extraction."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+
+av-prov:reviewedAt a owl:DatatypeProperty ;
+    rdfs:domain av-prov:ProvenanceRecord ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "reviewed at"@en ;
+    skos:definition "Timestamp of review."@en ;
+    rdfs:isDefinedBy <https://annasvijaya.com/ontology/provenance> .
+

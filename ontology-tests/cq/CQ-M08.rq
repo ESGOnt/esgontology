@@ -1,0 +1,4 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?dp ?std WHERE {
+  ?dp av-std:esrsStandard ?std .
+}

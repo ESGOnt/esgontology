@@ -1,0 +1,5 @@
+PREFIX av-prov: <https://annasvijaya.com/ontology/provenance#>
+SELECT ?value ?status WHERE {
+  ?value av-prov:hasProvenance ?p .
+  ?p av-prov:reviewStatus ?status .
+}

@@ -1,0 +1,8 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?class (COUNT(?d) AS ?n) WHERE {
+  ?class a owl:Class .
+  ?class skos:definition ?d .
+}
+GROUP BY ?class
+HAVING (COUNT(?d) > 1)

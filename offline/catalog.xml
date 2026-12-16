@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <uri name="https://annasvijaya.com/ontology/core" uri="file:///app/ontology/core.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/assessment" uri="file:///app/ontology/assessment.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/operations" uri="file:///app/ontology/operations.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/reporting" uri="file:///app/ontology/reporting.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/standards" uri="file:///app/ontology/standards.ttl"/>
+  <uri name="https://annasvijaya.com/reference/esrs" uri="file:///app/reference/ref-esrs.ttl"/>
+  <uri name="https://annasvijaya.com/reference/gri" uri="file:///app/reference/ref-gri.ttl"/>
+  <uri name="https://annasvijaya.com/reference/ifrs" uri="file:///app/reference/ref-ifrs.ttl"/>
+  <uri name="https://annasvijaya.com/reference/sasb" uri="file:///app/reference/ref-sasb.ttl"/>
+  <uri name="https://annasvijaya.com/reference/tnfd" uri="file:///app/reference/ref-tnfd.ttl"/>
+
+  <uri name="https://annasvijaya.com/ontology/modules/esrs-e1" uri="file:///app/ontology/modules/esrs-e1.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/modules/esrs-s1" uri="file:///app/ontology/modules/esrs-s1.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/modules/provenance" uri="file:///app/ontology/modules/provenance.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/modules/units" uri="file:///app/ontology/modules/units.ttl"/>
+  <uri name="https://annasvijaya.com/ontology/root" uri="file:///app/ontology/modules/root.ttl"/>
+  <nextCatalog catalog="file:///dev/null"/>
+</catalog>

@@ -1,0 +1,216 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sector: <https://annasvijaya.com/reference/sector-taxonomy#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-ref:sector-taxonomy a owl:Ontology ;
+    rdfs:label "AV ESG Sector Taxonomy Reference"@ar,
+        "AV ESG Sector Taxonomy Reference (Deutsch)"@de,
+        "AV ESG Sector Taxonomy Reference"@en,
+        "AV ESG Sector Taxonomy Reference (Español)"@es,
+        "AV ESG Sector Taxonomy Reference"@id,
+        "AV ESG Sector Taxonomy Reference (Italiano)"@it,
+        "AV ESG Sector Taxonomy Reference (日本語)"@ja,
+        "AV ESG Sector Taxonomy Reference (한국어)"@ko,
+        "AV ESG Sector Taxonomy Reference (Nederlands)"@nl,
+        "AV ESG Sector Taxonomy Reference (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Sector taxonomy hardened with overlay activation metadata for production SHACL and SASB scoping."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://sasb.ifrs.org/standards/materiality-map/> ;
+    vann:preferredNamespacePrefix "sector" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/sector-taxonomy#" ;
+    rdfs:comment "Shared sector taxonomy and demo sector profiles used by SASB scoping and SHACL overlay activation."@en ;
+    owl:imports <http://www.w3.org/2004/02/skos/core>,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/reference/sector-taxonomy/1.1.0> .
+
+sector:OverlayBanking a owl:NamedIndividual,
+        skos:Concept ;
+    skos:definition "Sector profile that activates banking SHACL overlays and SASB financed-emission metrics."@en ;
+    skos:prefLabel "banking"@en ;
+    skos:related av-core:BankingSector .
+
+sector:OverlayEnergy a owl:NamedIndividual,
+        skos:Concept ;
+    skos:definition "Sector profile that activates energy SHACL overlays and SASB energy metrics."@en ;
+    skos:prefLabel "energy"@en ;
+    skos:related av-core:EnergySector .
+
+sector:OverlayGeneral a owl:NamedIndividual,
+        skos:Concept ;
+    skos:definition "Sector profile used when no specialized overlay is activated."@en ;
+    skos:prefLabel "general"@en ;
+    skos:related av-core:GeneralSector .
+
+sector:OverlayManufacturing a owl:NamedIndividual,
+        skos:Concept ;
+    skos:definition "Sector profile that activates manufacturing SHACL overlays and SASB manufacturing metrics."@en ;
+    skos:prefLabel "manufacturing"@en ;
+    skos:related av-core:ManufacturingSector .
+
+sector:OverlayRetail a owl:NamedIndividual,
+        skos:Concept ;
+    skos:definition "Sector profile that activates retail SHACL overlays and SASB retail metrics."@en ;
+    skos:prefLabel "retail"@en ;
+    skos:related av-core:RetailSector .
+
+sector:SICS_CG_HP a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Consumer Goods — Household and Personal Products"@ar,
+        "Consumer Goods — Household and Personal Products (Deutsch)"@de,
+        "Consumer Goods — Household and Personal Products"@en,
+        "Consumer Goods — Household and Personal Products (Español)"@es,
+        "Barang konsumen — produk rumah tangga dan personal"@id,
+        "Consumer Goods — Household and Personal Products (Italiano)"@it,
+        "Consumer Goods — Household and Personal Products (日本語)"@ja,
+        "Consumer Goods — Household and Personal Products (한국어)"@ko,
+        "Consumer Goods — Household and Personal Products (Nederlands)"@nl,
+        "Consumer Goods — Household and Personal Products (中文)"@zh ;
+    dc:identifier "CG-HP" .
+
+sector:SICS_EM_EP a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Extractives and Minerals Processing — Oil and Gas Exploration and Production"@ar,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (Deutsch)"@de,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production"@en,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (Español)"@es,
+        "Ekstraktif dan mineral — eksplorasi dan produksi minyak dan gas"@id,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (Italiano)"@it,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (日本語)"@ja,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (한국어)"@ko,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (Nederlands)"@nl,
+        "Extractives and Minerals Processing — Oil and Gas Exploration and Production (中文)"@zh ;
+    dc:identifier "EM-EP" .
+
+sector:SICS_FN_CB a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Financials — Commercial Banks"@ar,
+        "Financials — Commercial Banks (Deutsch)"@de,
+        "Financials — Commercial Banks"@en,
+        "Financials — Commercial Banks (Español)"@es,
+        "Keuangan — bank komersial"@id,
+        "Financials — Commercial Banks (Italiano)"@it,
+        "Financials — Commercial Banks (日本語)"@ja,
+        "Financials — Commercial Banks (한국어)"@ko,
+        "Financials — Commercial Banks (Nederlands)"@nl,
+        "Financials — Commercial Banks (中文)"@zh ;
+    dc:identifier "FN-CB" .
+
+sector:SICS_IF_EU a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Infrastructure — Electric Utilities"@ar,
+        "Infrastructure — Electric Utilities (Deutsch)"@de,
+        "Infrastructure — Electric Utilities"@en,
+        "Infrastructure — Electric Utilities (Español)"@es,
+        "Infrastruktur — utilitas listrik"@id,
+        "Infrastructure — Electric Utilities (Italiano)"@it,
+        "Infrastructure — Electric Utilities (日本語)"@ja,
+        "Infrastructure — Electric Utilities (한국어)"@ko,
+        "Infrastructure — Electric Utilities (Nederlands)"@nl,
+        "Infrastructure — Electric Utilities (中文)"@zh ;
+    dc:identifier "IF-EU" .
+
+sector:SICS_RM_CH a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Resource Transformation — Chemicals"@ar,
+        "Resource Transformation — Chemicals (Deutsch)"@de,
+        "Resource Transformation — Chemicals"@en,
+        "Resource Transformation — Chemicals (Español)"@es,
+        "Transformasi sumber daya — kimia"@id,
+        "Resource Transformation — Chemicals (Italiano)"@it,
+        "Resource Transformation — Chemicals (日本語)"@ja,
+        "Resource Transformation — Chemicals (한국어)"@ko,
+        "Resource Transformation — Chemicals (Nederlands)"@nl,
+        "Resource Transformation — Chemicals (中文)"@zh ;
+    dc:identifier "RM-CH" .
+
+av-core:BankingSector a owl:NamedIndividual,
+        av-core:SICSIndustry,
+        av-core:SectorClassification ;
+    rdfs:label "Banking sector"@ar,
+        "Banking sector (Deutsch)"@de,
+        "Banking sector"@en,
+        "Banking sector (Español)"@es,
+        "Sektor perbankan"@id,
+        "Banking sector (Italiano)"@it,
+        "Banking sector (日本語)"@ja,
+        "Banking sector (한국어)"@ko,
+        "Banking sector (Nederlands)"@nl,
+        "Banking sector (中文)"@zh ;
+    dc:identifier "banking" ;
+    rdfs:comment "Canonical sector individual used by SASB scoping and SHACL sector overlays."@en .
+
+av-core:EnergySector a owl:NamedIndividual,
+        av-core:SICSIndustry,
+        av-core:SectorClassification ;
+    rdfs:label "الطاقة sector"@ar,
+        "Energy sector (Deutsch)"@de,
+        "Energy sector"@en,
+        "Energy sector (Español)"@es,
+        "Sektor energi"@id,
+        "Energy sector (Italiano)"@it,
+        "Energy sector (日本語)"@ja,
+        "Energy sector (한국어)"@ko,
+        "Energy sector (Nederlands)"@nl,
+        "Energy sector (中文)"@zh ;
+    dc:identifier "energy" ;
+    rdfs:comment "Canonical sector individual used by SASB scoping and SHACL sector overlays."@en .
+
+av-core:GeneralSector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "General sector"@ar,
+        "General sector (Deutsch)"@de,
+        "General sector"@en,
+        "General sector (Español)"@es,
+        "Sektor umum"@id,
+        "General sector (Italiano)"@it,
+        "General sector (日本語)"@ja,
+        "General sector (한국어)"@ko,
+        "General sector (Nederlands)"@nl,
+        "General sector (中文)"@zh ;
+    dc:identifier "general" ;
+    rdfs:comment "Fallback sector classification individual for tenants outside the four demo overlays."@en .
+
+av-core:ManufacturingSector a owl:NamedIndividual,
+        av-core:SICSIndustry,
+        av-core:SectorClassification ;
+    rdfs:label "Manufacturing sector"@ar,
+        "Manufacturing sector (Deutsch)"@de,
+        "Manufacturing sector"@en,
+        "Manufacturing sector (Español)"@es,
+        "Sektor manufaktur"@id,
+        "Manufacturing sector (Italiano)"@it,
+        "Manufacturing sector (日本語)"@ja,
+        "Manufacturing sector (한국어)"@ko,
+        "Manufacturing sector (Nederlands)"@nl,
+        "Manufacturing sector (中文)"@zh ;
+    dc:identifier "manufacturing" ;
+    rdfs:comment "Canonical sector individual used by SASB scoping and SHACL sector overlays."@en .
+
+av-core:RetailSector a owl:NamedIndividual,
+        av-core:SICSIndustry,
+        av-core:SectorClassification ;
+    rdfs:label "Retail sector"@ar,
+        "Retail sector (Deutsch)"@de,
+        "Retail sector"@en,
+        "Retail sector (Español)"@es,
+        "Sektor ritel"@id,
+        "Retail sector (Italiano)"@it,
+        "Retail sector (日本語)"@ja,
+        "Retail sector (한국어)"@ko,
+        "Retail sector (Nederlands)"@nl,
+        "Retail sector (中文)"@zh ;
+    dc:identifier "retail" ;
+    rdfs:comment "Canonical sector individual used by SASB scoping and SHACL sector overlays."@en .
+

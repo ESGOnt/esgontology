@@ -1,0 +1,6 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term ?label WHERE {
+  ?term rdfs:label ?label .
+  FILTER(LANG(?label) = "en")
+}
+ORDER BY ?term

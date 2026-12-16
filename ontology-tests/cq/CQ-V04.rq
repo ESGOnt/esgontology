@@ -1,0 +1,6 @@
+PREFIX av-rpt: <https://annasvijaya.com/ontology/reporting#>
+SELECT ?value ?unit WHERE {
+  ?value av-rpt:hasUnit ?unit .
+  ?value av-rpt:forIndicator ?ind .
+  FILTER NOT EXISTS { ?ind av-rpt:allowedUnit ?unit }
+}

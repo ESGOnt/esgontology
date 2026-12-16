@@ -1,0 +1,2928 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix esrs: <https://annasvijaya.com/reference/esrs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-core:ESRS_SET1_2023 a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "European الاستدامة الإبلاغ Standards Set 1"@ar,
+        "European Sustainability Reporting Standards Set 1 (Deutsch)"@de,
+        "European Sustainability Reporting Standards Set 1"@en,
+        "European Sustainability Reporting Standards Set 1 (Español)"@es,
+        "Standar Pelaporan Keberlanjutan Eropa Set 1"@id,
+        "European Sustainability Reporting Standards Set 1 (Italiano)"@it,
+        "European Sustainability Reporting Standards Set 1 (日本語)"@ja,
+        "European Sustainability Reporting Standards Set 1 (한국어)"@ko,
+        "European Sustainability Reporting Standards Set 1 (Nederlands)"@nl,
+        "European Sustainability Reporting Standards Set 1 (中文)"@zh ;
+    dc:identifier "ESRS-SET1-2023" ;
+    av-core:standardCode "ESRS-SET1-2023" ;
+    av-core:standardVersion "2023" .
+
+av-ref:esrs a owl:Ontology ;
+    rdfs:label "AV ESG ESRS Reference البيانات"@ar,
+        "AV ESG ESRS Reference Data (Deutsch)"@de,
+        "AV ESG ESRS Reference Data"@en,
+        "AV ESG ESRS Reference Data (Español)"@es,
+        "AV ESG ESRS Reference Data"@id,
+        "AV ESG ESRS Reference Data (Italiano)"@it,
+        "AV ESG ESRS Reference Data (日本語)"@ja,
+        "AV ESG ESRS Reference Data (한국어)"@ko,
+        "AV ESG ESRS Reference Data (Nederlands)"@nl,
+        "AV ESG ESRS Reference Data (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Reference ESRS indicator catalog hardened with source metadata and production crosswalk hooks."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://www.efrag.org/> ;
+    vann:preferredNamespacePrefix "esrs" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/esrs#" ;
+    rdfs:comment "Shared ESRS indicator individuals, standards, and disclosure requirements used across all tenants."@en ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/assessment>,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/reference/esrs/1.1.0> .
+
+esrs:E1_1 a owl:NamedIndividual,
+        av-std:ClimateIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "الانتقال plan for المناخ change mitigation"@ar,
+        "Transition plan for climate change mitigation (Deutsch)"@de,
+        "Transition plan for climate change mitigation"@en,
+        "Transition plan for climate change mitigation (Español)"@es,
+        "Transition plan for climate change mitigation"@id,
+        "Transition plan for climate change mitigation (Italiano)"@it,
+        "Transition plan for climate change mitigation (日本語)"@ja,
+        "Transition plan for climate change mitigation (한국어)"@ko,
+        "Transition plan for climate change mitigation (Nederlands)"@nl,
+        "Transition plan for climate change mitigation (中文)"@zh ;
+    dc:identifier "E1-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Transition plan for climate change mitigation"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateTransitionPlan ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_1 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_10 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GHGEmissionIndicator ;
+    rdfs:label "GHG removal and storage"@ar,
+        "GHG removal and storage (Deutsch)"@de,
+        "GHG removal and storage"@en,
+        "GHG removal and storage (Español)"@es,
+        "GHG removal and storage"@id,
+        "GHG removal and storage (Italiano)"@it,
+        "GHG removal and storage (日本語)"@ja,
+        "GHG removal and storage (한국어)"@ko,
+        "GHG removal and storage (Nederlands)"@nl,
+        "GHG removal and storage (中文)"@zh ;
+    dc:identifier "E1-10" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "GHG removal and storage"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_GHGRemoval ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_10 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_11 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:EnergyIntensityIndicator ;
+    rdfs:label "GHG emission intensity"@ar,
+        "GHG emission intensity (Deutsch)"@de,
+        "GHG emission intensity"@en,
+        "GHG emission intensity (Español)"@es,
+        "GHG emission intensity"@id,
+        "GHG emission intensity (Italiano)"@it,
+        "GHG emission intensity (日本語)"@ja,
+        "GHG emission intensity (한국어)"@ko,
+        "GHG emission intensity (Nederlands)"@nl,
+        "GHG emission intensity (中文)"@zh ;
+    dc:identifier "E1-11" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "GHG emission intensity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_GHGIntensity ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_11 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_12 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:InternalCarbonPriceIndicator ;
+    rdfs:label "Internal carbon price"@ar,
+        "Internal carbon price (Deutsch)"@de,
+        "Internal carbon price"@en,
+        "Internal carbon price (Español)"@es,
+        "Internal carbon price"@id,
+        "Internal carbon price (Italiano)"@it,
+        "Internal carbon price (日本語)"@ja,
+        "Internal carbon price (한국어)"@ko,
+        "Internal carbon price (Nederlands)"@nl,
+        "Internal carbon price (中文)"@zh ;
+    dc:identifier "E1-12" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:USD-PER-Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Internal carbon price"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_InternalCarbonPrice ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_12 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_13 a owl:NamedIndividual,
+        av-std:ClimatePhysicalRiskIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "مادي مخاطر exposure"@ar,
+        "Physical risk exposure (Deutsch)"@de,
+        "Physical risk exposure"@en,
+        "Physical risk exposure (Español)"@es,
+        "Physical risk exposure"@id,
+        "Physical risk exposure (Italiano)"@it,
+        "Physical risk exposure (日本語)"@ja,
+        "Physical risk exposure (한국어)"@ko,
+        "Physical risk exposure (Nederlands)"@nl,
+        "Physical risk exposure (中文)"@zh ;
+    dc:identifier "E1-13" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Physical risk exposure"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_PhysicalRiskExposure ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_13 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_14 a owl:NamedIndividual,
+        av-std:ClimateTransitionRiskIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "الانتقال مخاطر and opportunity"@ar,
+        "Transition risk and opportunity (Deutsch)"@de,
+        "Transition risk and opportunity"@en,
+        "Transition risk and opportunity (Español)"@es,
+        "Transition risk and opportunity"@id,
+        "Transition risk and opportunity (Italiano)"@it,
+        "Transition risk and opportunity (日本語)"@ja,
+        "Transition risk and opportunity (한국어)"@ko,
+        "Transition risk and opportunity (Nederlands)"@nl,
+        "Transition risk and opportunity (中文)"@zh ;
+    dc:identifier "E1-14" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Transition risk and opportunity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TransitionRiskOpportunity ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_14 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_15 a owl:NamedIndividual,
+        av-std:ClimateTransitionRiskIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Potential financial effects المناخ"@ar,
+        "Potential financial effects climate (Deutsch)"@de,
+        "Potential financial effects climate"@en,
+        "Potential financial effects climate (Español)"@es,
+        "Potential financial effects climate"@id,
+        "Potential financial effects climate (Italiano)"@it,
+        "Potential financial effects climate (日本語)"@ja,
+        "Potential financial effects climate (한국어)"@ko,
+        "Potential financial effects climate (Nederlands)"@nl,
+        "Potential financial effects climate (中文)"@zh ;
+    dc:identifier "E1-15" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Potential financial effects climate"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancialEffect ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_15 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_16 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:EnergyConsumptionIndicator ;
+    rdfs:label "الطاقة efficiency targets"@ar,
+        "Energy efficiency targets (Deutsch)"@de,
+        "Energy efficiency targets"@en,
+        "Energy efficiency targets (Español)"@es,
+        "Energy efficiency targets"@id,
+        "Energy efficiency targets (Italiano)"@it,
+        "Energy efficiency targets (日本語)"@ja,
+        "Energy efficiency targets (한국어)"@ko,
+        "Energy efficiency targets (Nederlands)"@nl,
+        "Energy efficiency targets (中文)"@zh ;
+    dc:identifier "E1-16" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:MegaWH ;
+    rdfs:comment "Energy efficiency targets"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyEfficiencyTarget ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_16 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_17 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:RenewableEnergyIndicator ;
+    rdfs:label "Renewable الطاقة"@ar,
+        "Renewable energy (Deutsch)"@de,
+        "Renewable energy"@en,
+        "Renewable energy (Español)"@es,
+        "Renewable energy"@id,
+        "Renewable energy (Italiano)"@it,
+        "Renewable energy (日本語)"@ja,
+        "Renewable energy (한국어)"@ko,
+        "Renewable energy (Nederlands)"@nl,
+        "Renewable energy (中文)"@zh ;
+    dc:identifier "E1-17" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:MegaWH ;
+    rdfs:comment "Renewable energy"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_RenewableEnergy ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_17 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_2 a owl:NamedIndividual,
+        av-std:ClimateIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Policies re المناخ change mitigation and adaptation"@ar,
+        "Policies re climate change mitigation and adaptation (Deutsch)"@de,
+        "Policies re climate change mitigation and adaptation"@en,
+        "Policies re climate change mitigation and adaptation (Español)"@es,
+        "Policies re climate change mitigation and adaptation"@id,
+        "Policies re climate change mitigation and adaptation (Italiano)"@it,
+        "Policies re climate change mitigation and adaptation (日本語)"@ja,
+        "Policies re climate change mitigation and adaptation (한국어)"@ko,
+        "Policies re climate change mitigation and adaptation (Nederlands)"@nl,
+        "Policies re climate change mitigation and adaptation (中文)"@zh ;
+    dc:identifier "E1-2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies re climate change mitigation and adaptation"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimatePolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_2 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_3 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GHGReductionTargetIndicator ;
+    rdfs:label "المناخ change mitigation targets"@ar,
+        "Climate change mitigation targets (Deutsch)"@de,
+        "Climate change mitigation targets"@en,
+        "Climate change mitigation targets (Español)"@es,
+        "Climate change mitigation targets"@id,
+        "Climate change mitigation targets (Italiano)"@it,
+        "Climate change mitigation targets (日本語)"@ja,
+        "Climate change mitigation targets (한국어)"@ko,
+        "Climate change mitigation targets (Nederlands)"@nl,
+        "Climate change mitigation targets (中文)"@zh ;
+    dc:identifier "E1-3" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Climate change mitigation targets"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_3 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_4 a owl:NamedIndividual,
+        av-std:ClimateIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Adaptation and resilience plan"@ar,
+        "Adaptation and resilience plan (Deutsch)"@de,
+        "Adaptation and resilience plan"@en,
+        "Adaptation and resilience plan (Español)"@es,
+        "Adaptation and resilience plan"@id,
+        "Adaptation and resilience plan (Italiano)"@it,
+        "Adaptation and resilience plan (日本語)"@ja,
+        "Adaptation and resilience plan (한국어)"@ko,
+        "Adaptation and resilience plan (Nederlands)"@nl,
+        "Adaptation and resilience plan (中文)"@zh ;
+    dc:identifier "E1-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Adaptation and resilience plan"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_AdaptationPlan ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_4 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_5 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:EnergyConsumptionIndicator ;
+    rdfs:label "الطاقة consumption and mix"@ar,
+        "Energy consumption and mix (Deutsch)"@de,
+        "Energy consumption and mix"@en,
+        "Energy consumption and mix (Español)"@es,
+        "Energy consumption and mix"@id,
+        "Energy consumption and mix (Italiano)"@it,
+        "Energy consumption and mix (日本語)"@ja,
+        "Energy consumption and mix (한국어)"@ko,
+        "Energy consumption and mix (Nederlands)"@nl,
+        "Energy consumption and mix (中文)"@zh ;
+    dc:identifier "E1-5" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:MegaWH ;
+    rdfs:comment "Energy consumption and mix must preserve ESRS reporting unit in MWh for downstream conversion and reporting."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyTotal ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_5 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_6 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GHGEmissionIndicator,
+        av-std:Scope1Indicator ;
+    rdfs:label "Gross Scope 1 GHG emissions"@ar,
+        "Gross Scope 1 GHG emissions (Deutsch)"@de,
+        "Gross Scope 1 GHG emissions"@en,
+        "Gross Scope 1 GHG emissions (Español)"@es,
+        "Gross Scope 1 GHG emissions"@id,
+        "Gross Scope 1 GHG emissions (Italiano)"@it,
+        "Gross Scope 1 GHG emissions (日本語)"@ja,
+        "Gross Scope 1 GHG emissions (한국어)"@ko,
+        "Gross Scope 1 GHG emissions (Nederlands)"@nl,
+        "Gross Scope 1 GHG emissions (中文)"@zh ;
+    dc:identifier "E1-6" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Gross Scope 1 GHG emissions synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for gross scope 1 ghg emissions in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope1_Total ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_6 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_7 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GHGEmissionIndicator,
+        av-std:Scope2LocationBasedIndicator ;
+    rdfs:label "Gross Scope 2 GHG emissions market and location based"@ar,
+        "Gross Scope 2 GHG emissions market and location based (Deutsch)"@de,
+        "Gross Scope 2 GHG emissions market and location based"@en,
+        "Gross Scope 2 GHG emissions market and location based (Español)"@es,
+        "Gross Scope 2 GHG emissions market and location based"@id,
+        "Gross Scope 2 GHG emissions market and location based (Italiano)"@it,
+        "Gross Scope 2 GHG emissions market and location based (日本語)"@ja,
+        "Gross Scope 2 GHG emissions market and location based (한국어)"@ko,
+        "Gross Scope 2 GHG emissions market and location based (Nederlands)"@nl,
+        "Gross Scope 2 GHG emissions market and location based (中文)"@zh ;
+    dc:identifier "E1-7" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Gross Scope 2 GHG emissions synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for gross scope 2 ghg emissions in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope2_LocationBased ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_7 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_8 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:Scope3Indicator ;
+    rdfs:label "Significant Scope 3 GHG emissions"@ar,
+        "Significant Scope 3 GHG emissions (Deutsch)"@de,
+        "Significant Scope 3 GHG emissions"@en,
+        "Significant Scope 3 GHG emissions (Español)"@es,
+        "Significant Scope 3 GHG emissions"@id,
+        "Significant Scope 3 GHG emissions (Italiano)"@it,
+        "Significant Scope 3 GHG emissions (日本語)"@ja,
+        "Significant Scope 3 GHG emissions (한국어)"@ko,
+        "Significant Scope 3 GHG emissions (Nederlands)"@nl,
+        "Significant Scope 3 GHG emissions (中文)"@zh ;
+    dc:identifier "E1-8" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Significant Scope 3 GHG emissions"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope3_Total ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_8 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E1_9 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GHGEmissionIndicator ;
+    rdfs:label "Total GHG emissions"@ar,
+        "Total GHG emissions (Deutsch)"@de,
+        "Total GHG emissions"@en,
+        "Total GHG emissions (Español)"@es,
+        "Total GHG emissions"@id,
+        "Total GHG emissions (Italiano)"@it,
+        "Total GHG emissions (日本語)"@ja,
+        "Total GHG emissions (한국어)"@ko,
+        "Total GHG emissions (Nederlands)"@nl,
+        "Total GHG emissions (中文)"@zh ;
+    dc:identifier "E1-9" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Total GHG emissions synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for total ghg emissions in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TotalGHG ;
+    av-std:inDisclosureRequirement esrs:REQ_E1_9 ;
+    av-std:inESRSStandard esrs:E1_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+esrs:E2_1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:PollutionIndicator ;
+    rdfs:label "Pollution policies"@ar,
+        "Pollution policies (Deutsch)"@de,
+        "Pollution policies"@en,
+        "Pollution policies (Español)"@es,
+        "Pollution policies"@id,
+        "Pollution policies (Italiano)"@it,
+        "Pollution policies (日本語)"@ja,
+        "Pollution policies (한국어)"@ko,
+        "Pollution policies (Nederlands)"@nl,
+        "Pollution policies (中文)"@zh ;
+    dc:identifier "E2-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Pollution policies"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_PollutionPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_1 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E2_2 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:PollutionIndicator ;
+    rdfs:label "Pollution-related targets"@ar,
+        "Pollution-related targets (Deutsch)"@de,
+        "Pollution-related targets"@en,
+        "Pollution-related targets (Español)"@es,
+        "Pollution-related targets"@id,
+        "Pollution-related targets (Italiano)"@it,
+        "Pollution-related targets (日本語)"@ja,
+        "Pollution-related targets (한국어)"@ko,
+        "Pollution-related targets (Nederlands)"@nl,
+        "Pollution-related targets (中文)"@zh ;
+    dc:identifier "E2-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Pollution-related targets"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_PollutionTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_2 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E2_3 a owl:NamedIndividual,
+        av-std:AirPollutantIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Pollution of air water soil"@ar,
+        "Pollution of air water soil (Deutsch)"@de,
+        "Pollution of air water soil"@en,
+        "Pollution of air water soil (Español)"@es,
+        "Pollution of air water soil"@id,
+        "Pollution of air water soil (Italiano)"@it,
+        "Pollution of air water soil (日本語)"@ja,
+        "Pollution of air water soil (한국어)"@ko,
+        "Pollution of air water soil (Nederlands)"@nl,
+        "Pollution of air water soil (中文)"@zh ;
+    dc:identifier "E2-3" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    rdfs:comment "Pollution of air water soil"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_PollutionLoad ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_3 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E2_4 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:SubstancesOfConcernIndicator ;
+    rdfs:label "Substances of concern"@ar,
+        "Substances of concern (Deutsch)"@de,
+        "Substances of concern"@en,
+        "Substances of concern (Español)"@es,
+        "Substances of concern"@id,
+        "Substances of concern (Italiano)"@it,
+        "Substances of concern (日本語)"@ja,
+        "Substances of concern (한국어)"@ko,
+        "Substances of concern (Nederlands)"@nl,
+        "Substances of concern (中文)"@zh ;
+    dc:identifier "E2-4" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    rdfs:comment "Substances of concern"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SubstancesConcern ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_4 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E2_5 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:SubstancesOfConcernIndicator ;
+    rdfs:label "Substances of very high concern"@ar,
+        "Substances of very high concern (Deutsch)"@de,
+        "Substances of very high concern"@en,
+        "Substances of very high concern (Español)"@es,
+        "Substances of very high concern"@id,
+        "Substances of very high concern (Italiano)"@it,
+        "Substances of very high concern (日本語)"@ja,
+        "Substances of very high concern (한국어)"@ko,
+        "Substances of very high concern (Nederlands)"@nl,
+        "Substances of very high concern (中文)"@zh ;
+    dc:identifier "E2-5" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    rdfs:comment "Substances of very high concern"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SVHC ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_5 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E2_6 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:PollutionIndicator ;
+    rdfs:label "Potential financial effects from pollution"@ar,
+        "Potential financial effects from pollution (Deutsch)"@de,
+        "Potential financial effects from pollution"@en,
+        "Potential financial effects from pollution (Español)"@es,
+        "Potential financial effects from pollution"@id,
+        "Potential financial effects from pollution (Italiano)"@it,
+        "Potential financial effects from pollution (日本語)"@ja,
+        "Potential financial effects from pollution (한국어)"@ko,
+        "Potential financial effects from pollution (Nederlands)"@nl,
+        "Potential financial effects from pollution (中文)"@zh ;
+    dc:identifier "E2-6" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Potential financial effects from pollution"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancialEffect ;
+    av-std:inDisclosureRequirement esrs:REQ_E2_6 ;
+    av-std:inESRSStandard esrs:E2_Standard ;
+    av-std:measuresCoreTopic av-core:Pollution .
+
+esrs:E3_1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WaterIndicator ;
+    rdfs:label "Water and marine resources policies"@ar,
+        "Water and marine resources policies (Deutsch)"@de,
+        "Water and marine resources policies"@en,
+        "Water and marine resources policies (Español)"@es,
+        "Water and marine resources policies"@id,
+        "Water and marine resources policies (Italiano)"@it,
+        "Water and marine resources policies (日本語)"@ja,
+        "Water and marine resources policies (한국어)"@ko,
+        "Water and marine resources policies (Nederlands)"@nl,
+        "Water and marine resources policies (中文)"@zh ;
+    dc:identifier "E3-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Water and marine resources policies"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_E3_1 ;
+    av-std:inESRSStandard esrs:E3_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+esrs:E3_2 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WaterIndicator ;
+    rdfs:label "Water and marine resources targets"@ar,
+        "Water and marine resources targets (Deutsch)"@de,
+        "Water and marine resources targets"@en,
+        "Water and marine resources targets (Español)"@es,
+        "Water and marine resources targets"@id,
+        "Water and marine resources targets (Italiano)"@it,
+        "Water and marine resources targets (日本語)"@ja,
+        "Water and marine resources targets (한국어)"@ko,
+        "Water and marine resources targets (Nederlands)"@nl,
+        "Water and marine resources targets (中文)"@zh ;
+    dc:identifier "E3-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Water and marine resources targets"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_E3_2 ;
+    av-std:inESRSStandard esrs:E3_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+esrs:E3_3 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WaterConsumptionIndicator ;
+    rdfs:label "Water consumption withdrawal discharge and consumption"@ar,
+        "Water consumption withdrawal discharge and consumption (Deutsch)"@de,
+        "Water consumption withdrawal discharge and consumption"@en,
+        "Water consumption withdrawal discharge and consumption (Español)"@es,
+        "Water consumption withdrawal discharge and consumption"@id,
+        "Water consumption withdrawal discharge and consumption (Italiano)"@it,
+        "Water consumption withdrawal discharge and consumption (日本語)"@ja,
+        "Water consumption withdrawal discharge and consumption (한국어)"@ko,
+        "Water consumption withdrawal discharge and consumption (Nederlands)"@nl,
+        "Water consumption withdrawal discharge and consumption (中文)"@zh ;
+    dc:identifier "E3-3" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Total water consumption synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for total water consumption in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterWithdrawalTotal ;
+    av-std:inDisclosureRequirement esrs:REQ_E3_3 ;
+    av-std:inESRSStandard esrs:E3_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+esrs:E3_4 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WaterConsumptionIndicator ;
+    rdfs:label "Water intensity"@ar,
+        "Water intensity (Deutsch)"@de,
+        "Water intensity"@en,
+        "Water intensity (Español)"@es,
+        "Water intensity"@id,
+        "Water intensity (Italiano)"@it,
+        "Water intensity (日本語)"@ja,
+        "Water intensity (한국어)"@ko,
+        "Water intensity (Nederlands)"@nl,
+        "Water intensity (中文)"@zh ;
+    dc:identifier "E3-4" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water intensity"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterIntensity ;
+    av-std:inDisclosureRequirement esrs:REQ_E3_4 ;
+    av-std:inESRSStandard esrs:E3_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+esrs:E3_5 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WaterIndicator ;
+    rdfs:label "Potential financial effects from water"@ar,
+        "Potential financial effects from water (Deutsch)"@de,
+        "Potential financial effects from water"@en,
+        "Potential financial effects from water (Español)"@es,
+        "Potential financial effects from water"@id,
+        "Potential financial effects from water (Italiano)"@it,
+        "Potential financial effects from water (日本語)"@ja,
+        "Potential financial effects from water (한국어)"@ko,
+        "Potential financial effects from water (Nederlands)"@nl,
+        "Potential financial effects from water (中文)"@zh ;
+    dc:identifier "E3-5" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Potential financial effects from water"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancialEffect ;
+    av-std:inDisclosureRequirement esrs:REQ_E3_5 ;
+    av-std:inESRSStandard esrs:E3_Standard ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+esrs:E4_1 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "الانتقال plan for biodiversity"@ar,
+        "Transition plan for biodiversity (Deutsch)"@de,
+        "Transition plan for biodiversity"@en,
+        "Transition plan for biodiversity (Español)"@es,
+        "Transition plan for biodiversity"@id,
+        "Transition plan for biodiversity (Italiano)"@it,
+        "Transition plan for biodiversity (日本語)"@ja,
+        "Transition plan for biodiversity (한국어)"@ko,
+        "Transition plan for biodiversity (Nederlands)"@nl,
+        "Transition plan for biodiversity (中文)"@zh ;
+    dc:identifier "E4-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Transition plan for biodiversity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BiodiversityTransitionPlan ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_1 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E4_2 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Policies related to biodiversity"@ar,
+        "Policies related to biodiversity (Deutsch)"@de,
+        "Policies related to biodiversity"@en,
+        "Policies related to biodiversity (Español)"@es,
+        "Policies related to biodiversity"@id,
+        "Policies related to biodiversity (Italiano)"@it,
+        "Policies related to biodiversity (日本語)"@ja,
+        "Policies related to biodiversity (한국어)"@ko,
+        "Policies related to biodiversity (Nederlands)"@nl,
+        "Policies related to biodiversity (中文)"@zh ;
+    dc:identifier "E4-2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies related to biodiversity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BiodiversityPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_2 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E4_3 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Biodiversity and ecosystem targets"@ar,
+        "Biodiversity and ecosystem targets (Deutsch)"@de,
+        "Biodiversity and ecosystem targets"@en,
+        "Biodiversity and ecosystem targets (Español)"@es,
+        "Biodiversity and ecosystem targets"@id,
+        "Biodiversity and ecosystem targets (Italiano)"@it,
+        "Biodiversity and ecosystem targets (日本語)"@ja,
+        "Biodiversity and ecosystem targets (한국어)"@ko,
+        "Biodiversity and ecosystem targets (Nederlands)"@nl,
+        "Biodiversity and ecosystem targets (中文)"@zh ;
+    dc:identifier "E4-3" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Biodiversity and ecosystem targets"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_BiodiversityTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_3 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E4_4 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Impact drivers on biodiversity"@ar,
+        "Impact drivers on biodiversity (Deutsch)"@de,
+        "Impact drivers on biodiversity"@en,
+        "Impact drivers on biodiversity (Español)"@es,
+        "Impact drivers on biodiversity"@id,
+        "Impact drivers on biodiversity (Italiano)"@it,
+        "Impact drivers on biodiversity (日本語)"@ja,
+        "Impact drivers on biodiversity (한국어)"@ko,
+        "Impact drivers on biodiversity (Nederlands)"@nl,
+        "Impact drivers on biodiversity (中文)"@zh ;
+    dc:identifier "E4-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Impact drivers on biodiversity"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BiodiversityImpact ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_4 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E4_5 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "State and trend of species and habitats"@ar,
+        "State and trend of species and habitats (Deutsch)"@de,
+        "State and trend of species and habitats"@en,
+        "State and trend of species and habitats (Español)"@es,
+        "State and trend of species and habitats"@id,
+        "State and trend of species and habitats (Italiano)"@it,
+        "State and trend of species and habitats (日本語)"@ja,
+        "State and trend of species and habitats (한국어)"@ko,
+        "State and trend of species and habitats (Nederlands)"@nl,
+        "State and trend of species and habitats (中文)"@zh ;
+    dc:identifier "E4-5" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "State and trend of species and habitats"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SpeciesHabitatTrend ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_5 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E4_6 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Financial effects from biodiversity"@ar,
+        "Financial effects from biodiversity (Deutsch)"@de,
+        "Financial effects from biodiversity"@en,
+        "Financial effects from biodiversity (Español)"@es,
+        "Financial effects from biodiversity"@id,
+        "Financial effects from biodiversity (Italiano)"@it,
+        "Financial effects from biodiversity (日本語)"@ja,
+        "Financial effects from biodiversity (한국어)"@ko,
+        "Financial effects from biodiversity (Nederlands)"@nl,
+        "Financial effects from biodiversity (中文)"@zh ;
+    dc:identifier "E4-6" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Financial effects from biodiversity"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancialEffect ;
+    av-std:inDisclosureRequirement esrs:REQ_E4_6 ;
+    av-std:inESRSStandard esrs:E4_Standard ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+esrs:E5_1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ResourceIndicator ;
+    rdfs:label "Circular economy policies"@ar,
+        "Circular economy policies (Deutsch)"@de,
+        "Circular economy policies"@en,
+        "Circular economy policies (Español)"@es,
+        "Circular economy policies"@id,
+        "Circular economy policies (Italiano)"@it,
+        "Circular economy policies (日本語)"@ja,
+        "Circular economy policies (한국어)"@ko,
+        "Circular economy policies (Nederlands)"@nl,
+        "Circular economy policies (中文)"@zh ;
+    dc:identifier "E5-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Circular economy policies"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CircularPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_1 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:E5_2 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ResourceIndicator ;
+    rdfs:label "Circular economy targets"@ar,
+        "Circular economy targets (Deutsch)"@de,
+        "Circular economy targets"@en,
+        "Circular economy targets (Español)"@es,
+        "Circular economy targets"@id,
+        "Circular economy targets (Italiano)"@it,
+        "Circular economy targets (日本語)"@ja,
+        "Circular economy targets (한국어)"@ko,
+        "Circular economy targets (Nederlands)"@nl,
+        "Circular economy targets (中文)"@zh ;
+    dc:identifier "E5-2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Circular economy targets"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CircularTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_2 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:E5_3 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:MaterialConsumptionIndicator ;
+    rdfs:label "Resource inflows"@ar,
+        "Resource inflows (Deutsch)"@de,
+        "Resource inflows"@en,
+        "Resource inflows (Español)"@es,
+        "Resource inflows"@id,
+        "Resource inflows (Italiano)"@it,
+        "Resource inflows (日本語)"@ja,
+        "Resource inflows (한국어)"@ko,
+        "Resource inflows (Nederlands)"@nl,
+        "Resource inflows (中文)"@zh ;
+    dc:identifier "E5-3" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Resource inflows"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ResourceInflows ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_3 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:E5_4 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WasteGenerationIndicator ;
+    rdfs:label "Resource outflows waste"@ar,
+        "Resource outflows waste (Deutsch)"@de,
+        "Resource outflows waste"@en,
+        "Resource outflows waste (Español)"@es,
+        "Resource outflows waste"@id,
+        "Resource outflows waste (Italiano)"@it,
+        "Resource outflows waste (日本語)"@ja,
+        "Resource outflows waste (한국어)"@ko,
+        "Resource outflows waste (Nederlands)"@nl,
+        "Resource outflows waste (中文)"@zh ;
+    dc:identifier "E5-4" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Total waste outflows synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for total waste outflows in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WasteByDisposalMethod ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_4 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:E5_5 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:HazardousWasteIndicator ;
+    rdfs:label "Hazardous waste"@ar,
+        "Hazardous waste (Deutsch)"@de,
+        "Hazardous waste"@en,
+        "Hazardous waste (Español)"@es,
+        "Hazardous waste"@id,
+        "Hazardous waste (Italiano)"@it,
+        "Hazardous waste (日本語)"@ja,
+        "Hazardous waste (한국어)"@ko,
+        "Hazardous waste (Nederlands)"@nl,
+        "Hazardous waste (中文)"@zh ;
+    dc:identifier "E5-5" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Hazardous waste"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_HazardousWaste ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_5 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:E5_6 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ResourceIndicator ;
+    rdfs:label "Financial effects from resource use"@ar,
+        "Financial effects from resource use (Deutsch)"@de,
+        "Financial effects from resource use"@en,
+        "Financial effects from resource use (Español)"@es,
+        "Financial effects from resource use"@id,
+        "Financial effects from resource use (Italiano)"@it,
+        "Financial effects from resource use (日本語)"@ja,
+        "Financial effects from resource use (한국어)"@ko,
+        "Financial effects from resource use (Nederlands)"@nl,
+        "Financial effects from resource use (中文)"@zh ;
+    dc:identifier "E5-6" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Financial effects from resource use"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancialEffect ;
+    av-std:inDisclosureRequirement esrs:REQ_E5_6 ;
+    av-std:inESRSStandard esrs:E5_Standard ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+esrs:ESRS2_DC a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Disclosure conventions"@ar,
+        "Disclosure conventions (Deutsch)"@de,
+        "Disclosure conventions"@en,
+        "Disclosure conventions (Español)"@es,
+        "Disclosure conventions"@id,
+        "Disclosure conventions (Italiano)"@it,
+        "Disclosure conventions (日本語)"@ja,
+        "Disclosure conventions (한국어)"@ko,
+        "Disclosure conventions (Nederlands)"@nl,
+        "Disclosure conventions (中文)"@zh ;
+    dc:identifier "ESRS2-DC" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Disclosure conventions"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_DisclosureConvention ;
+    av-std:inDisclosureRequirement esrs:REQ_ESRS2_DC ;
+    av-std:inESRSStandard esrs:ESRS2_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:ESRS2_GOV1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Governance bodies — ESG oversight"@ar,
+        "Governance bodies — ESG oversight (Deutsch)"@de,
+        "Governance bodies — ESG oversight"@en,
+        "Governance bodies — ESG oversight (Español)"@es,
+        "Governance bodies — ESG oversight"@id,
+        "Governance bodies — ESG oversight (Italiano)"@it,
+        "Governance bodies — ESG oversight (日本語)"@ja,
+        "Governance bodies — ESG oversight (한국어)"@ko,
+        "Governance bodies — ESG oversight (Nederlands)"@nl,
+        "Governance bodies — ESG oversight (中文)"@zh ;
+    dc:identifier "ESRS2-GOV1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Governance bodies — ESG oversight"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ESG_Governance ;
+    av-std:inDisclosureRequirement esrs:REQ_ESRS2_GOV1 ;
+    av-std:inESRSStandard esrs:ESRS2_Standard ;
+    av-std:measuresCoreTopic av-core:ClimateGovernance .
+
+esrs:ESRS2_IRO1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Material IRO identification process"@ar,
+        "Material IRO identification process (Deutsch)"@de,
+        "Material IRO identification process"@en,
+        "Material IRO identification process (Español)"@es,
+        "Material IRO identification process"@id,
+        "Material IRO identification process (Italiano)"@it,
+        "Material IRO identification process (日本語)"@ja,
+        "Material IRO identification process (한국어)"@ko,
+        "Material IRO identification process (Nederlands)"@nl,
+        "Material IRO identification process (中文)"@zh ;
+    dc:identifier "ESRS2-IRO1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Material IRO identification process"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_MaterialityProcess ;
+    av-std:inDisclosureRequirement esrs:REQ_ESRS2_IRO1 ;
+    av-std:inESRSStandard esrs:ESRS2_Standard ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+esrs:ESRS2_SBM1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "Strategy and business model"@ar,
+        "Strategy and business model (Deutsch)"@de,
+        "Strategy and business model"@en,
+        "Strategy and business model (Español)"@es,
+        "Strategy and business model"@id,
+        "Strategy and business model (Italiano)"@it,
+        "Strategy and business model (日本語)"@ja,
+        "Strategy and business model (한국어)"@ko,
+        "Strategy and business model (Nederlands)"@nl,
+        "Strategy and business model (中文)"@zh ;
+    dc:identifier "ESRS2-SBM1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Strategy and business model"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BusinessModelStrategy ;
+    av-std:inDisclosureRequirement esrs:REQ_ESRS2_SBM1 ;
+    av-std:inESRSStandard esrs:ESRS2_Standard ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+esrs:G1_1 a owl:NamedIndividual,
+        av-std:AntiCorruptionIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Business conduct policies anti-corruption"@ar,
+        "Business conduct policies anti-corruption (Deutsch)"@de,
+        "Business conduct policies anti-corruption"@en,
+        "Business conduct policies anti-corruption (Español)"@es,
+        "Business conduct policies anti-corruption"@id,
+        "Business conduct policies anti-corruption (Italiano)"@it,
+        "Business conduct policies anti-corruption (日本語)"@ja,
+        "Business conduct policies anti-corruption (한국어)"@ko,
+        "Business conduct policies anti-corruption (Nederlands)"@nl,
+        "Business conduct policies anti-corruption (中文)"@zh ;
+    dc:identifier "G1-1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Business conduct policy synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for business conduct policy in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BusinessConductPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_1 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:G1_2 a owl:NamedIndividual,
+        av-std:BoardGovernanceIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Management of business conduct"@ar,
+        "Management of business conduct (Deutsch)"@de,
+        "Management of business conduct"@en,
+        "Management of business conduct (Español)"@es,
+        "Management of business conduct"@id,
+        "Management of business conduct (Italiano)"@it,
+        "Management of business conduct (日本語)"@ja,
+        "Management of business conduct (한국어)"@ko,
+        "Management of business conduct (Nederlands)"@nl,
+        "Management of business conduct (中文)"@zh ;
+    dc:identifier "G1-2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Management of business conduct"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BusinessConductManagement ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_2 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:G1_3 a owl:NamedIndividual,
+        av-std:CorruptionIncidentIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Confirmed incidents of corruption"@ar,
+        "Confirmed incidents of corruption (Deutsch)"@de,
+        "Confirmed incidents of corruption"@en,
+        "Confirmed incidents of corruption (Español)"@es,
+        "Confirmed incidents of corruption"@id,
+        "Confirmed incidents of corruption (Italiano)"@it,
+        "Confirmed incidents of corruption (日本語)"@ja,
+        "Confirmed incidents of corruption (한국어)"@ko,
+        "Confirmed incidents of corruption (Nederlands)"@nl,
+        "Confirmed incidents of corruption (中文)"@zh ;
+    dc:identifier "G1-3" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Corruption and bribery incidents synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for corruption and bribery incidents in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CorruptionIncidents ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_3 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:AntiCorruption .
+
+esrs:G1_4 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:LobbyingIndicator ;
+    rdfs:label "Fines and political contributions"@ar,
+        "Fines and political contributions (Deutsch)"@de,
+        "Fines and political contributions"@en,
+        "Fines and political contributions (Español)"@es,
+        "Fines and political contributions"@id,
+        "Fines and political contributions (Italiano)"@it,
+        "Fines and political contributions (日本語)"@ja,
+        "Fines and political contributions (한국어)"@ko,
+        "Fines and political contributions (Nederlands)"@nl,
+        "Fines and political contributions (中文)"@zh ;
+    dc:identifier "G1-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "Fines and political contributions"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinesPoliticalContribution ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_4 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:G1_5 a owl:NamedIndividual,
+        av-std:BusinessConductIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Animal welfare"@ar,
+        "Animal welfare (Deutsch)"@de,
+        "Animal welfare"@en,
+        "Animal welfare (Español)"@es,
+        "Animal welfare"@id,
+        "Animal welfare (Italiano)"@it,
+        "Animal welfare (日本語)"@ja,
+        "Animal welfare (한국어)"@ko,
+        "Animal welfare (Nederlands)"@nl,
+        "Animal welfare (中文)"@zh ;
+    dc:identifier "G1-5" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Animal welfare"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_AnimalWelfare ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_5 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:G1_6 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:TaxTransparencyIndicator ;
+    rdfs:label "Payment practices"@ar,
+        "Payment practices (Deutsch)"@de,
+        "Payment practices"@en,
+        "Payment practices (Español)"@es,
+        "Payment practices"@id,
+        "Payment practices (Italiano)"@it,
+        "Payment practices (日本語)"@ja,
+        "Payment practices (한국어)"@ko,
+        "Payment practices (Nederlands)"@nl,
+        "Payment practices (中文)"@zh ;
+    dc:identifier "G1-6" ;
+    qudt:hasQuantityKind qkind:Time ;
+    qudt:hasUnit unit:DAY ;
+    rdfs:comment "Payment practices"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_PaymentPractices ;
+    av-std:inDisclosureRequirement esrs:REQ_G1_6 ;
+    av-std:inESRSStandard esrs:G1_Standard ;
+    av-std:measuresCoreTopic av-core:BusinessConduct .
+
+esrs:S1_1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WorkforceIndicator ;
+    rdfs:label "Policies for own workforce"@ar,
+        "Policies for own workforce (Deutsch)"@de,
+        "Policies for own workforce"@en,
+        "Policies for own workforce (Español)"@es,
+        "Policies for own workforce"@id,
+        "Policies for own workforce (Italiano)"@it,
+        "Policies for own workforce (日本語)"@ja,
+        "Policies for own workforce (한국어)"@ko,
+        "Policies for own workforce (Nederlands)"@nl,
+        "Policies for own workforce (中文)"@zh ;
+    dc:identifier "S1-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies for own workforce"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_WorkforcePolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_1 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+esrs:S1_12 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:SocialProtectionIndicator ;
+    rdfs:label "Social protection coverage"@ar,
+        "Social protection coverage (Deutsch)"@de,
+        "Social protection coverage"@en,
+        "Social protection coverage (Español)"@es,
+        "Social protection coverage"@id,
+        "Social protection coverage (Italiano)"@it,
+        "Social protection coverage (日本語)"@ja,
+        "Social protection coverage (한국어)"@ko,
+        "Social protection coverage (Nederlands)"@nl,
+        "Social protection coverage (中文)"@zh ;
+    dc:identifier "S1-12" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Social protection coverage"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SocialProtectionCoverage ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_12 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+esrs:S1_13 a owl:NamedIndividual,
+        av-std:DiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Employees with disabilities"@ar,
+        "Employees with disabilities (Deutsch)"@de,
+        "Employees with disabilities"@en,
+        "Employees with disabilities (Español)"@es,
+        "Employees with disabilities"@id,
+        "Employees with disabilities (Italiano)"@it,
+        "Employees with disabilities (日本語)"@ja,
+        "Employees with disabilities (한국어)"@ko,
+        "Employees with disabilities (Nederlands)"@nl,
+        "Employees with disabilities (中文)"@zh ;
+    dc:identifier "S1-13" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Employees with disabilities"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_DisabilityCoverage ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_13 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+esrs:S1_14 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:InjuryRateIndicator,
+        av-std:WorkforceIndicator ;
+    rdfs:label "Health and safety coverage"@ar,
+        "Health and safety coverage (Deutsch)"@de,
+        "Health and safety coverage"@en,
+        "Health and safety coverage (Español)"@es,
+        "Health and safety coverage"@id,
+        "Health and safety coverage (Italiano)"@it,
+        "Health and safety coverage (日本語)"@ja,
+        "Health and safety coverage (한국어)"@ko,
+        "Health and safety coverage (Nederlands)"@nl,
+        "Health and safety coverage (中文)"@zh ;
+    dc:identifier "S1-14" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Health and safety management coverage synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for health and safety management coverage in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_HealthSafetyCoverage ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_14 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+esrs:S1_15 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:InjuryRateIndicator ;
+    rdfs:label "Work-related injuries and ill health"@ar,
+        "Work-related injuries and ill health (Deutsch)"@de,
+        "Work-related injuries and ill health"@en,
+        "Work-related injuries and ill health (Español)"@es,
+        "Work-related injuries and ill health"@id,
+        "Work-related injuries and ill health (Italiano)"@it,
+        "Work-related injuries and ill health (日本語)"@ja,
+        "Work-related injuries and ill health (한국어)"@ko,
+        "Work-related injuries and ill health (Nederlands)"@nl,
+        "Work-related injuries and ill health (中文)"@zh ;
+    dc:identifier "S1-15" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Work-related injury metrics synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for work-related injury metrics in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TRIR ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_15 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+esrs:S1_16 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:WorkforceIndicator ;
+    rdfs:label "Work-life balance indicators"@ar,
+        "Work-life balance indicators (Deutsch)"@de,
+        "Work-life balance indicators"@en,
+        "Work-life balance indicators (Español)"@es,
+        "Work-life balance indicators"@id,
+        "Work-life balance indicators (Italiano)"@it,
+        "Work-life balance indicators (日本語)"@ja,
+        "Work-life balance indicators (한국어)"@ko,
+        "Work-life balance indicators (Nederlands)"@nl,
+        "Work-life balance indicators (中文)"@zh ;
+    dc:identifier "S1-16" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Work-life balance indicators"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_WorkLifeBalance ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_16 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+esrs:S1_17 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:GenderPayGapIndicator ;
+    rdfs:label "Remuneration metrics gender pay gap"@ar,
+        "Remuneration metrics gender pay gap (Deutsch)"@de,
+        "Remuneration metrics gender pay gap"@en,
+        "Remuneration metrics gender pay gap (Español)"@es,
+        "Remuneration metrics gender pay gap"@id,
+        "Remuneration metrics gender pay gap (Italiano)"@it,
+        "Remuneration metrics gender pay gap (日本語)"@ja,
+        "Remuneration metrics gender pay gap (한국어)"@ko,
+        "Remuneration metrics gender pay gap (Nederlands)"@nl,
+        "Remuneration metrics gender pay gap (中文)"@zh ;
+    dc:identifier "S1-17" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Gender pay gap synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for gender pay gap in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_GenderPayGap ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_17 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+esrs:S1_6 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:EmployeeHeadcountIndicator,
+        av-std:WorkforceIndicator ;
+    rdfs:label "Characteristics of workforce"@ar,
+        "Characteristics of workforce (Deutsch)"@de,
+        "Characteristics of workforce"@en,
+        "Characteristics of workforce (Español)"@es,
+        "Characteristics of workforce"@id,
+        "Characteristics of workforce (Italiano)"@it,
+        "Characteristics of workforce (日本語)"@ja,
+        "Characteristics of workforce (한국어)"@ko,
+        "Characteristics of workforce (Nederlands)"@nl,
+        "Characteristics of workforce (中文)"@zh ;
+    dc:identifier "S1-6" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Characteristics of undertaking employees synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for characteristics of undertaking employees in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_EmployeeCountByGender ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_6 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+esrs:S1_7 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:EmployeeHeadcountIndicator ;
+    rdfs:label "Characteristics of non-employee workers"@ar,
+        "Characteristics of non-employee workers (Deutsch)"@de,
+        "Characteristics of non-employee workers"@en,
+        "Characteristics of non-employee workers (Español)"@es,
+        "Characteristics of non-employee workers"@id,
+        "Characteristics of non-employee workers (Italiano)"@it,
+        "Characteristics of non-employee workers (日本語)"@ja,
+        "Characteristics of non-employee workers (한국어)"@ko,
+        "Characteristics of non-employee workers (Nederlands)"@nl,
+        "Characteristics of non-employee workers (中文)"@zh ;
+    dc:identifier "S1-7" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Characteristics of non-employee workers"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NonEmployeeWorkers ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_7 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+esrs:S1_9 a owl:NamedIndividual,
+        av-std:DiversityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Diversity metrics"@ar,
+        "Diversity metrics (Deutsch)"@de,
+        "Diversity metrics"@en,
+        "Diversity metrics (Español)"@es,
+        "Diversity metrics"@id,
+        "Diversity metrics (Italiano)"@it,
+        "Diversity metrics (日本語)"@ja,
+        "Diversity metrics (한국어)"@ko,
+        "Diversity metrics (Nederlands)"@nl,
+        "Diversity metrics (中文)"@zh ;
+    dc:identifier "S1-9" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Diversity metrics synchronized with Batch 5 mandatory ESRS overlay and Batch 6 demo reporting flows."@en ;
+    skos:definition "Canonical ESRS mandatory reference indicator for diversity metrics in the AV ESG platform."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_DiversityMetrics ;
+    av-std:inDisclosureRequirement esrs:REQ_S1_9 ;
+    av-std:inESRSStandard esrs:S1_Standard ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+esrs:S2_1 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ValueChainWorkerIndicator ;
+    rdfs:label "Policies for قيمة chain workers"@ar,
+        "Policies for value chain workers (Deutsch)"@de,
+        "Policies for value chain workers"@en,
+        "Policies for value chain workers (Español)"@es,
+        "Policies for value chain workers"@id,
+        "Policies for value chain workers (Italiano)"@it,
+        "Policies for value chain workers (日本語)"@ja,
+        "Policies for value chain workers (한국어)"@ko,
+        "Policies for value chain workers (Nederlands)"@nl,
+        "Policies for value chain workers (中文)"@zh ;
+    dc:identifier "S2-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies for value chain workers"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ValueChainWorkerPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_S2_1 ;
+    av-std:inESRSStandard esrs:S2_Standard ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+esrs:S2_4 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ValueChainWorkerIndicator ;
+    rdfs:label "Taking action on material impacts"@ar,
+        "Taking action on material impacts (Deutsch)"@de,
+        "Taking action on material impacts"@en,
+        "Taking action on material impacts (Español)"@es,
+        "Taking action on material impacts"@id,
+        "Taking action on material impacts (Italiano)"@it,
+        "Taking action on material impacts (日本語)"@ja,
+        "Taking action on material impacts (한국어)"@ko,
+        "Taking action on material impacts (Nederlands)"@nl,
+        "Taking action on material impacts (中文)"@zh ;
+    dc:identifier "S2-4" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Taking action on material impacts"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ValueChainAction ;
+    av-std:inDisclosureRequirement esrs:REQ_S2_4 ;
+    av-std:inESRSStandard esrs:S2_Standard ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+esrs:S2_5 a owl:NamedIndividual,
+        av-std:ESRSIndicator,
+        av-std:ValueChainWorkerIndicator ;
+    rdfs:label "Targets related to قيمة chain workers"@ar,
+        "Targets related to value chain workers (Deutsch)"@de,
+        "Targets related to value chain workers"@en,
+        "Targets related to value chain workers (Español)"@es,
+        "Targets related to value chain workers"@id,
+        "Targets related to value chain workers (Italiano)"@it,
+        "Targets related to value chain workers (日本語)"@ja,
+        "Targets related to value chain workers (한국어)"@ko,
+        "Targets related to value chain workers (Nederlands)"@nl,
+        "Targets related to value chain workers (中文)"@zh ;
+    dc:identifier "S2-5" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Targets related to value chain workers"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ValueChainTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_S2_5 ;
+    av-std:inESRSStandard esrs:S2_Standard ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+esrs:S3_1 a owl:NamedIndividual,
+        av-std:CommunityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Policies for affected communities"@ar,
+        "Policies for affected communities (Deutsch)"@de,
+        "Policies for affected communities"@en,
+        "Policies for affected communities (Español)"@es,
+        "Policies for affected communities"@id,
+        "Policies for affected communities (Italiano)"@it,
+        "Policies for affected communities (日本語)"@ja,
+        "Policies for affected communities (한국어)"@ko,
+        "Policies for affected communities (Nederlands)"@nl,
+        "Policies for affected communities (中文)"@zh ;
+    dc:identifier "S3-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies for affected communities"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_CommunityPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_S3_1 ;
+    av-std:inESRSStandard esrs:S3_Standard ;
+    av-std:measuresCoreTopic av-core:AffectedCommunities .
+
+esrs:S3_4 a owl:NamedIndividual,
+        av-std:CommunityEngagementIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Actions on community impacts"@ar,
+        "Actions on community impacts (Deutsch)"@de,
+        "Actions on community impacts"@en,
+        "Actions on community impacts (Español)"@es,
+        "Actions on community impacts"@id,
+        "Actions on community impacts (Italiano)"@it,
+        "Actions on community impacts (日本語)"@ja,
+        "Actions on community impacts (한국어)"@ko,
+        "Actions on community impacts (Nederlands)"@nl,
+        "Actions on community impacts (中文)"@zh ;
+    dc:identifier "S3-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Actions on community impacts"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CommunityAction ;
+    av-std:inDisclosureRequirement esrs:REQ_S3_4 ;
+    av-std:inESRSStandard esrs:S3_Standard ;
+    av-std:measuresCoreTopic av-core:AffectedCommunities .
+
+esrs:S3_5 a owl:NamedIndividual,
+        av-std:CommunityIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Targets for community impacts"@ar,
+        "Targets for community impacts (Deutsch)"@de,
+        "Targets for community impacts"@en,
+        "Targets for community impacts (Español)"@es,
+        "Targets for community impacts"@id,
+        "Targets for community impacts (Italiano)"@it,
+        "Targets for community impacts (日本語)"@ja,
+        "Targets for community impacts (한국어)"@ko,
+        "Targets for community impacts (Nederlands)"@nl,
+        "Targets for community impacts (中文)"@zh ;
+    dc:identifier "S3-5" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Targets for community impacts"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CommunityTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_S3_5 ;
+    av-std:inESRSStandard esrs:S3_Standard ;
+    av-std:measuresCoreTopic av-core:AffectedCommunities .
+
+esrs:S4_1 a owl:NamedIndividual,
+        av-std:ConsumerIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Policies for consumers"@ar,
+        "Policies for consumers (Deutsch)"@de,
+        "Policies for consumers"@en,
+        "Policies for consumers (Español)"@es,
+        "Policies for consumers"@id,
+        "Policies for consumers (Italiano)"@it,
+        "Policies for consumers (日本語)"@ja,
+        "Policies for consumers (한국어)"@ko,
+        "Policies for consumers (Nederlands)"@nl,
+        "Policies for consumers (中文)"@zh ;
+    dc:identifier "S4-1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Policies for consumers"@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ConsumerPolicy ;
+    av-std:inDisclosureRequirement esrs:REQ_S4_1 ;
+    av-std:inESRSStandard esrs:S4_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+esrs:S4_4 a owl:NamedIndividual,
+        av-std:ConsumerIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Actions on consumer impacts"@ar,
+        "Actions on consumer impacts (Deutsch)"@de,
+        "Actions on consumer impacts"@en,
+        "Actions on consumer impacts (Español)"@es,
+        "Actions on consumer impacts"@id,
+        "Actions on consumer impacts (Italiano)"@it,
+        "Actions on consumer impacts (日本語)"@ja,
+        "Actions on consumer impacts (한국어)"@ko,
+        "Actions on consumer impacts (Nederlands)"@nl,
+        "Actions on consumer impacts (中文)"@zh ;
+    dc:identifier "S4-4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "Actions on consumer impacts"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ConsumerAction ;
+    av-std:inDisclosureRequirement esrs:REQ_S4_4 ;
+    av-std:inESRSStandard esrs:S4_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+esrs:S4_5 a owl:NamedIndividual,
+        av-std:ConsumerIndicator,
+        av-std:ESRSIndicator ;
+    rdfs:label "Targets for consumer impacts"@ar,
+        "Targets for consumer impacts (Deutsch)"@de,
+        "Targets for consumer impacts"@en,
+        "Targets for consumer impacts (Español)"@es,
+        "Targets for consumer impacts"@id,
+        "Targets for consumer impacts (Italiano)"@it,
+        "Targets for consumer impacts (日本語)"@ja,
+        "Targets for consumer impacts (한국어)"@ko,
+        "Targets for consumer impacts (Nederlands)"@nl,
+        "Targets for consumer impacts (中文)"@zh ;
+    dc:identifier "S4-5" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Targets for consumer impacts"@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ConsumerTargets ;
+    av-std:inDisclosureRequirement esrs:REQ_S4_5 ;
+    av-std:inESRSStandard esrs:S4_Standard ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+esrs:REQ_E1_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "الانتقال plan for المناخ change mitigation"@ar,
+        "Transition plan for climate change mitigation (Deutsch)"@de,
+        "Transition plan for climate change mitigation"@en,
+        "Transition plan for climate change mitigation (Español)"@es,
+        "Transition plan for climate change mitigation"@id,
+        "Transition plan for climate change mitigation (Italiano)"@it,
+        "Transition plan for climate change mitigation (日本語)"@ja,
+        "Transition plan for climate change mitigation (한국어)"@ko,
+        "Transition plan for climate change mitigation (Nederlands)"@nl,
+        "Transition plan for climate change mitigation (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-1."@en ;
+    av-std:requirementCode "E1-1" ;
+    av-std:requirementTitle "Transition plan for climate change mitigation" .
+
+esrs:REQ_E1_10 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "GHG removal and storage"@ar,
+        "GHG removal and storage (Deutsch)"@de,
+        "GHG removal and storage"@en,
+        "GHG removal and storage (Español)"@es,
+        "GHG removal and storage"@id,
+        "GHG removal and storage (Italiano)"@it,
+        "GHG removal and storage (日本語)"@ja,
+        "GHG removal and storage (한국어)"@ko,
+        "GHG removal and storage (Nederlands)"@nl,
+        "GHG removal and storage (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-10."@en ;
+    av-std:requirementCode "E1-10" ;
+    av-std:requirementTitle "GHG removal and storage" .
+
+esrs:REQ_E1_11 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "GHG emission intensity"@ar,
+        "GHG emission intensity (Deutsch)"@de,
+        "GHG emission intensity"@en,
+        "GHG emission intensity (Español)"@es,
+        "GHG emission intensity"@id,
+        "GHG emission intensity (Italiano)"@it,
+        "GHG emission intensity (日本語)"@ja,
+        "GHG emission intensity (한국어)"@ko,
+        "GHG emission intensity (Nederlands)"@nl,
+        "GHG emission intensity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-11."@en ;
+    av-std:requirementCode "E1-11" ;
+    av-std:requirementTitle "GHG emission intensity" .
+
+esrs:REQ_E1_12 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Internal carbon price"@ar,
+        "Internal carbon price (Deutsch)"@de,
+        "Internal carbon price"@en,
+        "Internal carbon price (Español)"@es,
+        "Internal carbon price"@id,
+        "Internal carbon price (Italiano)"@it,
+        "Internal carbon price (日本語)"@ja,
+        "Internal carbon price (한국어)"@ko,
+        "Internal carbon price (Nederlands)"@nl,
+        "Internal carbon price (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-12."@en ;
+    av-std:requirementCode "E1-12" ;
+    av-std:requirementTitle "Internal carbon price" .
+
+esrs:REQ_E1_13 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "مادي مخاطر exposure"@ar,
+        "Physical risk exposure (Deutsch)"@de,
+        "Physical risk exposure"@en,
+        "Physical risk exposure (Español)"@es,
+        "Physical risk exposure"@id,
+        "Physical risk exposure (Italiano)"@it,
+        "Physical risk exposure (日本語)"@ja,
+        "Physical risk exposure (한국어)"@ko,
+        "Physical risk exposure (Nederlands)"@nl,
+        "Physical risk exposure (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-13."@en ;
+    av-std:requirementCode "E1-13" ;
+    av-std:requirementTitle "Physical risk exposure" .
+
+esrs:REQ_E1_14 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "الانتقال مخاطر and opportunity"@ar,
+        "Transition risk and opportunity (Deutsch)"@de,
+        "Transition risk and opportunity"@en,
+        "Transition risk and opportunity (Español)"@es,
+        "Transition risk and opportunity"@id,
+        "Transition risk and opportunity (Italiano)"@it,
+        "Transition risk and opportunity (日本語)"@ja,
+        "Transition risk and opportunity (한국어)"@ko,
+        "Transition risk and opportunity (Nederlands)"@nl,
+        "Transition risk and opportunity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-14."@en ;
+    av-std:requirementCode "E1-14" ;
+    av-std:requirementTitle "Transition risk and opportunity" .
+
+esrs:REQ_E1_15 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Potential financial effects المناخ"@ar,
+        "Potential financial effects climate (Deutsch)"@de,
+        "Potential financial effects climate"@en,
+        "Potential financial effects climate (Español)"@es,
+        "Potential financial effects climate"@id,
+        "Potential financial effects climate (Italiano)"@it,
+        "Potential financial effects climate (日本語)"@ja,
+        "Potential financial effects climate (한국어)"@ko,
+        "Potential financial effects climate (Nederlands)"@nl,
+        "Potential financial effects climate (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-15."@en ;
+    av-std:requirementCode "E1-15" ;
+    av-std:requirementTitle "Potential financial effects climate" .
+
+esrs:REQ_E1_16 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "الطاقة efficiency targets"@ar,
+        "Energy efficiency targets (Deutsch)"@de,
+        "Energy efficiency targets"@en,
+        "Energy efficiency targets (Español)"@es,
+        "Energy efficiency targets"@id,
+        "Energy efficiency targets (Italiano)"@it,
+        "Energy efficiency targets (日本語)"@ja,
+        "Energy efficiency targets (한국어)"@ko,
+        "Energy efficiency targets (Nederlands)"@nl,
+        "Energy efficiency targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-16."@en ;
+    av-std:requirementCode "E1-16" ;
+    av-std:requirementTitle "Energy efficiency targets" .
+
+esrs:REQ_E1_17 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Renewable الطاقة"@ar,
+        "Renewable energy (Deutsch)"@de,
+        "Renewable energy"@en,
+        "Renewable energy (Español)"@es,
+        "Renewable energy"@id,
+        "Renewable energy (Italiano)"@it,
+        "Renewable energy (日本語)"@ja,
+        "Renewable energy (한국어)"@ko,
+        "Renewable energy (Nederlands)"@nl,
+        "Renewable energy (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-17."@en ;
+    av-std:requirementCode "E1-17" ;
+    av-std:requirementTitle "Renewable energy" .
+
+esrs:REQ_E1_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies re المناخ change mitigation and adaptation"@ar,
+        "Policies re climate change mitigation and adaptation (Deutsch)"@de,
+        "Policies re climate change mitigation and adaptation"@en,
+        "Policies re climate change mitigation and adaptation (Español)"@es,
+        "Policies re climate change mitigation and adaptation"@id,
+        "Policies re climate change mitigation and adaptation (Italiano)"@it,
+        "Policies re climate change mitigation and adaptation (日本語)"@ja,
+        "Policies re climate change mitigation and adaptation (한국어)"@ko,
+        "Policies re climate change mitigation and adaptation (Nederlands)"@nl,
+        "Policies re climate change mitigation and adaptation (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-2."@en ;
+    av-std:requirementCode "E1-2" ;
+    av-std:requirementTitle "Policies re climate change mitigation and adaptation" .
+
+esrs:REQ_E1_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "المناخ change mitigation targets"@ar,
+        "Climate change mitigation targets (Deutsch)"@de,
+        "Climate change mitigation targets"@en,
+        "Climate change mitigation targets (Español)"@es,
+        "Climate change mitigation targets"@id,
+        "Climate change mitigation targets (Italiano)"@it,
+        "Climate change mitigation targets (日本語)"@ja,
+        "Climate change mitigation targets (한국어)"@ko,
+        "Climate change mitigation targets (Nederlands)"@nl,
+        "Climate change mitigation targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-3."@en ;
+    av-std:requirementCode "E1-3" ;
+    av-std:requirementTitle "Climate change mitigation targets" .
+
+esrs:REQ_E1_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Adaptation and resilience plan"@ar,
+        "Adaptation and resilience plan (Deutsch)"@de,
+        "Adaptation and resilience plan"@en,
+        "Adaptation and resilience plan (Español)"@es,
+        "Adaptation and resilience plan"@id,
+        "Adaptation and resilience plan (Italiano)"@it,
+        "Adaptation and resilience plan (日本語)"@ja,
+        "Adaptation and resilience plan (한국어)"@ko,
+        "Adaptation and resilience plan (Nederlands)"@nl,
+        "Adaptation and resilience plan (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-4."@en ;
+    av-std:requirementCode "E1-4" ;
+    av-std:requirementTitle "Adaptation and resilience plan" .
+
+esrs:REQ_E1_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "الطاقة consumption and mix"@ar,
+        "Energy consumption and mix (Deutsch)"@de,
+        "Energy consumption and mix"@en,
+        "Energy consumption and mix (Español)"@es,
+        "Energy consumption and mix"@id,
+        "Energy consumption and mix (Italiano)"@it,
+        "Energy consumption and mix (日本語)"@ja,
+        "Energy consumption and mix (한국어)"@ko,
+        "Energy consumption and mix (Nederlands)"@nl,
+        "Energy consumption and mix (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-5."@en ;
+    av-std:requirementCode "E1-5" ;
+    av-std:requirementTitle "Energy consumption and mix" .
+
+esrs:REQ_E1_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Gross Scope 1 GHG emissions"@ar,
+        "Gross Scope 1 GHG emissions (Deutsch)"@de,
+        "Gross Scope 1 GHG emissions"@en,
+        "Gross Scope 1 GHG emissions (Español)"@es,
+        "Gross Scope 1 GHG emissions"@id,
+        "Gross Scope 1 GHG emissions (Italiano)"@it,
+        "Gross Scope 1 GHG emissions (日本語)"@ja,
+        "Gross Scope 1 GHG emissions (한국어)"@ko,
+        "Gross Scope 1 GHG emissions (Nederlands)"@nl,
+        "Gross Scope 1 GHG emissions (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-6."@en ;
+    av-std:requirementCode "E1-6" ;
+    av-std:requirementTitle "Gross Scope 1 GHG emissions" .
+
+esrs:REQ_E1_7 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Gross Scope 2 GHG emissions market and location based"@ar,
+        "Gross Scope 2 GHG emissions market and location based (Deutsch)"@de,
+        "Gross Scope 2 GHG emissions market and location based"@en,
+        "Gross Scope 2 GHG emissions market and location based (Español)"@es,
+        "Gross Scope 2 GHG emissions market and location based"@id,
+        "Gross Scope 2 GHG emissions market and location based (Italiano)"@it,
+        "Gross Scope 2 GHG emissions market and location based (日本語)"@ja,
+        "Gross Scope 2 GHG emissions market and location based (한국어)"@ko,
+        "Gross Scope 2 GHG emissions market and location based (Nederlands)"@nl,
+        "Gross Scope 2 GHG emissions market and location based (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-7."@en ;
+    av-std:requirementCode "E1-7" ;
+    av-std:requirementTitle "Gross Scope 2 GHG emissions market and location based" .
+
+esrs:REQ_E1_8 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Significant Scope 3 GHG emissions"@ar,
+        "Significant Scope 3 GHG emissions (Deutsch)"@de,
+        "Significant Scope 3 GHG emissions"@en,
+        "Significant Scope 3 GHG emissions (Español)"@es,
+        "Significant Scope 3 GHG emissions"@id,
+        "Significant Scope 3 GHG emissions (Italiano)"@it,
+        "Significant Scope 3 GHG emissions (日本語)"@ja,
+        "Significant Scope 3 GHG emissions (한국어)"@ko,
+        "Significant Scope 3 GHG emissions (Nederlands)"@nl,
+        "Significant Scope 3 GHG emissions (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-8."@en ;
+    av-std:requirementCode "E1-8" ;
+    av-std:requirementTitle "Significant Scope 3 GHG emissions" .
+
+esrs:REQ_E1_9 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Total GHG emissions"@ar,
+        "Total GHG emissions (Deutsch)"@de,
+        "Total GHG emissions"@en,
+        "Total GHG emissions (Español)"@es,
+        "Total GHG emissions"@id,
+        "Total GHG emissions (Italiano)"@it,
+        "Total GHG emissions (日本語)"@ja,
+        "Total GHG emissions (한국어)"@ko,
+        "Total GHG emissions (Nederlands)"@nl,
+        "Total GHG emissions (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E1-9."@en ;
+    av-std:requirementCode "E1-9" ;
+    av-std:requirementTitle "Total GHG emissions" .
+
+esrs:REQ_E2_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Pollution policies"@ar,
+        "Pollution policies (Deutsch)"@de,
+        "Pollution policies"@en,
+        "Pollution policies (Español)"@es,
+        "Pollution policies"@id,
+        "Pollution policies (Italiano)"@it,
+        "Pollution policies (日本語)"@ja,
+        "Pollution policies (한국어)"@ko,
+        "Pollution policies (Nederlands)"@nl,
+        "Pollution policies (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-1."@en ;
+    av-std:requirementCode "E2-1" ;
+    av-std:requirementTitle "Pollution policies" .
+
+esrs:REQ_E2_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Pollution-related targets"@ar,
+        "Pollution-related targets (Deutsch)"@de,
+        "Pollution-related targets"@en,
+        "Pollution-related targets (Español)"@es,
+        "Pollution-related targets"@id,
+        "Pollution-related targets (Italiano)"@it,
+        "Pollution-related targets (日本語)"@ja,
+        "Pollution-related targets (한국어)"@ko,
+        "Pollution-related targets (Nederlands)"@nl,
+        "Pollution-related targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-2."@en ;
+    av-std:requirementCode "E2-2" ;
+    av-std:requirementTitle "Pollution-related targets" .
+
+esrs:REQ_E2_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Pollution of air water soil"@ar,
+        "Pollution of air water soil (Deutsch)"@de,
+        "Pollution of air water soil"@en,
+        "Pollution of air water soil (Español)"@es,
+        "Pollution of air water soil"@id,
+        "Pollution of air water soil (Italiano)"@it,
+        "Pollution of air water soil (日本語)"@ja,
+        "Pollution of air water soil (한국어)"@ko,
+        "Pollution of air water soil (Nederlands)"@nl,
+        "Pollution of air water soil (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-3."@en ;
+    av-std:requirementCode "E2-3" ;
+    av-std:requirementTitle "Pollution of air water soil" .
+
+esrs:REQ_E2_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Substances of concern"@ar,
+        "Substances of concern (Deutsch)"@de,
+        "Substances of concern"@en,
+        "Substances of concern (Español)"@es,
+        "Substances of concern"@id,
+        "Substances of concern (Italiano)"@it,
+        "Substances of concern (日本語)"@ja,
+        "Substances of concern (한국어)"@ko,
+        "Substances of concern (Nederlands)"@nl,
+        "Substances of concern (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-4."@en ;
+    av-std:requirementCode "E2-4" ;
+    av-std:requirementTitle "Substances of concern" .
+
+esrs:REQ_E2_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Substances of very high concern"@ar,
+        "Substances of very high concern (Deutsch)"@de,
+        "Substances of very high concern"@en,
+        "Substances of very high concern (Español)"@es,
+        "Substances of very high concern"@id,
+        "Substances of very high concern (Italiano)"@it,
+        "Substances of very high concern (日本語)"@ja,
+        "Substances of very high concern (한국어)"@ko,
+        "Substances of very high concern (Nederlands)"@nl,
+        "Substances of very high concern (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-5."@en ;
+    av-std:requirementCode "E2-5" ;
+    av-std:requirementTitle "Substances of very high concern" .
+
+esrs:REQ_E2_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Potential financial effects from pollution"@ar,
+        "Potential financial effects from pollution (Deutsch)"@de,
+        "Potential financial effects from pollution"@en,
+        "Potential financial effects from pollution (Español)"@es,
+        "Potential financial effects from pollution"@id,
+        "Potential financial effects from pollution (Italiano)"@it,
+        "Potential financial effects from pollution (日本語)"@ja,
+        "Potential financial effects from pollution (한국어)"@ko,
+        "Potential financial effects from pollution (Nederlands)"@nl,
+        "Potential financial effects from pollution (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E2-6."@en ;
+    av-std:requirementCode "E2-6" ;
+    av-std:requirementTitle "Potential financial effects from pollution" .
+
+esrs:REQ_E3_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Water and marine resources policies"@ar,
+        "Water and marine resources policies (Deutsch)"@de,
+        "Water and marine resources policies"@en,
+        "Water and marine resources policies (Español)"@es,
+        "Water and marine resources policies"@id,
+        "Water and marine resources policies (Italiano)"@it,
+        "Water and marine resources policies (日本語)"@ja,
+        "Water and marine resources policies (한국어)"@ko,
+        "Water and marine resources policies (Nederlands)"@nl,
+        "Water and marine resources policies (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E3-1."@en ;
+    av-std:requirementCode "E3-1" ;
+    av-std:requirementTitle "Water and marine resources policies" .
+
+esrs:REQ_E3_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Water and marine resources targets"@ar,
+        "Water and marine resources targets (Deutsch)"@de,
+        "Water and marine resources targets"@en,
+        "Water and marine resources targets (Español)"@es,
+        "Water and marine resources targets"@id,
+        "Water and marine resources targets (Italiano)"@it,
+        "Water and marine resources targets (日本語)"@ja,
+        "Water and marine resources targets (한국어)"@ko,
+        "Water and marine resources targets (Nederlands)"@nl,
+        "Water and marine resources targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E3-2."@en ;
+    av-std:requirementCode "E3-2" ;
+    av-std:requirementTitle "Water and marine resources targets" .
+
+esrs:REQ_E3_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Water consumption withdrawal discharge and consumption"@ar,
+        "Water consumption withdrawal discharge and consumption (Deutsch)"@de,
+        "Water consumption withdrawal discharge and consumption"@en,
+        "Water consumption withdrawal discharge and consumption (Español)"@es,
+        "Water consumption withdrawal discharge and consumption"@id,
+        "Water consumption withdrawal discharge and consumption (Italiano)"@it,
+        "Water consumption withdrawal discharge and consumption (日本語)"@ja,
+        "Water consumption withdrawal discharge and consumption (한국어)"@ko,
+        "Water consumption withdrawal discharge and consumption (Nederlands)"@nl,
+        "Water consumption withdrawal discharge and consumption (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E3-3."@en ;
+    av-std:requirementCode "E3-3" ;
+    av-std:requirementTitle "Water consumption withdrawal discharge and consumption" .
+
+esrs:REQ_E3_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Water intensity"@ar,
+        "Water intensity (Deutsch)"@de,
+        "Water intensity"@en,
+        "Water intensity (Español)"@es,
+        "Water intensity"@id,
+        "Water intensity (Italiano)"@it,
+        "Water intensity (日本語)"@ja,
+        "Water intensity (한국어)"@ko,
+        "Water intensity (Nederlands)"@nl,
+        "Water intensity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E3-4."@en ;
+    av-std:requirementCode "E3-4" ;
+    av-std:requirementTitle "Water intensity" .
+
+esrs:REQ_E3_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Potential financial effects from water"@ar,
+        "Potential financial effects from water (Deutsch)"@de,
+        "Potential financial effects from water"@en,
+        "Potential financial effects from water (Español)"@es,
+        "Potential financial effects from water"@id,
+        "Potential financial effects from water (Italiano)"@it,
+        "Potential financial effects from water (日本語)"@ja,
+        "Potential financial effects from water (한국어)"@ko,
+        "Potential financial effects from water (Nederlands)"@nl,
+        "Potential financial effects from water (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E3-5."@en ;
+    av-std:requirementCode "E3-5" ;
+    av-std:requirementTitle "Potential financial effects from water" .
+
+esrs:REQ_E4_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "الانتقال plan for biodiversity"@ar,
+        "Transition plan for biodiversity (Deutsch)"@de,
+        "Transition plan for biodiversity"@en,
+        "Transition plan for biodiversity (Español)"@es,
+        "Transition plan for biodiversity"@id,
+        "Transition plan for biodiversity (Italiano)"@it,
+        "Transition plan for biodiversity (日本語)"@ja,
+        "Transition plan for biodiversity (한국어)"@ko,
+        "Transition plan for biodiversity (Nederlands)"@nl,
+        "Transition plan for biodiversity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-1."@en ;
+    av-std:requirementCode "E4-1" ;
+    av-std:requirementTitle "Transition plan for biodiversity" .
+
+esrs:REQ_E4_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies related to biodiversity"@ar,
+        "Policies related to biodiversity (Deutsch)"@de,
+        "Policies related to biodiversity"@en,
+        "Policies related to biodiversity (Español)"@es,
+        "Policies related to biodiversity"@id,
+        "Policies related to biodiversity (Italiano)"@it,
+        "Policies related to biodiversity (日本語)"@ja,
+        "Policies related to biodiversity (한국어)"@ko,
+        "Policies related to biodiversity (Nederlands)"@nl,
+        "Policies related to biodiversity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-2."@en ;
+    av-std:requirementCode "E4-2" ;
+    av-std:requirementTitle "Policies related to biodiversity" .
+
+esrs:REQ_E4_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Biodiversity and ecosystem targets"@ar,
+        "Biodiversity and ecosystem targets (Deutsch)"@de,
+        "Biodiversity and ecosystem targets"@en,
+        "Biodiversity and ecosystem targets (Español)"@es,
+        "Biodiversity and ecosystem targets"@id,
+        "Biodiversity and ecosystem targets (Italiano)"@it,
+        "Biodiversity and ecosystem targets (日本語)"@ja,
+        "Biodiversity and ecosystem targets (한국어)"@ko,
+        "Biodiversity and ecosystem targets (Nederlands)"@nl,
+        "Biodiversity and ecosystem targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-3."@en ;
+    av-std:requirementCode "E4-3" ;
+    av-std:requirementTitle "Biodiversity and ecosystem targets" .
+
+esrs:REQ_E4_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Impact drivers on biodiversity"@ar,
+        "Impact drivers on biodiversity (Deutsch)"@de,
+        "Impact drivers on biodiversity"@en,
+        "Impact drivers on biodiversity (Español)"@es,
+        "Impact drivers on biodiversity"@id,
+        "Impact drivers on biodiversity (Italiano)"@it,
+        "Impact drivers on biodiversity (日本語)"@ja,
+        "Impact drivers on biodiversity (한국어)"@ko,
+        "Impact drivers on biodiversity (Nederlands)"@nl,
+        "Impact drivers on biodiversity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-4."@en ;
+    av-std:requirementCode "E4-4" ;
+    av-std:requirementTitle "Impact drivers on biodiversity" .
+
+esrs:REQ_E4_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "State and trend of species and habitats"@ar,
+        "State and trend of species and habitats (Deutsch)"@de,
+        "State and trend of species and habitats"@en,
+        "State and trend of species and habitats (Español)"@es,
+        "State and trend of species and habitats"@id,
+        "State and trend of species and habitats (Italiano)"@it,
+        "State and trend of species and habitats (日本語)"@ja,
+        "State and trend of species and habitats (한국어)"@ko,
+        "State and trend of species and habitats (Nederlands)"@nl,
+        "State and trend of species and habitats (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-5."@en ;
+    av-std:requirementCode "E4-5" ;
+    av-std:requirementTitle "State and trend of species and habitats" .
+
+esrs:REQ_E4_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Financial effects from biodiversity"@ar,
+        "Financial effects from biodiversity (Deutsch)"@de,
+        "Financial effects from biodiversity"@en,
+        "Financial effects from biodiversity (Español)"@es,
+        "Financial effects from biodiversity"@id,
+        "Financial effects from biodiversity (Italiano)"@it,
+        "Financial effects from biodiversity (日本語)"@ja,
+        "Financial effects from biodiversity (한국어)"@ko,
+        "Financial effects from biodiversity (Nederlands)"@nl,
+        "Financial effects from biodiversity (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E4-6."@en ;
+    av-std:requirementCode "E4-6" ;
+    av-std:requirementTitle "Financial effects from biodiversity" .
+
+esrs:REQ_E5_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Circular economy policies"@ar,
+        "Circular economy policies (Deutsch)"@de,
+        "Circular economy policies"@en,
+        "Circular economy policies (Español)"@es,
+        "Circular economy policies"@id,
+        "Circular economy policies (Italiano)"@it,
+        "Circular economy policies (日本語)"@ja,
+        "Circular economy policies (한국어)"@ko,
+        "Circular economy policies (Nederlands)"@nl,
+        "Circular economy policies (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-1."@en ;
+    av-std:requirementCode "E5-1" ;
+    av-std:requirementTitle "Circular economy policies" .
+
+esrs:REQ_E5_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Circular economy targets"@ar,
+        "Circular economy targets (Deutsch)"@de,
+        "Circular economy targets"@en,
+        "Circular economy targets (Español)"@es,
+        "Circular economy targets"@id,
+        "Circular economy targets (Italiano)"@it,
+        "Circular economy targets (日本語)"@ja,
+        "Circular economy targets (한국어)"@ko,
+        "Circular economy targets (Nederlands)"@nl,
+        "Circular economy targets (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-2."@en ;
+    av-std:requirementCode "E5-2" ;
+    av-std:requirementTitle "Circular economy targets" .
+
+esrs:REQ_E5_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Resource inflows"@ar,
+        "Resource inflows (Deutsch)"@de,
+        "Resource inflows"@en,
+        "Resource inflows (Español)"@es,
+        "Resource inflows"@id,
+        "Resource inflows (Italiano)"@it,
+        "Resource inflows (日本語)"@ja,
+        "Resource inflows (한국어)"@ko,
+        "Resource inflows (Nederlands)"@nl,
+        "Resource inflows (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-3."@en ;
+    av-std:requirementCode "E5-3" ;
+    av-std:requirementTitle "Resource inflows" .
+
+esrs:REQ_E5_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Resource outflows waste"@ar,
+        "Resource outflows waste (Deutsch)"@de,
+        "Resource outflows waste"@en,
+        "Resource outflows waste (Español)"@es,
+        "Resource outflows waste"@id,
+        "Resource outflows waste (Italiano)"@it,
+        "Resource outflows waste (日本語)"@ja,
+        "Resource outflows waste (한국어)"@ko,
+        "Resource outflows waste (Nederlands)"@nl,
+        "Resource outflows waste (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-4."@en ;
+    av-std:requirementCode "E5-4" ;
+    av-std:requirementTitle "Resource outflows waste" .
+
+esrs:REQ_E5_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Hazardous waste"@ar,
+        "Hazardous waste (Deutsch)"@de,
+        "Hazardous waste"@en,
+        "Hazardous waste (Español)"@es,
+        "Hazardous waste"@id,
+        "Hazardous waste (Italiano)"@it,
+        "Hazardous waste (日本語)"@ja,
+        "Hazardous waste (한국어)"@ko,
+        "Hazardous waste (Nederlands)"@nl,
+        "Hazardous waste (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-5."@en ;
+    av-std:requirementCode "E5-5" ;
+    av-std:requirementTitle "Hazardous waste" .
+
+esrs:REQ_E5_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Financial effects from resource use"@ar,
+        "Financial effects from resource use (Deutsch)"@de,
+        "Financial effects from resource use"@en,
+        "Financial effects from resource use (Español)"@es,
+        "Financial effects from resource use"@id,
+        "Financial effects from resource use (Italiano)"@it,
+        "Financial effects from resource use (日本語)"@ja,
+        "Financial effects from resource use (한국어)"@ko,
+        "Financial effects from resource use (Nederlands)"@nl,
+        "Financial effects from resource use (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement E5-6."@en ;
+    av-std:requirementCode "E5-6" ;
+    av-std:requirementTitle "Financial effects from resource use" .
+
+esrs:REQ_ESRS2_DC a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Disclosure conventions"@ar,
+        "Disclosure conventions (Deutsch)"@de,
+        "Disclosure conventions"@en,
+        "Disclosure conventions (Español)"@es,
+        "Disclosure conventions"@id,
+        "Disclosure conventions (Italiano)"@it,
+        "Disclosure conventions (日本語)"@ja,
+        "Disclosure conventions (한국어)"@ko,
+        "Disclosure conventions (Nederlands)"@nl,
+        "Disclosure conventions (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement ESRS2-DC."@en ;
+    av-std:requirementCode "ESRS2-DC" ;
+    av-std:requirementTitle "Disclosure conventions" .
+
+esrs:REQ_ESRS2_GOV1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Governance bodies — ESG oversight"@ar,
+        "Governance bodies — ESG oversight (Deutsch)"@de,
+        "Governance bodies — ESG oversight"@en,
+        "Governance bodies — ESG oversight (Español)"@es,
+        "Governance bodies — ESG oversight"@id,
+        "Governance bodies — ESG oversight (Italiano)"@it,
+        "Governance bodies — ESG oversight (日本語)"@ja,
+        "Governance bodies — ESG oversight (한국어)"@ko,
+        "Governance bodies — ESG oversight (Nederlands)"@nl,
+        "Governance bodies — ESG oversight (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement ESRS2-GOV1."@en ;
+    av-std:requirementCode "ESRS2-GOV1" ;
+    av-std:requirementTitle "Governance bodies — ESG oversight" .
+
+esrs:REQ_ESRS2_IRO1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Material IRO identification process"@ar,
+        "Material IRO identification process (Deutsch)"@de,
+        "Material IRO identification process"@en,
+        "Material IRO identification process (Español)"@es,
+        "Material IRO identification process"@id,
+        "Material IRO identification process (Italiano)"@it,
+        "Material IRO identification process (日本語)"@ja,
+        "Material IRO identification process (한국어)"@ko,
+        "Material IRO identification process (Nederlands)"@nl,
+        "Material IRO identification process (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement ESRS2-IRO1."@en ;
+    av-std:requirementCode "ESRS2-IRO1" ;
+    av-std:requirementTitle "Material IRO identification process" .
+
+esrs:REQ_ESRS2_SBM1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Strategy and business model"@ar,
+        "Strategy and business model (Deutsch)"@de,
+        "Strategy and business model"@en,
+        "Strategy and business model (Español)"@es,
+        "Strategy and business model"@id,
+        "Strategy and business model (Italiano)"@it,
+        "Strategy and business model (日本語)"@ja,
+        "Strategy and business model (한국어)"@ko,
+        "Strategy and business model (Nederlands)"@nl,
+        "Strategy and business model (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement ESRS2-SBM1."@en ;
+    av-std:requirementCode "ESRS2-SBM1" ;
+    av-std:requirementTitle "Strategy and business model" .
+
+esrs:REQ_G1_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Business conduct policies anti-corruption"@ar,
+        "Business conduct policies anti-corruption (Deutsch)"@de,
+        "Business conduct policies anti-corruption"@en,
+        "Business conduct policies anti-corruption (Español)"@es,
+        "Business conduct policies anti-corruption"@id,
+        "Business conduct policies anti-corruption (Italiano)"@it,
+        "Business conduct policies anti-corruption (日本語)"@ja,
+        "Business conduct policies anti-corruption (한국어)"@ko,
+        "Business conduct policies anti-corruption (Nederlands)"@nl,
+        "Business conduct policies anti-corruption (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-1."@en ;
+    av-std:requirementCode "G1-1" ;
+    av-std:requirementTitle "Business conduct policies anti-corruption" .
+
+esrs:REQ_G1_2 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Management of business conduct"@ar,
+        "Management of business conduct (Deutsch)"@de,
+        "Management of business conduct"@en,
+        "Management of business conduct (Español)"@es,
+        "Management of business conduct"@id,
+        "Management of business conduct (Italiano)"@it,
+        "Management of business conduct (日本語)"@ja,
+        "Management of business conduct (한국어)"@ko,
+        "Management of business conduct (Nederlands)"@nl,
+        "Management of business conduct (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-2."@en ;
+    av-std:requirementCode "G1-2" ;
+    av-std:requirementTitle "Management of business conduct" .
+
+esrs:REQ_G1_3 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Confirmed incidents of corruption"@ar,
+        "Confirmed incidents of corruption (Deutsch)"@de,
+        "Confirmed incidents of corruption"@en,
+        "Confirmed incidents of corruption (Español)"@es,
+        "Confirmed incidents of corruption"@id,
+        "Confirmed incidents of corruption (Italiano)"@it,
+        "Confirmed incidents of corruption (日本語)"@ja,
+        "Confirmed incidents of corruption (한국어)"@ko,
+        "Confirmed incidents of corruption (Nederlands)"@nl,
+        "Confirmed incidents of corruption (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-3."@en ;
+    av-std:requirementCode "G1-3" ;
+    av-std:requirementTitle "Confirmed incidents of corruption" .
+
+esrs:REQ_G1_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Fines and political contributions"@ar,
+        "Fines and political contributions (Deutsch)"@de,
+        "Fines and political contributions"@en,
+        "Fines and political contributions (Español)"@es,
+        "Fines and political contributions"@id,
+        "Fines and political contributions (Italiano)"@it,
+        "Fines and political contributions (日本語)"@ja,
+        "Fines and political contributions (한국어)"@ko,
+        "Fines and political contributions (Nederlands)"@nl,
+        "Fines and political contributions (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-4."@en ;
+    av-std:requirementCode "G1-4" ;
+    av-std:requirementTitle "Fines and political contributions" .
+
+esrs:REQ_G1_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Animal welfare"@ar,
+        "Animal welfare (Deutsch)"@de,
+        "Animal welfare"@en,
+        "Animal welfare (Español)"@es,
+        "Animal welfare"@id,
+        "Animal welfare (Italiano)"@it,
+        "Animal welfare (日本語)"@ja,
+        "Animal welfare (한국어)"@ko,
+        "Animal welfare (Nederlands)"@nl,
+        "Animal welfare (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-5."@en ;
+    av-std:requirementCode "G1-5" ;
+    av-std:requirementTitle "Animal welfare" .
+
+esrs:REQ_G1_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Payment practices"@ar,
+        "Payment practices (Deutsch)"@de,
+        "Payment practices"@en,
+        "Payment practices (Español)"@es,
+        "Payment practices"@id,
+        "Payment practices (Italiano)"@it,
+        "Payment practices (日本語)"@ja,
+        "Payment practices (한국어)"@ko,
+        "Payment practices (Nederlands)"@nl,
+        "Payment practices (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement G1-6."@en ;
+    av-std:requirementCode "G1-6" ;
+    av-std:requirementTitle "Payment practices" .
+
+esrs:REQ_S1_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies for own workforce"@ar,
+        "Policies for own workforce (Deutsch)"@de,
+        "Policies for own workforce"@en,
+        "Policies for own workforce (Español)"@es,
+        "Policies for own workforce"@id,
+        "Policies for own workforce (Italiano)"@it,
+        "Policies for own workforce (日本語)"@ja,
+        "Policies for own workforce (한국어)"@ko,
+        "Policies for own workforce (Nederlands)"@nl,
+        "Policies for own workforce (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-1."@en ;
+    av-std:requirementCode "S1-1" ;
+    av-std:requirementTitle "Policies for own workforce" .
+
+esrs:REQ_S1_12 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Social protection coverage"@ar,
+        "Social protection coverage (Deutsch)"@de,
+        "Social protection coverage"@en,
+        "Social protection coverage (Español)"@es,
+        "Social protection coverage"@id,
+        "Social protection coverage (Italiano)"@it,
+        "Social protection coverage (日本語)"@ja,
+        "Social protection coverage (한국어)"@ko,
+        "Social protection coverage (Nederlands)"@nl,
+        "Social protection coverage (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-12."@en ;
+    av-std:requirementCode "S1-12" ;
+    av-std:requirementTitle "Social protection coverage" .
+
+esrs:REQ_S1_13 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Employees with disabilities"@ar,
+        "Employees with disabilities (Deutsch)"@de,
+        "Employees with disabilities"@en,
+        "Employees with disabilities (Español)"@es,
+        "Employees with disabilities"@id,
+        "Employees with disabilities (Italiano)"@it,
+        "Employees with disabilities (日本語)"@ja,
+        "Employees with disabilities (한국어)"@ko,
+        "Employees with disabilities (Nederlands)"@nl,
+        "Employees with disabilities (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-13."@en ;
+    av-std:requirementCode "S1-13" ;
+    av-std:requirementTitle "Employees with disabilities" .
+
+esrs:REQ_S1_14 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Health and safety coverage"@ar,
+        "Health and safety coverage (Deutsch)"@de,
+        "Health and safety coverage"@en,
+        "Health and safety coverage (Español)"@es,
+        "Health and safety coverage"@id,
+        "Health and safety coverage (Italiano)"@it,
+        "Health and safety coverage (日本語)"@ja,
+        "Health and safety coverage (한국어)"@ko,
+        "Health and safety coverage (Nederlands)"@nl,
+        "Health and safety coverage (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-14."@en ;
+    av-std:requirementCode "S1-14" ;
+    av-std:requirementTitle "Health and safety coverage" .
+
+esrs:REQ_S1_15 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Work-related injuries and ill health"@ar,
+        "Work-related injuries and ill health (Deutsch)"@de,
+        "Work-related injuries and ill health"@en,
+        "Work-related injuries and ill health (Español)"@es,
+        "Work-related injuries and ill health"@id,
+        "Work-related injuries and ill health (Italiano)"@it,
+        "Work-related injuries and ill health (日本語)"@ja,
+        "Work-related injuries and ill health (한국어)"@ko,
+        "Work-related injuries and ill health (Nederlands)"@nl,
+        "Work-related injuries and ill health (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-15."@en ;
+    av-std:requirementCode "S1-15" ;
+    av-std:requirementTitle "Work-related injuries and ill health" .
+
+esrs:REQ_S1_16 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Work-life balance indicators"@ar,
+        "Work-life balance indicators (Deutsch)"@de,
+        "Work-life balance indicators"@en,
+        "Work-life balance indicators (Español)"@es,
+        "Work-life balance indicators"@id,
+        "Work-life balance indicators (Italiano)"@it,
+        "Work-life balance indicators (日本語)"@ja,
+        "Work-life balance indicators (한국어)"@ko,
+        "Work-life balance indicators (Nederlands)"@nl,
+        "Work-life balance indicators (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-16."@en ;
+    av-std:requirementCode "S1-16" ;
+    av-std:requirementTitle "Work-life balance indicators" .
+
+esrs:REQ_S1_17 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Remuneration metrics gender pay gap"@ar,
+        "Remuneration metrics gender pay gap (Deutsch)"@de,
+        "Remuneration metrics gender pay gap"@en,
+        "Remuneration metrics gender pay gap (Español)"@es,
+        "Remuneration metrics gender pay gap"@id,
+        "Remuneration metrics gender pay gap (Italiano)"@it,
+        "Remuneration metrics gender pay gap (日本語)"@ja,
+        "Remuneration metrics gender pay gap (한국어)"@ko,
+        "Remuneration metrics gender pay gap (Nederlands)"@nl,
+        "Remuneration metrics gender pay gap (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-17."@en ;
+    av-std:requirementCode "S1-17" ;
+    av-std:requirementTitle "Remuneration metrics gender pay gap" .
+
+esrs:REQ_S1_6 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Characteristics of workforce"@ar,
+        "Characteristics of workforce (Deutsch)"@de,
+        "Characteristics of workforce"@en,
+        "Characteristics of workforce (Español)"@es,
+        "Characteristics of workforce"@id,
+        "Characteristics of workforce (Italiano)"@it,
+        "Characteristics of workforce (日本語)"@ja,
+        "Characteristics of workforce (한국어)"@ko,
+        "Characteristics of workforce (Nederlands)"@nl,
+        "Characteristics of workforce (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-6."@en ;
+    av-std:requirementCode "S1-6" ;
+    av-std:requirementTitle "Characteristics of workforce" .
+
+esrs:REQ_S1_7 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Characteristics of non-employee workers"@ar,
+        "Characteristics of non-employee workers (Deutsch)"@de,
+        "Characteristics of non-employee workers"@en,
+        "Characteristics of non-employee workers (Español)"@es,
+        "Characteristics of non-employee workers"@id,
+        "Characteristics of non-employee workers (Italiano)"@it,
+        "Characteristics of non-employee workers (日本語)"@ja,
+        "Characteristics of non-employee workers (한국어)"@ko,
+        "Characteristics of non-employee workers (Nederlands)"@nl,
+        "Characteristics of non-employee workers (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-7."@en ;
+    av-std:requirementCode "S1-7" ;
+    av-std:requirementTitle "Characteristics of non-employee workers" .
+
+esrs:REQ_S1_9 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Diversity metrics"@ar,
+        "Diversity metrics (Deutsch)"@de,
+        "Diversity metrics"@en,
+        "Diversity metrics (Español)"@es,
+        "Diversity metrics"@id,
+        "Diversity metrics (Italiano)"@it,
+        "Diversity metrics (日本語)"@ja,
+        "Diversity metrics (한국어)"@ko,
+        "Diversity metrics (Nederlands)"@nl,
+        "Diversity metrics (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S1-9."@en ;
+    av-std:requirementCode "S1-9" ;
+    av-std:requirementTitle "Diversity metrics" .
+
+esrs:REQ_S2_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies for قيمة chain workers"@ar,
+        "Policies for value chain workers (Deutsch)"@de,
+        "Policies for value chain workers"@en,
+        "Policies for value chain workers (Español)"@es,
+        "Policies for value chain workers"@id,
+        "Policies for value chain workers (Italiano)"@it,
+        "Policies for value chain workers (日本語)"@ja,
+        "Policies for value chain workers (한국어)"@ko,
+        "Policies for value chain workers (Nederlands)"@nl,
+        "Policies for value chain workers (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S2-1."@en ;
+    av-std:requirementCode "S2-1" ;
+    av-std:requirementTitle "Policies for value chain workers" .
+
+esrs:REQ_S2_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Taking action on material impacts"@ar,
+        "Taking action on material impacts (Deutsch)"@de,
+        "Taking action on material impacts"@en,
+        "Taking action on material impacts (Español)"@es,
+        "Taking action on material impacts"@id,
+        "Taking action on material impacts (Italiano)"@it,
+        "Taking action on material impacts (日本語)"@ja,
+        "Taking action on material impacts (한국어)"@ko,
+        "Taking action on material impacts (Nederlands)"@nl,
+        "Taking action on material impacts (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S2-4."@en ;
+    av-std:requirementCode "S2-4" ;
+    av-std:requirementTitle "Taking action on material impacts" .
+
+esrs:REQ_S2_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Targets related to قيمة chain workers"@ar,
+        "Targets related to value chain workers (Deutsch)"@de,
+        "Targets related to value chain workers"@en,
+        "Targets related to value chain workers (Español)"@es,
+        "Targets related to value chain workers"@id,
+        "Targets related to value chain workers (Italiano)"@it,
+        "Targets related to value chain workers (日本語)"@ja,
+        "Targets related to value chain workers (한국어)"@ko,
+        "Targets related to value chain workers (Nederlands)"@nl,
+        "Targets related to value chain workers (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S2-5."@en ;
+    av-std:requirementCode "S2-5" ;
+    av-std:requirementTitle "Targets related to value chain workers" .
+
+esrs:REQ_S3_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies for affected communities"@ar,
+        "Policies for affected communities (Deutsch)"@de,
+        "Policies for affected communities"@en,
+        "Policies for affected communities (Español)"@es,
+        "Policies for affected communities"@id,
+        "Policies for affected communities (Italiano)"@it,
+        "Policies for affected communities (日本語)"@ja,
+        "Policies for affected communities (한국어)"@ko,
+        "Policies for affected communities (Nederlands)"@nl,
+        "Policies for affected communities (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S3-1."@en ;
+    av-std:requirementCode "S3-1" ;
+    av-std:requirementTitle "Policies for affected communities" .
+
+esrs:REQ_S3_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Actions on community impacts"@ar,
+        "Actions on community impacts (Deutsch)"@de,
+        "Actions on community impacts"@en,
+        "Actions on community impacts (Español)"@es,
+        "Actions on community impacts"@id,
+        "Actions on community impacts (Italiano)"@it,
+        "Actions on community impacts (日本語)"@ja,
+        "Actions on community impacts (한국어)"@ko,
+        "Actions on community impacts (Nederlands)"@nl,
+        "Actions on community impacts (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S3-4."@en ;
+    av-std:requirementCode "S3-4" ;
+    av-std:requirementTitle "Actions on community impacts" .
+
+esrs:REQ_S3_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Targets for community impacts"@ar,
+        "Targets for community impacts (Deutsch)"@de,
+        "Targets for community impacts"@en,
+        "Targets for community impacts (Español)"@es,
+        "Targets for community impacts"@id,
+        "Targets for community impacts (Italiano)"@it,
+        "Targets for community impacts (日本語)"@ja,
+        "Targets for community impacts (한국어)"@ko,
+        "Targets for community impacts (Nederlands)"@nl,
+        "Targets for community impacts (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S3-5."@en ;
+    av-std:requirementCode "S3-5" ;
+    av-std:requirementTitle "Targets for community impacts" .
+
+esrs:REQ_S4_1 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Policies for consumers"@ar,
+        "Policies for consumers (Deutsch)"@de,
+        "Policies for consumers"@en,
+        "Policies for consumers (Español)"@es,
+        "Policies for consumers"@id,
+        "Policies for consumers (Italiano)"@it,
+        "Policies for consumers (日本語)"@ja,
+        "Policies for consumers (한국어)"@ko,
+        "Policies for consumers (Nederlands)"@nl,
+        "Policies for consumers (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S4-1."@en ;
+    av-std:requirementCode "S4-1" ;
+    av-std:requirementTitle "Policies for consumers" .
+
+esrs:REQ_S4_4 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Actions on consumer impacts"@ar,
+        "Actions on consumer impacts (Deutsch)"@de,
+        "Actions on consumer impacts"@en,
+        "Actions on consumer impacts (Español)"@es,
+        "Actions on consumer impacts"@id,
+        "Actions on consumer impacts (Italiano)"@it,
+        "Actions on consumer impacts (日本語)"@ja,
+        "Actions on consumer impacts (한국어)"@ko,
+        "Actions on consumer impacts (Nederlands)"@nl,
+        "Actions on consumer impacts (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S4-4."@en ;
+    av-std:requirementCode "S4-4" ;
+    av-std:requirementTitle "Actions on consumer impacts" .
+
+esrs:REQ_S4_5 a owl:NamedIndividual,
+        av-std:ESRSDisclosureRequirement ;
+    rdfs:label "Targets for consumer impacts"@ar,
+        "Targets for consumer impacts (Deutsch)"@de,
+        "Targets for consumer impacts"@en,
+        "Targets for consumer impacts (Español)"@es,
+        "Targets for consumer impacts"@id,
+        "Targets for consumer impacts (Italiano)"@it,
+        "Targets for consumer impacts (日本語)"@ja,
+        "Targets for consumer impacts (한국어)"@ko,
+        "Targets for consumer impacts (Nederlands)"@nl,
+        "Targets for consumer impacts (中文)"@zh ;
+    rdfs:comment "ESRS disclosure requirement S4-5."@en ;
+    av-std:requirementCode "S4-5" ;
+    av-std:requirementTitle "Targets for consumer impacts" .
+
+esrs:S2_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS S2 Workers in the قيمة Chain"@ar,
+        "ESRS S2 Workers in the Value Chain (Deutsch)"@de,
+        "ESRS S2 Workers in the Value Chain"@en,
+        "ESRS S2 Workers in the Value Chain (Español)"@es,
+        "ESRS S2 Workers in the Value Chain"@id,
+        "ESRS S2 Workers in the Value Chain (Italiano)"@it,
+        "ESRS S2 Workers in the Value Chain (日本語)"@ja,
+        "ESRS S2 Workers in the Value Chain (한국어)"@ko,
+        "ESRS S2 Workers in the Value Chain (Nederlands)"@nl,
+        "ESRS S2 Workers in the Value Chain (中文)"@zh ;
+    dc:identifier "S2" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "S2" ;
+    av-core:standardVersion "2023" .
+
+esrs:S3_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS S3 Affected Communities"@ar,
+        "ESRS S3 Affected Communities (Deutsch)"@de,
+        "ESRS S3 Affected Communities"@en,
+        "ESRS S3 Affected Communities (Español)"@es,
+        "ESRS S3 Affected Communities"@id,
+        "ESRS S3 Affected Communities (Italiano)"@it,
+        "ESRS S3 Affected Communities (日本語)"@ja,
+        "ESRS S3 Affected Communities (한국어)"@ko,
+        "ESRS S3 Affected Communities (Nederlands)"@nl,
+        "ESRS S3 Affected Communities (中文)"@zh ;
+    dc:identifier "S3" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "S3" ;
+    av-core:standardVersion "2023" .
+
+esrs:S4_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS S4 Consumers and End-users"@ar,
+        "ESRS S4 Consumers and End-users (Deutsch)"@de,
+        "ESRS S4 Consumers and End-users"@en,
+        "ESRS S4 Consumers and End-users (Español)"@es,
+        "ESRS S4 Consumers and End-users"@id,
+        "ESRS S4 Consumers and End-users (Italiano)"@it,
+        "ESRS S4 Consumers and End-users (日本語)"@ja,
+        "ESRS S4 Consumers and End-users (한국어)"@ko,
+        "ESRS S4 Consumers and End-users (Nederlands)"@nl,
+        "ESRS S4 Consumers and End-users (中文)"@zh ;
+    dc:identifier "S4" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "S4" ;
+    av-core:standardVersion "2023" .
+
+esrs:ESRS2_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS 2 General Disclosures"@ar,
+        "ESRS 2 General Disclosures (Deutsch)"@de,
+        "ESRS 2 General Disclosures"@en,
+        "ESRS 2 General Disclosures (Español)"@es,
+        "ESRS 2 General Disclosures"@id,
+        "ESRS 2 General Disclosures (Italiano)"@it,
+        "ESRS 2 General Disclosures (日本語)"@ja,
+        "ESRS 2 General Disclosures (한국어)"@ko,
+        "ESRS 2 General Disclosures (Nederlands)"@nl,
+        "ESRS 2 General Disclosures (中文)"@zh ;
+    dc:identifier "ESRS2" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "ESRS2" ;
+    av-core:standardVersion "2023" .
+
+esrs:E3_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS E3 Water and Marine Resources"@ar,
+        "ESRS E3 Water and Marine Resources (Deutsch)"@de,
+        "ESRS E3 Water and Marine Resources"@en,
+        "ESRS E3 Water and Marine Resources (Español)"@es,
+        "ESRS E3 Water and Marine Resources"@id,
+        "ESRS E3 Water and Marine Resources (Italiano)"@it,
+        "ESRS E3 Water and Marine Resources (日本語)"@ja,
+        "ESRS E3 Water and Marine Resources (한국어)"@ko,
+        "ESRS E3 Water and Marine Resources (Nederlands)"@nl,
+        "ESRS E3 Water and Marine Resources (中文)"@zh ;
+    dc:identifier "E3" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "E3" ;
+    av-core:standardVersion "2023" .
+
+esrs:E2_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS E2 Pollution"@ar,
+        "ESRS E2 Pollution (Deutsch)"@de,
+        "ESRS E2 Pollution"@en,
+        "ESRS E2 Pollution (Español)"@es,
+        "ESRS E2 Pollution"@id,
+        "ESRS E2 Pollution (Italiano)"@it,
+        "ESRS E2 Pollution (日本語)"@ja,
+        "ESRS E2 Pollution (한국어)"@ko,
+        "ESRS E2 Pollution (Nederlands)"@nl,
+        "ESRS E2 Pollution (中文)"@zh ;
+    dc:identifier "E2" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "E2" ;
+    av-core:standardVersion "2023" .
+
+esrs:E4_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS E4 Biodiversity and Ecosystems"@ar,
+        "ESRS E4 Biodiversity and Ecosystems (Deutsch)"@de,
+        "ESRS E4 Biodiversity and Ecosystems"@en,
+        "ESRS E4 Biodiversity and Ecosystems (Español)"@es,
+        "ESRS E4 Biodiversity and Ecosystems"@id,
+        "ESRS E4 Biodiversity and Ecosystems (Italiano)"@it,
+        "ESRS E4 Biodiversity and Ecosystems (日本語)"@ja,
+        "ESRS E4 Biodiversity and Ecosystems (한국어)"@ko,
+        "ESRS E4 Biodiversity and Ecosystems (Nederlands)"@nl,
+        "ESRS E4 Biodiversity and Ecosystems (中文)"@zh ;
+    dc:identifier "E4" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "E4" ;
+    av-core:standardVersion "2023" .
+
+esrs:E5_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS E5 Resource Use and Circular Economy"@ar,
+        "ESRS E5 Resource Use and Circular Economy (Deutsch)"@de,
+        "ESRS E5 Resource Use and Circular Economy"@en,
+        "ESRS E5 Resource Use and Circular Economy (Español)"@es,
+        "ESRS E5 Resource Use and Circular Economy"@id,
+        "ESRS E5 Resource Use and Circular Economy (Italiano)"@it,
+        "ESRS E5 Resource Use and Circular Economy (日本語)"@ja,
+        "ESRS E5 Resource Use and Circular Economy (한국어)"@ko,
+        "ESRS E5 Resource Use and Circular Economy (Nederlands)"@nl,
+        "ESRS E5 Resource Use and Circular Economy (中文)"@zh ;
+    dc:identifier "E5" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "E5" ;
+    av-core:standardVersion "2023" .
+
+esrs:G1_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS G1 Business Conduct"@ar,
+        "ESRS G1 Business Conduct (Deutsch)"@de,
+        "ESRS G1 Business Conduct"@en,
+        "ESRS G1 Business Conduct (Español)"@es,
+        "ESRS G1 Business Conduct"@id,
+        "ESRS G1 Business Conduct (Italiano)"@it,
+        "ESRS G1 Business Conduct (日本語)"@ja,
+        "ESRS G1 Business Conduct (한국어)"@ko,
+        "ESRS G1 Business Conduct (Nederlands)"@nl,
+        "ESRS G1 Business Conduct (中文)"@zh ;
+    dc:identifier "G1" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "G1" ;
+    av-core:standardVersion "2023" .
+
+esrs:S1_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS S1 Own Workforce"@ar,
+        "ESRS S1 Own Workforce (Deutsch)"@de,
+        "ESRS S1 Own Workforce"@en,
+        "ESRS S1 Own Workforce (Español)"@es,
+        "ESRS S1 Own Workforce"@id,
+        "ESRS S1 Own Workforce (Italiano)"@it,
+        "ESRS S1 Own Workforce (日本語)"@ja,
+        "ESRS S1 Own Workforce (한국어)"@ko,
+        "ESRS S1 Own Workforce (Nederlands)"@nl,
+        "ESRS S1 Own Workforce (中文)"@zh ;
+    dc:identifier "S1" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "S1" ;
+    av-core:standardVersion "2023" .
+
+esrs:E1_Standard a owl:NamedIndividual,
+        av-core:Standard ;
+    rdfs:label "ESRS E1 المناخ Change"@ar,
+        "ESRS E1 Climate Change (Deutsch)"@de,
+        "ESRS E1 Climate Change"@en,
+        "ESRS E1 Climate Change (Español)"@es,
+        "ESRS E1 Climate Change"@id,
+        "ESRS E1 Climate Change (Italiano)"@it,
+        "ESRS E1 Climate Change (日本語)"@ja,
+        "ESRS E1 Climate Change (한국어)"@ko,
+        "ESRS E1 Climate Change (Nederlands)"@nl,
+        "ESRS E1 Climate Change (中文)"@zh ;
+    dc:identifier "E1" ;
+    av-core:isPartOfFramework av-core:ESRSFramework ;
+    av-core:standardCode "E1" ;
+    av-core:standardVersion "2023" .
+

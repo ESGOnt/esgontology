@@ -1,0 +1,6 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?indicator ?unit WHERE {
+  ?indicator av-std:hasUnit ?unit .
+}
+ORDER BY ?indicator

@@ -1,0 +1,621 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ifrs: <https://annasvijaya.com/reference/ifrs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-ref:ifrs a owl:Ontology ;
+    rdfs:label "AV ESG IFRS Reference البيانات"@ar,
+        "AV ESG IFRS Reference Data (Deutsch)"@de,
+        "AV ESG IFRS Reference Data"@en,
+        "AV ESG IFRS Reference Data (Español)"@es,
+        "AV ESG IFRS Reference Data"@id,
+        "AV ESG IFRS Reference Data (Italiano)"@it,
+        "AV ESG IFRS Reference Data (日本語)"@ja,
+        "AV ESG IFRS Reference Data (한국어)"@ko,
+        "AV ESG IFRS Reference Data (Nederlands)"@nl,
+        "AV ESG IFRS Reference Data (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Reference IFRS Sustainability disclosure catalog hardened with ISSB-oriented provenance metadata."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://www.ifrs.org/issued-standards/ifrs-sustainability-standards/> ;
+    vann:preferredNamespacePrefix "ifrs" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/ifrs#" ;
+    rdfs:comment "Shared IFRS S1 and IFRS S2 indicator individuals aligned with ISSB climate disclosure structure."@en ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/reference/ifrs/1.1.0> .
+
+ifrs:S1_Gen1 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:QualitativeIndicator ;
+    rdfs:label "General الاستدامة disclosures framework"@ar,
+        "General sustainability disclosures framework (Deutsch)"@de,
+        "General sustainability disclosures framework"@en,
+        "General sustainability disclosures framework (Español)"@es,
+        "General sustainability disclosures framework"@id,
+        "General sustainability disclosures framework (Italiano)"@it,
+        "General sustainability disclosures framework (日本語)"@ja,
+        "General sustainability disclosures framework (한국어)"@ko,
+        "General sustainability disclosures framework (Nederlands)"@nl,
+        "General sustainability disclosures framework (中文)"@zh ;
+    dc:identifier "S1-Gen1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S1-Gen1."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_SustainabilityFramework ;
+    av-std:inIFRSDisclosure ifrs:DISC_S1_Gen1 ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+ifrs:S1_Gen2 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:RiskDisclosureIndicator ;
+    rdfs:label "Significant الاستدامة related risks and opportunities"@ar,
+        "Significant sustainability related risks and opportunities (Deutsch)"@de,
+        "Significant sustainability related risks and opportunities"@en,
+        "Significant sustainability related risks and opportunities (Español)"@es,
+        "Significant sustainability related risks and opportunities"@id,
+        "Significant sustainability related risks and opportunities (Italiano)"@it,
+        "Significant sustainability related risks and opportunities (日本語)"@ja,
+        "Significant sustainability related risks and opportunities (한국어)"@ko,
+        "Significant sustainability related risks and opportunities (Nederlands)"@nl,
+        "Significant sustainability related risks and opportunities (中文)"@zh ;
+    dc:identifier "S1-Gen2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S1-Gen2."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_SustainabilityRisksOpportunities ;
+    av-std:inIFRSDisclosure ifrs:DISC_S1_Gen2 ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+ifrs:S1_Gen3 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:QuantitativeIndicator ;
+    rdfs:label "الاستدامة related financial information"@ar,
+        "Sustainability related financial information (Deutsch)"@de,
+        "Sustainability related financial information"@en,
+        "Sustainability related financial information (Español)"@es,
+        "Sustainability related financial information"@id,
+        "Sustainability related financial information (Italiano)"@it,
+        "Sustainability related financial information (日本語)"@ja,
+        "Sustainability related financial information (한국어)"@ko,
+        "Sustainability related financial information (Nederlands)"@nl,
+        "Sustainability related financial information (中文)"@zh ;
+    dc:identifier "S1-Gen3" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    qudt:hasUnit unit:USD ;
+    rdfs:comment "IFRS sustainability disclosure for S1-Gen3."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_SustainabilityFinancialInfo ;
+    av-std:inIFRSDisclosure ifrs:DISC_S1_Gen3 ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+ifrs:S2_29 a owl:NamedIndividual,
+        av-std:GHGEmissionIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "GHG emissions Scope 1 2 3"@ar,
+        "GHG emissions Scope 1 2 3 (Deutsch)"@de,
+        "GHG emissions Scope 1 2 3"@en,
+        "GHG emissions Scope 1 2 3 (Español)"@es,
+        "GHG emissions Scope 1 2 3"@id,
+        "GHG emissions Scope 1 2 3 (Italiano)"@it,
+        "GHG emissions Scope 1 2 3 (日本語)"@ja,
+        "GHG emissions Scope 1 2 3 (한국어)"@ko,
+        "GHG emissions Scope 1 2 3 (Nederlands)"@nl,
+        "GHG emissions Scope 1 2 3 (中文)"@zh ;
+    dc:identifier "S2-29" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "IFRS S2 climate metric synchronized with financed-emissions and climate metrics crosswalk usage in Batch 6."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TotalGHG ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_29 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_30 a owl:NamedIndividual,
+        av-std:ClimateIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "المناخ related الانتقال plan"@ar,
+        "Climate related transition plan (Deutsch)"@de,
+        "Climate related transition plan"@en,
+        "Climate related transition plan (Español)"@es,
+        "Climate related transition plan"@id,
+        "Climate related transition plan (Italiano)"@it,
+        "Climate related transition plan (日本語)"@ja,
+        "Climate related transition plan (한국어)"@ko,
+        "Climate related transition plan (Nederlands)"@nl,
+        "Climate related transition plan (中文)"@zh ;
+    dc:identifier "S2-30" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-30."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateTransitionPlan ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_30 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_31 a owl:NamedIndividual,
+        av-std:GHGEmissionIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "Carbon credits used"@ar,
+        "Carbon credits used (Deutsch)"@de,
+        "Carbon credits used"@en,
+        "Carbon credits used (Español)"@es,
+        "Carbon credits used"@id,
+        "Carbon credits used (Italiano)"@it,
+        "Carbon credits used (日本語)"@ja,
+        "Carbon credits used (한국어)"@ko,
+        "Carbon credits used (Nederlands)"@nl,
+        "Carbon credits used (中文)"@zh ;
+    dc:identifier "S2-31" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "IFRS sustainability disclosure for S2-31."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CarbonCreditsUsed ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_31 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_32 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:InternalCarbonPriceIndicator ;
+    rdfs:label "Internal carbon price"@ar,
+        "Internal carbon price (Deutsch)"@de,
+        "Internal carbon price"@en,
+        "Internal carbon price (Español)"@es,
+        "Internal carbon price"@id,
+        "Internal carbon price (Italiano)"@it,
+        "Internal carbon price (日本語)"@ja,
+        "Internal carbon price (한국어)"@ko,
+        "Internal carbon price (Nederlands)"@nl,
+        "Internal carbon price (中文)"@zh ;
+    dc:identifier "S2-32" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:USD-PER-Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "IFRS sustainability disclosure for S2-32."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_InternalCarbonPrice ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_32 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_33 a owl:NamedIndividual,
+        av-std:GHGReductionTargetIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "المناخ targets"@ar,
+        "Climate targets (Deutsch)"@de,
+        "Climate targets"@en,
+        "Climate targets (Español)"@es,
+        "Climate targets"@id,
+        "Climate targets (Italiano)"@it,
+        "Climate targets (日本語)"@ja,
+        "Climate targets (한국어)"@ko,
+        "Climate targets (Nederlands)"@nl,
+        "Climate targets (中文)"@zh ;
+    dc:identifier "S2-33" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "IFRS sustainability disclosure for S2-33."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateTargets ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_33 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_Gov1 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDGovernanceIndicator ;
+    rdfs:label "Governance board oversight of المناخ مخاطر"@ar,
+        "Governance board oversight of climate risk (Deutsch)"@de,
+        "Governance board oversight of climate risk"@en,
+        "Governance board oversight of climate risk (Español)"@es,
+        "Governance board oversight of climate risk"@id,
+        "Governance board oversight of climate risk (Italiano)"@it,
+        "Governance board oversight of climate risk (日本語)"@ja,
+        "Governance board oversight of climate risk (한국어)"@ko,
+        "Governance board oversight of climate risk (Nederlands)"@nl,
+        "Governance board oversight of climate risk (中文)"@zh ;
+    dc:identifier "S2-Gov1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Gov1."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ESG_Governance ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Gov1 ;
+    av-std:measuresCoreTopic av-core:ClimateGovernance .
+
+ifrs:S2_Gov2 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDGovernanceIndicator ;
+    rdfs:label "Management role in المناخ مخاطر"@ar,
+        "Management role in climate risk (Deutsch)"@de,
+        "Management role in climate risk"@en,
+        "Management role in climate risk (Español)"@es,
+        "Management role in climate risk"@id,
+        "Management role in climate risk (Italiano)"@it,
+        "Management role in climate risk (日本語)"@ja,
+        "Management role in climate risk (한국어)"@ko,
+        "Management role in climate risk (Nederlands)"@nl,
+        "Management role in climate risk (中文)"@zh ;
+    dc:identifier "S2-Gov2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Gov2."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateManagementRole ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Gov2 ;
+    av-std:measuresCoreTopic av-core:ClimateGovernance .
+
+ifrs:S2_Risk1 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDRiskManagementIndicator ;
+    rdfs:label "المناخ مخاطر management processes"@ar,
+        "Climate risk management processes (Deutsch)"@de,
+        "Climate risk management processes"@en,
+        "Climate risk management processes (Español)"@es,
+        "Climate risk management processes"@id,
+        "Climate risk management processes (Italiano)"@it,
+        "Climate risk management processes (日本語)"@ja,
+        "Climate risk management processes (한국어)"@ko,
+        "Climate risk management processes (Nederlands)"@nl,
+        "Climate risk management processes (中文)"@zh ;
+    dc:identifier "S2-Risk1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Risk1."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateRiskProcess ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Risk1 ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+ifrs:S2_Risk2 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDRiskManagementIndicator ;
+    rdfs:label "Integration into overall مخاطر management"@ar,
+        "Integration into overall risk management (Deutsch)"@de,
+        "Integration into overall risk management"@en,
+        "Integration into overall risk management (Español)"@es,
+        "Integration into overall risk management"@id,
+        "Integration into overall risk management (Italiano)"@it,
+        "Integration into overall risk management (日本語)"@ja,
+        "Integration into overall risk management (한국어)"@ko,
+        "Integration into overall risk management (Nederlands)"@nl,
+        "Integration into overall risk management (中文)"@zh ;
+    dc:identifier "S2-Risk2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Risk2."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_IntegratedRiskManagement ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Risk2 ;
+    av-std:measuresCoreTopic av-core:RiskManagement .
+
+ifrs:S2_Str1 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDStrategyIndicator ;
+    rdfs:label "المناخ risks and opportunities identified"@ar,
+        "Climate risks and opportunities identified (Deutsch)"@de,
+        "Climate risks and opportunities identified"@en,
+        "Climate risks and opportunities identified (Español)"@es,
+        "Climate risks and opportunities identified"@id,
+        "Climate risks and opportunities identified (Italiano)"@it,
+        "Climate risks and opportunities identified (日本語)"@ja,
+        "Climate risks and opportunities identified (한국어)"@ko,
+        "Climate risks and opportunities identified (Nederlands)"@nl,
+        "Climate risks and opportunities identified (中文)"@zh ;
+    dc:identifier "S2-Str1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Str1."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_TransitionRiskOpportunity ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Str1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_Str2 a owl:NamedIndividual,
+        av-std:IFRSIndicator,
+        av-std:TCFDStrategyIndicator ;
+    rdfs:label "Effects on business model and قيمة chain"@ar,
+        "Effects on business model and value chain (Deutsch)"@de,
+        "Effects on business model and value chain"@en,
+        "Effects on business model and value chain (Español)"@es,
+        "Effects on business model and value chain"@id,
+        "Effects on business model and value chain (Italiano)"@it,
+        "Effects on business model and value chain (日本語)"@ja,
+        "Effects on business model and value chain (한국어)"@ko,
+        "Effects on business model and value chain (Nederlands)"@nl,
+        "Effects on business model and value chain (中文)"@zh ;
+    dc:identifier "S2-Str2" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Str2."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_BusinessModelClimateEffects ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Str2 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_Str3 a owl:NamedIndividual,
+        av-std:ClimateScenarioIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "المناخ scenario analysis 1.5C 2C 4C"@ar,
+        "Climate scenario analysis 1.5C 2C 4C (Deutsch)"@de,
+        "Climate scenario analysis 1.5C 2C 4C"@en,
+        "Climate scenario analysis 1.5C 2C 4C (Español)"@es,
+        "Climate scenario analysis 1.5C 2C 4C"@id,
+        "Climate scenario analysis 1.5C 2C 4C (Italiano)"@it,
+        "Climate scenario analysis 1.5C 2C 4C (日本語)"@ja,
+        "Climate scenario analysis 1.5C 2C 4C (한국어)"@ko,
+        "Climate scenario analysis 1.5C 2C 4C (Nederlands)"@nl,
+        "Climate scenario analysis 1.5C 2C 4C (中文)"@zh ;
+    dc:identifier "S2-Str3" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Str3."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateScenarioAnalysis ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Str3 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:S2_Str4 a owl:NamedIndividual,
+        av-std:ClimateScenarioIndicator,
+        av-std:IFRSIndicator ;
+    rdfs:label "المناخ resilience تقييم"@ar,
+        "Climate resilience assessment (Deutsch)"@de,
+        "Climate resilience assessment"@en,
+        "Climate resilience assessment (Español)"@es,
+        "Climate resilience assessment"@id,
+        "Climate resilience assessment (Italiano)"@it,
+        "Climate resilience assessment (日本語)"@ja,
+        "Climate resilience assessment (한국어)"@ko,
+        "Climate resilience assessment (Nederlands)"@nl,
+        "Climate resilience assessment (中文)"@zh ;
+    dc:identifier "S2-Str4" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "IFRS sustainability disclosure for S2-Str4."@en ;
+    av-std:hasApplicability av-std:Mandatory ;
+    av-std:hasCoreIndicator av-std:CI_ClimateResilience ;
+    av-std:inIFRSDisclosure ifrs:DISC_S2_Str4 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+ifrs:DISC_S1_Gen1 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "General الاستدامة disclosures framework"@ar,
+        "General sustainability disclosures framework (Deutsch)"@de,
+        "General sustainability disclosures framework"@en,
+        "General sustainability disclosures framework (Español)"@es,
+        "General sustainability disclosures framework"@id,
+        "General sustainability disclosures framework (Italiano)"@it,
+        "General sustainability disclosures framework (日本語)"@ja,
+        "General sustainability disclosures framework (한국어)"@ko,
+        "General sustainability disclosures framework (Nederlands)"@nl,
+        "General sustainability disclosures framework (中文)"@zh ;
+    av-std:ifrsCode "S1-Gen1" ;
+    av-std:ifrsTitle "General sustainability disclosures framework" .
+
+ifrs:DISC_S1_Gen2 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Significant الاستدامة related risks and opportunities"@ar,
+        "Significant sustainability related risks and opportunities (Deutsch)"@de,
+        "Significant sustainability related risks and opportunities"@en,
+        "Significant sustainability related risks and opportunities (Español)"@es,
+        "Significant sustainability related risks and opportunities"@id,
+        "Significant sustainability related risks and opportunities (Italiano)"@it,
+        "Significant sustainability related risks and opportunities (日本語)"@ja,
+        "Significant sustainability related risks and opportunities (한국어)"@ko,
+        "Significant sustainability related risks and opportunities (Nederlands)"@nl,
+        "Significant sustainability related risks and opportunities (中文)"@zh ;
+    av-std:ifrsCode "S1-Gen2" ;
+    av-std:ifrsTitle "Significant sustainability related risks and opportunities" .
+
+ifrs:DISC_S1_Gen3 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "الاستدامة related financial information"@ar,
+        "Sustainability related financial information (Deutsch)"@de,
+        "Sustainability related financial information"@en,
+        "Sustainability related financial information (Español)"@es,
+        "Sustainability related financial information"@id,
+        "Sustainability related financial information (Italiano)"@it,
+        "Sustainability related financial information (日本語)"@ja,
+        "Sustainability related financial information (한국어)"@ko,
+        "Sustainability related financial information (Nederlands)"@nl,
+        "Sustainability related financial information (中文)"@zh ;
+    av-std:ifrsCode "S1-Gen3" ;
+    av-std:ifrsTitle "Sustainability related financial information" .
+
+ifrs:DISC_S2_29 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "GHG emissions Scope 1 2 3"@ar,
+        "GHG emissions Scope 1 2 3 (Deutsch)"@de,
+        "GHG emissions Scope 1 2 3"@en,
+        "GHG emissions Scope 1 2 3 (Español)"@es,
+        "GHG emissions Scope 1 2 3"@id,
+        "GHG emissions Scope 1 2 3 (Italiano)"@it,
+        "GHG emissions Scope 1 2 3 (日本語)"@ja,
+        "GHG emissions Scope 1 2 3 (한국어)"@ko,
+        "GHG emissions Scope 1 2 3 (Nederlands)"@nl,
+        "GHG emissions Scope 1 2 3 (中文)"@zh ;
+    av-std:ifrsCode "S2-29" ;
+    av-std:ifrsTitle "GHG emissions Scope 1 2 3" .
+
+ifrs:DISC_S2_30 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ related الانتقال plan"@ar,
+        "Climate related transition plan (Deutsch)"@de,
+        "Climate related transition plan"@en,
+        "Climate related transition plan (Español)"@es,
+        "Climate related transition plan"@id,
+        "Climate related transition plan (Italiano)"@it,
+        "Climate related transition plan (日本語)"@ja,
+        "Climate related transition plan (한국어)"@ko,
+        "Climate related transition plan (Nederlands)"@nl,
+        "Climate related transition plan (中文)"@zh ;
+    av-std:ifrsCode "S2-30" ;
+    av-std:ifrsTitle "Climate related transition plan" .
+
+ifrs:DISC_S2_31 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Carbon credits used"@ar,
+        "Carbon credits used (Deutsch)"@de,
+        "Carbon credits used"@en,
+        "Carbon credits used (Español)"@es,
+        "Carbon credits used"@id,
+        "Carbon credits used (Italiano)"@it,
+        "Carbon credits used (日本語)"@ja,
+        "Carbon credits used (한국어)"@ko,
+        "Carbon credits used (Nederlands)"@nl,
+        "Carbon credits used (中文)"@zh ;
+    av-std:ifrsCode "S2-31" ;
+    av-std:ifrsTitle "Carbon credits used" .
+
+ifrs:DISC_S2_32 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Internal carbon price"@ar,
+        "Internal carbon price (Deutsch)"@de,
+        "Internal carbon price"@en,
+        "Internal carbon price (Español)"@es,
+        "Internal carbon price"@id,
+        "Internal carbon price (Italiano)"@it,
+        "Internal carbon price (日本語)"@ja,
+        "Internal carbon price (한국어)"@ko,
+        "Internal carbon price (Nederlands)"@nl,
+        "Internal carbon price (中文)"@zh ;
+    av-std:ifrsCode "S2-32" ;
+    av-std:ifrsTitle "Internal carbon price" .
+
+ifrs:DISC_S2_33 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ targets"@ar,
+        "Climate targets (Deutsch)"@de,
+        "Climate targets"@en,
+        "Climate targets (Español)"@es,
+        "Climate targets"@id,
+        "Climate targets (Italiano)"@it,
+        "Climate targets (日本語)"@ja,
+        "Climate targets (한국어)"@ko,
+        "Climate targets (Nederlands)"@nl,
+        "Climate targets (中文)"@zh ;
+    av-std:ifrsCode "S2-33" ;
+    av-std:ifrsTitle "Climate targets" .
+
+ifrs:DISC_S2_Gov1 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Governance board oversight of المناخ مخاطر"@ar,
+        "Governance board oversight of climate risk (Deutsch)"@de,
+        "Governance board oversight of climate risk"@en,
+        "Governance board oversight of climate risk (Español)"@es,
+        "Governance board oversight of climate risk"@id,
+        "Governance board oversight of climate risk (Italiano)"@it,
+        "Governance board oversight of climate risk (日本語)"@ja,
+        "Governance board oversight of climate risk (한국어)"@ko,
+        "Governance board oversight of climate risk (Nederlands)"@nl,
+        "Governance board oversight of climate risk (中文)"@zh ;
+    av-std:ifrsCode "S2-Gov1" ;
+    av-std:ifrsTitle "Governance board oversight of climate risk" .
+
+ifrs:DISC_S2_Gov2 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Management role in المناخ مخاطر"@ar,
+        "Management role in climate risk (Deutsch)"@de,
+        "Management role in climate risk"@en,
+        "Management role in climate risk (Español)"@es,
+        "Management role in climate risk"@id,
+        "Management role in climate risk (Italiano)"@it,
+        "Management role in climate risk (日本語)"@ja,
+        "Management role in climate risk (한국어)"@ko,
+        "Management role in climate risk (Nederlands)"@nl,
+        "Management role in climate risk (中文)"@zh ;
+    av-std:ifrsCode "S2-Gov2" ;
+    av-std:ifrsTitle "Management role in climate risk" .
+
+ifrs:DISC_S2_Risk1 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ مخاطر management processes"@ar,
+        "Climate risk management processes (Deutsch)"@de,
+        "Climate risk management processes"@en,
+        "Climate risk management processes (Español)"@es,
+        "Climate risk management processes"@id,
+        "Climate risk management processes (Italiano)"@it,
+        "Climate risk management processes (日本語)"@ja,
+        "Climate risk management processes (한국어)"@ko,
+        "Climate risk management processes (Nederlands)"@nl,
+        "Climate risk management processes (中文)"@zh ;
+    av-std:ifrsCode "S2-Risk1" ;
+    av-std:ifrsTitle "Climate risk management processes" .
+
+ifrs:DISC_S2_Risk2 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Integration into overall مخاطر management"@ar,
+        "Integration into overall risk management (Deutsch)"@de,
+        "Integration into overall risk management"@en,
+        "Integration into overall risk management (Español)"@es,
+        "Integration into overall risk management"@id,
+        "Integration into overall risk management (Italiano)"@it,
+        "Integration into overall risk management (日本語)"@ja,
+        "Integration into overall risk management (한국어)"@ko,
+        "Integration into overall risk management (Nederlands)"@nl,
+        "Integration into overall risk management (中文)"@zh ;
+    av-std:ifrsCode "S2-Risk2" ;
+    av-std:ifrsTitle "Integration into overall risk management" .
+
+ifrs:DISC_S2_Str1 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ risks and opportunities identified"@ar,
+        "Climate risks and opportunities identified (Deutsch)"@de,
+        "Climate risks and opportunities identified"@en,
+        "Climate risks and opportunities identified (Español)"@es,
+        "Climate risks and opportunities identified"@id,
+        "Climate risks and opportunities identified (Italiano)"@it,
+        "Climate risks and opportunities identified (日本語)"@ja,
+        "Climate risks and opportunities identified (한국어)"@ko,
+        "Climate risks and opportunities identified (Nederlands)"@nl,
+        "Climate risks and opportunities identified (中文)"@zh ;
+    av-std:ifrsCode "S2-Str1" ;
+    av-std:ifrsTitle "Climate risks and opportunities identified" .
+
+ifrs:DISC_S2_Str2 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "Effects on business model and قيمة chain"@ar,
+        "Effects on business model and value chain (Deutsch)"@de,
+        "Effects on business model and value chain"@en,
+        "Effects on business model and value chain (Español)"@es,
+        "Effects on business model and value chain"@id,
+        "Effects on business model and value chain (Italiano)"@it,
+        "Effects on business model and value chain (日本語)"@ja,
+        "Effects on business model and value chain (한국어)"@ko,
+        "Effects on business model and value chain (Nederlands)"@nl,
+        "Effects on business model and value chain (中文)"@zh ;
+    av-std:ifrsCode "S2-Str2" ;
+    av-std:ifrsTitle "Effects on business model and value chain" .
+
+ifrs:DISC_S2_Str3 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ scenario analysis 1.5C 2C 4C"@ar,
+        "Climate scenario analysis 1.5C 2C 4C (Deutsch)"@de,
+        "Climate scenario analysis 1.5C 2C 4C"@en,
+        "Climate scenario analysis 1.5C 2C 4C (Español)"@es,
+        "Climate scenario analysis 1.5C 2C 4C"@id,
+        "Climate scenario analysis 1.5C 2C 4C (Italiano)"@it,
+        "Climate scenario analysis 1.5C 2C 4C (日本語)"@ja,
+        "Climate scenario analysis 1.5C 2C 4C (한국어)"@ko,
+        "Climate scenario analysis 1.5C 2C 4C (Nederlands)"@nl,
+        "Climate scenario analysis 1.5C 2C 4C (中文)"@zh ;
+    av-std:ifrsCode "S2-Str3" ;
+    av-std:ifrsTitle "Climate scenario analysis 1.5C 2C 4C" .
+
+ifrs:DISC_S2_Str4 a owl:NamedIndividual,
+        av-std:IFRSDisclosure ;
+    rdfs:label "المناخ resilience تقييم"@ar,
+        "Climate resilience assessment (Deutsch)"@de,
+        "Climate resilience assessment"@en,
+        "Climate resilience assessment (Español)"@es,
+        "Climate resilience assessment"@id,
+        "Climate resilience assessment (Italiano)"@it,
+        "Climate resilience assessment (日本語)"@ja,
+        "Climate resilience assessment (한국어)"@ko,
+        "Climate resilience assessment (Nederlands)"@nl,
+        "Climate resilience assessment (中文)"@zh ;
+    av-std:ifrsCode "S2-Str4" ;
+    av-std:ifrsTitle "Climate resilience assessment" .
+

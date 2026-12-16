@@ -1,0 +1,974 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sasb: <https://annasvijaya.com/reference/sasb#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-core:GeneralSector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "General sector"@ar,
+        "General sector (Deutsch)"@de,
+        "General sector"@en,
+        "General sector (Español)"@es,
+        "Sektor umum"@id,
+        "General sector (Italiano)"@it,
+        "General sector (日本語)"@ja,
+        "General sector (한국어)"@ko,
+        "General sector (Nederlands)"@nl,
+        "General sector (中文)"@zh ;
+    dc:identifier "general" ;
+    rdfs:comment "Fallback sector classification individual for tenants outside the four demo overlays."@en .
+
+av-ref:sasb a owl:Ontology ;
+    rdfs:label "AV ESG SASB Reference البيانات"@ar,
+        "AV ESG SASB Reference Data (Deutsch)"@de,
+        "AV ESG SASB Reference Data"@en,
+        "AV ESG SASB Reference Data (Español)"@es,
+        "AV ESG SASB Reference Data"@id,
+        "AV ESG SASB Reference Data (Italiano)"@it,
+        "AV ESG SASB Reference Data (日本語)"@ja,
+        "AV ESG SASB Reference Data (한국어)"@ko,
+        "AV ESG SASB Reference Data (Nederlands)"@nl,
+        "AV ESG SASB Reference Data (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Reference SASB metric catalog hardened with sector-scoping metadata for production use."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://sasb.ifrs.org/standards/> ;
+    vann:preferredNamespacePrefix "sasb" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/sasb#" ;
+    rdfs:comment "Shared SASB sector-specific metric individuals scoped by sectorProfile and sector taxonomy."@en ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards>,
+        av-ref:sector-taxonomy ;
+    owl:versionIRI <https://annasvijaya.com/reference/sasb/1.1.0> .
+
+sasb:CG_HP_130a1 a owl:NamedIndividual,
+        av-std:MaterialConsumptionIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBRetailIndicator ;
+    rdfs:label "Weight of packaging percent from recycled certified"@ar,
+        "Weight of packaging percent from recycled certified (Deutsch)"@de,
+        "Weight of packaging percent from recycled certified"@en,
+        "Weight of packaging percent from recycled certified (Español)"@es,
+        "Weight of packaging percent from recycled certified"@id,
+        "Weight of packaging percent from recycled certified (Italiano)"@it,
+        "Weight of packaging percent from recycled certified (日本語)"@ja,
+        "Weight of packaging percent from recycled certified (한국어)"@ko,
+        "Weight of packaging percent from recycled certified (Nederlands)"@nl,
+        "Weight of packaging percent from recycled certified (中文)"@zh ;
+    dc:identifier "CG-HP-130a1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "SASB sector-specific accounting metric for CG-HP-130a1."@en ;
+    av-std:appliesTo av-core:RetailSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_PackagingWeight ;
+    av-std:inSASBMetric sasb:METRIC_CG_HP_130a1 ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+sasb:CG_HP_250a1 a owl:NamedIndividual,
+        av-std:SASBIndicator,
+        av-std:SASBRetailIndicator,
+        av-std:SupplierAuditIndicator ;
+    rdfs:label "Suppliers with environmental assessments"@ar,
+        "Suppliers with environmental assessments (Deutsch)"@de,
+        "Suppliers with environmental assessments"@en,
+        "Suppliers with environmental assessments (Español)"@es,
+        "Suppliers with environmental assessments"@id,
+        "Suppliers with environmental assessments (Italiano)"@it,
+        "Suppliers with environmental assessments (日本語)"@ja,
+        "Suppliers with environmental assessments (한국어)"@ko,
+        "Suppliers with environmental assessments (Nederlands)"@nl,
+        "Suppliers with environmental assessments (中文)"@zh ;
+    dc:identifier "CG-HP-250a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "SASB sector-specific accounting metric for CG-HP-250a1."@en ;
+    av-std:appliesTo av-core:RetailSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SupplierEnvironmentalAssessment ;
+    av-std:inSASBMetric sasb:METRIC_CG_HP_250a1 ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+sasb:CG_HP_430a1 a owl:NamedIndividual,
+        av-std:InjuryRateIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBRetailIndicator ;
+    rdfs:label "Injuries and fatalities supply chain workers"@ar,
+        "Injuries and fatalities supply chain workers (Deutsch)"@de,
+        "Injuries and fatalities supply chain workers"@en,
+        "Injuries and fatalities supply chain workers (Español)"@es,
+        "Injuries and fatalities supply chain workers"@id,
+        "Injuries and fatalities supply chain workers (Italiano)"@it,
+        "Injuries and fatalities supply chain workers (日本語)"@ja,
+        "Injuries and fatalities supply chain workers (한국어)"@ko,
+        "Injuries and fatalities supply chain workers (Nederlands)"@nl,
+        "Injuries and fatalities supply chain workers (中文)"@zh ;
+    dc:identifier "CG-HP-430a1" ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Supply chain labor condition metric for household and personal products retail chains Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:RetailSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SupplyChainInjuryRate ;
+    av-std:inSASBMetric sasb:METRIC_CG_HP_430a1 ;
+    av-std:measuresCoreTopic av-core:WorkersInValueChain .
+
+sasb:CN_RE_410a1 a owl:NamedIndividual,
+        av-std:ConsumerIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBRetailIndicator ;
+    rdfs:label "Tenant satisfaction score"@ar,
+        "Tenant satisfaction score (Deutsch)"@de,
+        "Tenant satisfaction score"@en,
+        "Tenant satisfaction score (Español)"@es,
+        "Tenant satisfaction score"@id,
+        "Tenant satisfaction score (Italiano)"@it,
+        "Tenant satisfaction score (日本語)"@ja,
+        "Tenant satisfaction score (한국어)"@ko,
+        "Tenant satisfaction score (Nederlands)"@nl,
+        "Tenant satisfaction score (中文)"@zh ;
+    dc:identifier "CN-RE-410a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "SASB sector-specific accounting metric for CN-RE-410a1."@en ;
+    av-std:appliesTo av-core:RetailSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_TenantSatisfaction ;
+    av-std:inSASBMetric sasb:METRIC_CN_RE_410a1 ;
+    av-std:measuresCoreTopic av-core:ConsumersAndEndUsers .
+
+sasb:EM_EP_110a1 a owl:NamedIndividual,
+        av-std:SASBEnergyIndicator,
+        av-std:SASBIndicator,
+        av-std:Scope1Indicator ;
+    rdfs:label "Gross global Scope 1 emissions"@ar,
+        "Gross global Scope 1 emissions (Deutsch)"@de,
+        "Gross global Scope 1 emissions"@en,
+        "Gross global Scope 1 emissions (Español)"@es,
+        "Gross global Scope 1 emissions"@id,
+        "Gross global Scope 1 emissions (Italiano)"@it,
+        "Gross global Scope 1 emissions (日本語)"@ja,
+        "Gross global Scope 1 emissions (한국어)"@ko,
+        "Gross global Scope 1 emissions (Nederlands)"@nl,
+        "Gross global Scope 1 emissions (中文)"@zh ;
+    dc:identifier "EM-EP-110a1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "SASB sector-specific accounting metric for EM-EP-110a1."@en ;
+    av-std:appliesTo av-core:EnergySector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope1_Total ;
+    av-std:inSASBMetric sasb:METRIC_EM_EP_110a1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:EM_EP_110a3 a owl:NamedIndividual,
+        av-std:GHGEmissionIndicator,
+        av-std:SASBEnergyIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Emissions covered under emission limiting regulations"@ar,
+        "Emissions covered under emission limiting regulations (Deutsch)"@de,
+        "Emissions covered under emission limiting regulations"@en,
+        "Emissions covered under emission limiting regulations (Español)"@es,
+        "Emissions covered under emission limiting regulations"@id,
+        "Emissions covered under emission limiting regulations (Italiano)"@it,
+        "Emissions covered under emission limiting regulations (日本語)"@ja,
+        "Emissions covered under emission limiting regulations (한국어)"@ko,
+        "Emissions covered under emission limiting regulations (Nederlands)"@nl,
+        "Emissions covered under emission limiting regulations (中文)"@zh ;
+    dc:identifier "EM-EP-110a3" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "SASB sector-specific accounting metric for EM-EP-110a3."@en ;
+    av-std:appliesTo av-core:EnergySector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EmissionsRegulated ;
+    av-std:inSASBMetric sasb:METRIC_EM_EP_110a3 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:EM_EP_140a1 a owl:NamedIndividual,
+        av-std:SASBEnergyIndicator,
+        av-std:SASBIndicator,
+        av-std:WaterDischargeIndicator ;
+    rdfs:label "Volume of produced water"@ar,
+        "Volume of produced water (Deutsch)"@de,
+        "Volume of produced water"@en,
+        "Volume of produced water (Español)"@es,
+        "Volume of produced water"@id,
+        "Volume of produced water (Italiano)"@it,
+        "Volume of produced water (日本語)"@ja,
+        "Volume of produced water (한국어)"@ko,
+        "Volume of produced water (Nederlands)"@nl,
+        "Volume of produced water (中文)"@zh ;
+    dc:identifier "EM-EP-140a1" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water-related metric for electric utilities and power producers Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:EnergySector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_ProducedWater ;
+    av-std:inSASBMetric sasb:METRIC_EM_EP_140a1 ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+sasb:EM_EP_320a1 a owl:NamedIndividual,
+        av-std:InjuryRateIndicator,
+        av-std:SASBEnergyIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Total recordable incident rate"@ar,
+        "Total recordable incident rate (Deutsch)"@de,
+        "Total recordable incident rate"@en,
+        "Total recordable incident rate (Español)"@es,
+        "Total recordable incident rate"@id,
+        "Total recordable incident rate (Italiano)"@it,
+        "Total recordable incident rate (日本語)"@ja,
+        "Total recordable incident rate (한국어)"@ko,
+        "Total recordable incident rate (Nederlands)"@nl,
+        "Total recordable incident rate (中文)"@zh ;
+    dc:identifier "EM-EP-320a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "SASB sector-specific accounting metric for EM-EP-320a1."@en ;
+    av-std:appliesTo av-core:EnergySector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_TRIR ;
+    av-std:inSASBMetric sasb:METRIC_EM_EP_320a1 ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+sasb:FN_CB_320a1 a owl:NamedIndividual,
+        av-std:EmployeeEngagementIndicator,
+        av-std:SASBBankingIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Employee engagement score"@ar,
+        "Employee engagement score (Deutsch)"@de,
+        "Employee engagement score"@en,
+        "Employee engagement score (Español)"@es,
+        "Employee engagement score"@id,
+        "Employee engagement score (Italiano)"@it,
+        "Employee engagement score (日本語)"@ja,
+        "Employee engagement score (한국어)"@ko,
+        "Employee engagement score (Nederlands)"@nl,
+        "Employee engagement score (中文)"@zh ;
+    dc:identifier "FN-CB-320a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "SASB sector-specific accounting metric for FN-CB-320a1."@en ;
+    av-std:appliesTo av-core:BankingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EmployeeEngagement ;
+    av-std:inSASBMetric sasb:METRIC_FN_CB_320a1 ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+sasb:FN_CB_330a1 a owl:NamedIndividual,
+        av-std:BoardDiversityIndicator,
+        av-std:SASBBankingIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Percentage gender and race ethnicity of leadership"@ar,
+        "Percentage gender and race ethnicity of leadership (Deutsch)"@de,
+        "Percentage gender and race ethnicity of leadership"@en,
+        "Percentage gender and race ethnicity of leadership (Español)"@es,
+        "Percentage gender and race ethnicity of leadership"@id,
+        "Percentage gender and race ethnicity of leadership (Italiano)"@it,
+        "Percentage gender and race ethnicity of leadership (日本語)"@ja,
+        "Percentage gender and race ethnicity of leadership (한국어)"@ko,
+        "Percentage gender and race ethnicity of leadership (Nederlands)"@nl,
+        "Percentage gender and race ethnicity of leadership (中文)"@zh ;
+    dc:identifier "FN-CB-330a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "SASB sector-specific accounting metric for FN-CB-330a1."@en ;
+    av-std:appliesTo av-core:BankingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_LeadershipDiversity ;
+    av-std:inSASBMetric sasb:METRIC_FN_CB_330a1 ;
+    av-std:measuresCoreTopic av-core:DiversityEquityInclusion .
+
+sasb:FN_CB_410a1 a owl:NamedIndividual,
+        av-std:SASBBankingIndicator,
+        av-std:SASBIndicator,
+        av-std:Scope3Category15Indicator ;
+    rdfs:label "Financed emissions absolute by asset class"@ar,
+        "Financed emissions absolute by asset class (Deutsch)"@de,
+        "Financed emissions absolute by asset class"@en,
+        "Financed emissions absolute by asset class (Español)"@es,
+        "Financed emissions absolute by asset class"@id,
+        "Financed emissions absolute by asset class (Italiano)"@it,
+        "Financed emissions absolute by asset class (日本語)"@ja,
+        "Financed emissions absolute by asset class (한국어)"@ko,
+        "Financed emissions absolute by asset class (Nederlands)"@nl,
+        "Financed emissions absolute by asset class (中文)"@zh ;
+    dc:identifier "FN-CB-410a1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "Financed emissions linked to commercial banking activities Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:BankingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancedEmissions ;
+    av-std:inSASBMetric sasb:METRIC_FN_CB_410a1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:FN_CB_410a2 a owl:NamedIndividual,
+        av-std:IntensityIndicator,
+        av-std:SASBBankingIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Financed emissions intensity by asset class"@ar,
+        "Financed emissions intensity by asset class (Deutsch)"@de,
+        "Financed emissions intensity by asset class"@en,
+        "Financed emissions intensity by asset class (Español)"@es,
+        "Financed emissions intensity by asset class"@id,
+        "Financed emissions intensity by asset class (Italiano)"@it,
+        "Financed emissions intensity by asset class (日本語)"@ja,
+        "Financed emissions intensity by asset class (한국어)"@ko,
+        "Financed emissions intensity by asset class (Nederlands)"@nl,
+        "Financed emissions intensity by asset class (中文)"@zh ;
+    dc:identifier "FN-CB-410a2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "SASB sector-specific accounting metric for FN-CB-410a2."@en ;
+    av-std:appliesTo av-core:BankingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FinancedEmissionIntensity ;
+    av-std:inSASBMetric sasb:METRIC_FN_CB_410a2 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:FN_CB_410a3 a owl:NamedIndividual,
+        av-std:ClimateScenarioIndicator,
+        av-std:SASBBankingIndicator,
+        av-std:SASBIndicator ;
+    rdfs:label "Portfolio alignment with Paris Agreement"@ar,
+        "Portfolio alignment with Paris Agreement (Deutsch)"@de,
+        "Portfolio alignment with Paris Agreement"@en,
+        "Portfolio alignment with Paris Agreement (Español)"@es,
+        "Portfolio alignment with Paris Agreement"@id,
+        "Portfolio alignment with Paris Agreement (Italiano)"@it,
+        "Portfolio alignment with Paris Agreement (日本語)"@ja,
+        "Portfolio alignment with Paris Agreement (한국어)"@ko,
+        "Portfolio alignment with Paris Agreement (Nederlands)"@nl,
+        "Portfolio alignment with Paris Agreement (中文)"@zh ;
+    dc:identifier "FN-CB-410a3" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "SASB sector-specific accounting metric for FN-CB-410a3."@en ;
+    av-std:appliesTo av-core:BankingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_PortfolioParisAlignment ;
+    av-std:inSASBMetric sasb:METRIC_FN_CB_410a3 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:IF_EU_110a1 a owl:NamedIndividual,
+        av-std:EnergyConsumptionIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Total الطاقة consumed percent grid electricity percent renewable"@ar,
+        "Total energy consumed percent grid electricity percent renewable (Deutsch)"@de,
+        "Total energy consumed percent grid electricity percent renewable"@en,
+        "Total energy consumed percent grid electricity percent renewable (Español)"@es,
+        "Total energy consumed percent grid electricity percent renewable"@id,
+        "Total energy consumed percent grid electricity percent renewable (Italiano)"@it,
+        "Total energy consumed percent grid electricity percent renewable (日本語)"@ja,
+        "Total energy consumed percent grid electricity percent renewable (한국어)"@ko,
+        "Total energy consumed percent grid electricity percent renewable (Nederlands)"@nl,
+        "Total energy consumed percent grid electricity percent renewable (中文)"@zh ;
+    dc:identifier "IF-EU-110a1" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:GigaJ ;
+    rdfs:comment "SASB sector-specific accounting metric for IF-EU-110a1."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyTotal ;
+    av-std:inSASBMetric sasb:METRIC_IF_EU_110a1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:IF_EU_120a1 a owl:NamedIndividual,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator,
+        av-std:Scope1Indicator ;
+    rdfs:label "Gross global Scope 1 emissions"@ar,
+        "Gross global Scope 1 emissions (Deutsch)"@de,
+        "Gross global Scope 1 emissions"@en,
+        "Gross global Scope 1 emissions (Español)"@es,
+        "Gross global Scope 1 emissions"@id,
+        "Gross global Scope 1 emissions (Italiano)"@it,
+        "Gross global Scope 1 emissions (日本語)"@ja,
+        "Gross global Scope 1 emissions (한국어)"@ko,
+        "Gross global Scope 1 emissions (Nederlands)"@nl,
+        "Gross global Scope 1 emissions (中文)"@zh ;
+    dc:identifier "IF-EU-120a1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "SASB sector-specific accounting metric for IF-EU-120a1."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_Scope1_Total ;
+    av-std:inSASBMetric sasb:METRIC_IF_EU_120a1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:IF_EU_120a2 a owl:NamedIndividual,
+        av-std:GHGEmissionIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Emissions covered under cap and trade"@ar,
+        "Emissions covered under cap and trade (Deutsch)"@de,
+        "Emissions covered under cap and trade"@en,
+        "Emissions covered under cap and trade (Español)"@es,
+        "Emissions covered under cap and trade"@id,
+        "Emissions covered under cap and trade (Italiano)"@it,
+        "Emissions covered under cap and trade (日本語)"@ja,
+        "Emissions covered under cap and trade (한국어)"@ko,
+        "Emissions covered under cap and trade (Nederlands)"@nl,
+        "Emissions covered under cap and trade (中文)"@zh ;
+    dc:identifier "IF-EU-120a2" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric_CO2_Equivalent ;
+    rdfs:comment "SASB sector-specific accounting metric for IF-EU-120a2."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_CapTradeCovered ;
+    av-std:inSASBMetric sasb:METRIC_IF_EU_120a2 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:RM_CH_110a1 a owl:NamedIndividual,
+        av-std:EnergyConsumptionIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Total الطاقة consumed percent renewables"@ar,
+        "Total energy consumed percent renewables (Deutsch)"@de,
+        "Total energy consumed percent renewables"@en,
+        "Total energy consumed percent renewables (Español)"@es,
+        "Total energy consumed percent renewables"@id,
+        "Total energy consumed percent renewables (Italiano)"@it,
+        "Total energy consumed percent renewables (日本語)"@ja,
+        "Total energy consumed percent renewables (한국어)"@ko,
+        "Total energy consumed percent renewables (Nederlands)"@nl,
+        "Total energy consumed percent renewables (中文)"@zh ;
+    dc:identifier "RM-CH-110a1" ;
+    qudt:hasQuantityKind qkind:Energy ;
+    qudt:hasUnit unit:GigaJ ;
+    rdfs:comment "SASB sector-specific accounting metric for RM-CH-110a1."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_EnergyTotal ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_110a1 ;
+    av-std:measuresCoreTopic av-core:ClimateChange .
+
+sasb:RM_CH_140a1 a owl:NamedIndividual,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator,
+        av-std:WaterWithdrawalIndicator ;
+    rdfs:label "Total water withdrawn percent in high baseline water stress"@ar,
+        "Total water withdrawn percent in high baseline water stress (Deutsch)"@de,
+        "Total water withdrawn percent in high baseline water stress"@en,
+        "Total water withdrawn percent in high baseline water stress (Español)"@es,
+        "Total water withdrawn percent in high baseline water stress"@id,
+        "Total water withdrawn percent in high baseline water stress (Italiano)"@it,
+        "Total water withdrawn percent in high baseline water stress (日本語)"@ja,
+        "Total water withdrawn percent in high baseline water stress (한국어)"@ko,
+        "Total water withdrawn percent in high baseline water stress (Nederlands)"@nl,
+        "Total water withdrawn percent in high baseline water stress (中文)"@zh ;
+    dc:identifier "RM-CH-140a1" ;
+    qudt:hasQuantityKind qkind:Volume ;
+    qudt:hasUnit unit:M3 ;
+    rdfs:comment "Water management metric for chemicals and manufacturing operations Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_WaterWithdrawalTotal ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_140a1 ;
+    av-std:measuresCoreTopic av-core:WaterAndMarineResources .
+
+sasb:RM_CH_150a1 a owl:NamedIndividual,
+        av-std:HazardousWasteIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Total weight of hazardous waste"@ar,
+        "Total weight of hazardous waste (Deutsch)"@de,
+        "Total weight of hazardous waste"@en,
+        "Total weight of hazardous waste (Español)"@es,
+        "Total weight of hazardous waste"@id,
+        "Total weight of hazardous waste (Italiano)"@it,
+        "Total weight of hazardous waste (日本語)"@ja,
+        "Total weight of hazardous waste (한국어)"@ko,
+        "Total weight of hazardous waste (Nederlands)"@nl,
+        "Total weight of hazardous waste (中文)"@zh ;
+    dc:identifier "RM-CH-150a1" ;
+    qudt:hasQuantityKind qkind:Mass ;
+    qudt:hasUnit unit:Tonne_Metric ;
+    rdfs:comment "Waste management metric for manufacturing sector Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_HazardousWaste ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_150a1 ;
+    av-std:measuresCoreTopic av-core:ResourceUseAndCircularEconomy .
+
+sasb:RM_CH_320a1 a owl:NamedIndividual,
+        av-std:InjuryRateIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Total recordable incident rate TRIR"@ar,
+        "Total recordable incident rate TRIR (Deutsch)"@de,
+        "Total recordable incident rate TRIR"@en,
+        "Total recordable incident rate TRIR (Español)"@es,
+        "Total recordable incident rate TRIR"@id,
+        "Total recordable incident rate TRIR (Italiano)"@it,
+        "Total recordable incident rate TRIR (日本語)"@ja,
+        "Total recordable incident rate TRIR (한국어)"@ko,
+        "Total recordable incident rate TRIR (Nederlands)"@nl,
+        "Total recordable incident rate TRIR (中文)"@zh ;
+    dc:identifier "RM-CH-320a1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Health and safety performance metric for manufacturing workforce Synchronized with Batch 6 demo tenant instances and sector overlay rules."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_TRIR ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_320a1 ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+sasb:RM_CH_320a2 a owl:NamedIndividual,
+        av-std:InjuryRateIndicator,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator ;
+    rdfs:label "Fatality rate"@ar,
+        "Fatality rate (Deutsch)"@de,
+        "Fatality rate"@en,
+        "Fatality rate (Español)"@es,
+        "Fatality rate"@id,
+        "Fatality rate (Italiano)"@it,
+        "Fatality rate (日本語)"@ja,
+        "Fatality rate (한국어)"@ko,
+        "Fatality rate (Nederlands)"@nl,
+        "Fatality rate (中文)"@zh ;
+    dc:identifier "RM-CH-320a2" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "SASB sector-specific accounting metric for RM-CH-320a2."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_FatalityRate ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_320a2 ;
+    av-std:measuresCoreTopic av-core:HealthAndSafety .
+
+sasb:RM_CH_330a1 a owl:NamedIndividual,
+        av-std:SASBIndicator,
+        av-std:SASBManufacturingIndicator,
+        av-std:TrainingHoursIndicator ;
+    rdfs:label "Training hours for health and safety"@ar,
+        "Training hours for health and safety (Deutsch)"@de,
+        "Training hours for health and safety"@en,
+        "Training hours for health and safety (Español)"@es,
+        "Training hours for health and safety"@id,
+        "Training hours for health and safety (Italiano)"@it,
+        "Training hours for health and safety (日本語)"@ja,
+        "Training hours for health and safety (한국어)"@ko,
+        "Training hours for health and safety (Nederlands)"@nl,
+        "Training hours for health and safety (中文)"@zh ;
+    dc:identifier "RM-CH-330a1" ;
+    qudt:hasQuantityKind qkind:Time ;
+    qudt:hasUnit unit:HR ;
+    rdfs:comment "SASB sector-specific accounting metric for RM-CH-330a1."@en ;
+    av-std:appliesTo av-core:ManufacturingSector ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_TrainingHours ;
+    av-std:inSASBMetric sasb:METRIC_RM_CH_330a1 ;
+    av-std:measuresCoreTopic av-core:OwnWorkforce .
+
+sasb:METRIC_CG_HP_130a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Weight of packaging percent from recycled certified"@ar,
+        "Weight of packaging percent from recycled certified (Deutsch)"@de,
+        "Weight of packaging percent from recycled certified"@en,
+        "Weight of packaging percent from recycled certified (Español)"@es,
+        "Weight of packaging percent from recycled certified"@id,
+        "Weight of packaging percent from recycled certified (Italiano)"@it,
+        "Weight of packaging percent from recycled certified (日本語)"@ja,
+        "Weight of packaging percent from recycled certified (한국어)"@ko,
+        "Weight of packaging percent from recycled certified (Nederlands)"@nl,
+        "Weight of packaging percent from recycled certified (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "CG-HP-130a1" .
+
+sasb:METRIC_CG_HP_250a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Suppliers with environmental assessments"@ar,
+        "Suppliers with environmental assessments (Deutsch)"@de,
+        "Suppliers with environmental assessments"@en,
+        "Suppliers with environmental assessments (Español)"@es,
+        "Suppliers with environmental assessments"@id,
+        "Suppliers with environmental assessments (Italiano)"@it,
+        "Suppliers with environmental assessments (日本語)"@ja,
+        "Suppliers with environmental assessments (한국어)"@ko,
+        "Suppliers with environmental assessments (Nederlands)"@nl,
+        "Suppliers with environmental assessments (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "CG-HP-250a1" .
+
+sasb:METRIC_CG_HP_430a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Injuries and fatalities supply chain workers"@ar,
+        "Injuries and fatalities supply chain workers (Deutsch)"@de,
+        "Injuries and fatalities supply chain workers"@en,
+        "Injuries and fatalities supply chain workers (Español)"@es,
+        "Injuries and fatalities supply chain workers"@id,
+        "Injuries and fatalities supply chain workers (Italiano)"@it,
+        "Injuries and fatalities supply chain workers (日本語)"@ja,
+        "Injuries and fatalities supply chain workers (한국어)"@ko,
+        "Injuries and fatalities supply chain workers (Nederlands)"@nl,
+        "Injuries and fatalities supply chain workers (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "CG-HP-430a1" .
+
+sasb:METRIC_CN_RE_410a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Tenant satisfaction score"@ar,
+        "Tenant satisfaction score (Deutsch)"@de,
+        "Tenant satisfaction score"@en,
+        "Tenant satisfaction score (Español)"@es,
+        "Tenant satisfaction score"@id,
+        "Tenant satisfaction score (Italiano)"@it,
+        "Tenant satisfaction score (日本語)"@ja,
+        "Tenant satisfaction score (한국어)"@ko,
+        "Tenant satisfaction score (Nederlands)"@nl,
+        "Tenant satisfaction score (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "CN-RE-410a1" .
+
+sasb:METRIC_EM_EP_110a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Gross global Scope 1 emissions"@ar,
+        "Gross global Scope 1 emissions (Deutsch)"@de,
+        "Gross global Scope 1 emissions"@en,
+        "Gross global Scope 1 emissions (Español)"@es,
+        "Gross global Scope 1 emissions"@id,
+        "Gross global Scope 1 emissions (Italiano)"@it,
+        "Gross global Scope 1 emissions (日本語)"@ja,
+        "Gross global Scope 1 emissions (한국어)"@ko,
+        "Gross global Scope 1 emissions (Nederlands)"@nl,
+        "Gross global Scope 1 emissions (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "EM-EP-110a1" .
+
+sasb:METRIC_EM_EP_110a3 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Emissions covered under emission limiting regulations"@ar,
+        "Emissions covered under emission limiting regulations (Deutsch)"@de,
+        "Emissions covered under emission limiting regulations"@en,
+        "Emissions covered under emission limiting regulations (Español)"@es,
+        "Emissions covered under emission limiting regulations"@id,
+        "Emissions covered under emission limiting regulations (Italiano)"@it,
+        "Emissions covered under emission limiting regulations (日本語)"@ja,
+        "Emissions covered under emission limiting regulations (한국어)"@ko,
+        "Emissions covered under emission limiting regulations (Nederlands)"@nl,
+        "Emissions covered under emission limiting regulations (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "EM-EP-110a3" .
+
+sasb:METRIC_EM_EP_140a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Volume of produced water"@ar,
+        "Volume of produced water (Deutsch)"@de,
+        "Volume of produced water"@en,
+        "Volume of produced water (Español)"@es,
+        "Volume of produced water"@id,
+        "Volume of produced water (Italiano)"@it,
+        "Volume of produced water (日本語)"@ja,
+        "Volume of produced water (한국어)"@ko,
+        "Volume of produced water (Nederlands)"@nl,
+        "Volume of produced water (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "EM-EP-140a1" .
+
+sasb:METRIC_EM_EP_320a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total recordable incident rate"@ar,
+        "Total recordable incident rate (Deutsch)"@de,
+        "Total recordable incident rate"@en,
+        "Total recordable incident rate (Español)"@es,
+        "Total recordable incident rate"@id,
+        "Total recordable incident rate (Italiano)"@it,
+        "Total recordable incident rate (日本語)"@ja,
+        "Total recordable incident rate (한국어)"@ko,
+        "Total recordable incident rate (Nederlands)"@nl,
+        "Total recordable incident rate (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "EM-EP-320a1" .
+
+sasb:METRIC_FN_CB_320a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Employee engagement score"@ar,
+        "Employee engagement score (Deutsch)"@de,
+        "Employee engagement score"@en,
+        "Employee engagement score (Español)"@es,
+        "Employee engagement score"@id,
+        "Employee engagement score (Italiano)"@it,
+        "Employee engagement score (日本語)"@ja,
+        "Employee engagement score (한국어)"@ko,
+        "Employee engagement score (Nederlands)"@nl,
+        "Employee engagement score (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "FN-CB-320a1" .
+
+sasb:METRIC_FN_CB_330a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Percentage gender and race ethnicity of leadership"@ar,
+        "Percentage gender and race ethnicity of leadership (Deutsch)"@de,
+        "Percentage gender and race ethnicity of leadership"@en,
+        "Percentage gender and race ethnicity of leadership (Español)"@es,
+        "Percentage gender and race ethnicity of leadership"@id,
+        "Percentage gender and race ethnicity of leadership (Italiano)"@it,
+        "Percentage gender and race ethnicity of leadership (日本語)"@ja,
+        "Percentage gender and race ethnicity of leadership (한국어)"@ko,
+        "Percentage gender and race ethnicity of leadership (Nederlands)"@nl,
+        "Percentage gender and race ethnicity of leadership (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "FN-CB-330a1" .
+
+sasb:METRIC_FN_CB_410a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Financed emissions absolute by asset class"@ar,
+        "Financed emissions absolute by asset class (Deutsch)"@de,
+        "Financed emissions absolute by asset class"@en,
+        "Financed emissions absolute by asset class (Español)"@es,
+        "Financed emissions absolute by asset class"@id,
+        "Financed emissions absolute by asset class (Italiano)"@it,
+        "Financed emissions absolute by asset class (日本語)"@ja,
+        "Financed emissions absolute by asset class (한국어)"@ko,
+        "Financed emissions absolute by asset class (Nederlands)"@nl,
+        "Financed emissions absolute by asset class (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "FN-CB-410a1" .
+
+sasb:METRIC_FN_CB_410a2 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Financed emissions intensity by asset class"@ar,
+        "Financed emissions intensity by asset class (Deutsch)"@de,
+        "Financed emissions intensity by asset class"@en,
+        "Financed emissions intensity by asset class (Español)"@es,
+        "Financed emissions intensity by asset class"@id,
+        "Financed emissions intensity by asset class (Italiano)"@it,
+        "Financed emissions intensity by asset class (日本語)"@ja,
+        "Financed emissions intensity by asset class (한국어)"@ko,
+        "Financed emissions intensity by asset class (Nederlands)"@nl,
+        "Financed emissions intensity by asset class (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "FN-CB-410a2" .
+
+sasb:METRIC_FN_CB_410a3 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Portfolio alignment with Paris Agreement"@ar,
+        "Portfolio alignment with Paris Agreement (Deutsch)"@de,
+        "Portfolio alignment with Paris Agreement"@en,
+        "Portfolio alignment with Paris Agreement (Español)"@es,
+        "Portfolio alignment with Paris Agreement"@id,
+        "Portfolio alignment with Paris Agreement (Italiano)"@it,
+        "Portfolio alignment with Paris Agreement (日本語)"@ja,
+        "Portfolio alignment with Paris Agreement (한국어)"@ko,
+        "Portfolio alignment with Paris Agreement (Nederlands)"@nl,
+        "Portfolio alignment with Paris Agreement (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "FN-CB-410a3" .
+
+sasb:METRIC_IF_EU_110a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total الطاقة consumed percent grid electricity percent renewable"@ar,
+        "Total energy consumed percent grid electricity percent renewable (Deutsch)"@de,
+        "Total energy consumed percent grid electricity percent renewable"@en,
+        "Total energy consumed percent grid electricity percent renewable (Español)"@es,
+        "Total energy consumed percent grid electricity percent renewable"@id,
+        "Total energy consumed percent grid electricity percent renewable (Italiano)"@it,
+        "Total energy consumed percent grid electricity percent renewable (日本語)"@ja,
+        "Total energy consumed percent grid electricity percent renewable (한국어)"@ko,
+        "Total energy consumed percent grid electricity percent renewable (Nederlands)"@nl,
+        "Total energy consumed percent grid electricity percent renewable (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "IF-EU-110a1" .
+
+sasb:METRIC_IF_EU_120a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Gross global Scope 1 emissions"@ar,
+        "Gross global Scope 1 emissions (Deutsch)"@de,
+        "Gross global Scope 1 emissions"@en,
+        "Gross global Scope 1 emissions (Español)"@es,
+        "Gross global Scope 1 emissions"@id,
+        "Gross global Scope 1 emissions (Italiano)"@it,
+        "Gross global Scope 1 emissions (日本語)"@ja,
+        "Gross global Scope 1 emissions (한국어)"@ko,
+        "Gross global Scope 1 emissions (Nederlands)"@nl,
+        "Gross global Scope 1 emissions (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "IF-EU-120a1" .
+
+sasb:METRIC_IF_EU_120a2 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Emissions covered under cap and trade"@ar,
+        "Emissions covered under cap and trade (Deutsch)"@de,
+        "Emissions covered under cap and trade"@en,
+        "Emissions covered under cap and trade (Español)"@es,
+        "Emissions covered under cap and trade"@id,
+        "Emissions covered under cap and trade (Italiano)"@it,
+        "Emissions covered under cap and trade (日本語)"@ja,
+        "Emissions covered under cap and trade (한국어)"@ko,
+        "Emissions covered under cap and trade (Nederlands)"@nl,
+        "Emissions covered under cap and trade (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "IF-EU-120a2" .
+
+sasb:METRIC_RM_CH_110a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total الطاقة consumed percent renewables"@ar,
+        "Total energy consumed percent renewables (Deutsch)"@de,
+        "Total energy consumed percent renewables"@en,
+        "Total energy consumed percent renewables (Español)"@es,
+        "Total energy consumed percent renewables"@id,
+        "Total energy consumed percent renewables (Italiano)"@it,
+        "Total energy consumed percent renewables (日本語)"@ja,
+        "Total energy consumed percent renewables (한국어)"@ko,
+        "Total energy consumed percent renewables (Nederlands)"@nl,
+        "Total energy consumed percent renewables (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "RM-CH-110a1" .
+
+sasb:METRIC_RM_CH_140a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total water withdrawn percent in high baseline water stress"@ar,
+        "Total water withdrawn percent in high baseline water stress (Deutsch)"@de,
+        "Total water withdrawn percent in high baseline water stress"@en,
+        "Total water withdrawn percent in high baseline water stress (Español)"@es,
+        "Total water withdrawn percent in high baseline water stress"@id,
+        "Total water withdrawn percent in high baseline water stress (Italiano)"@it,
+        "Total water withdrawn percent in high baseline water stress (日本語)"@ja,
+        "Total water withdrawn percent in high baseline water stress (한국어)"@ko,
+        "Total water withdrawn percent in high baseline water stress (Nederlands)"@nl,
+        "Total water withdrawn percent in high baseline water stress (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "RM-CH-140a1" .
+
+sasb:METRIC_RM_CH_150a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total weight of hazardous waste"@ar,
+        "Total weight of hazardous waste (Deutsch)"@de,
+        "Total weight of hazardous waste"@en,
+        "Total weight of hazardous waste (Español)"@es,
+        "Total weight of hazardous waste"@id,
+        "Total weight of hazardous waste (Italiano)"@it,
+        "Total weight of hazardous waste (日本語)"@ja,
+        "Total weight of hazardous waste (한국어)"@ko,
+        "Total weight of hazardous waste (Nederlands)"@nl,
+        "Total weight of hazardous waste (中文)"@zh ;
+    av-std:metricCategory "Environmental" ;
+    av-std:metricCode "RM-CH-150a1" .
+
+sasb:METRIC_RM_CH_320a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Total recordable incident rate TRIR"@ar,
+        "Total recordable incident rate TRIR (Deutsch)"@de,
+        "Total recordable incident rate TRIR"@en,
+        "Total recordable incident rate TRIR (Español)"@es,
+        "Total recordable incident rate TRIR"@id,
+        "Total recordable incident rate TRIR (Italiano)"@it,
+        "Total recordable incident rate TRIR (日本語)"@ja,
+        "Total recordable incident rate TRIR (한국어)"@ko,
+        "Total recordable incident rate TRIR (Nederlands)"@nl,
+        "Total recordable incident rate TRIR (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "RM-CH-320a1" .
+
+sasb:METRIC_RM_CH_320a2 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Fatality rate"@ar,
+        "Fatality rate (Deutsch)"@de,
+        "Fatality rate"@en,
+        "Fatality rate (Español)"@es,
+        "Fatality rate"@id,
+        "Fatality rate (Italiano)"@it,
+        "Fatality rate (日本語)"@ja,
+        "Fatality rate (한국어)"@ko,
+        "Fatality rate (Nederlands)"@nl,
+        "Fatality rate (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "RM-CH-320a2" .
+
+sasb:METRIC_RM_CH_330a1 a owl:NamedIndividual,
+        av-std:SASBAccountingMetric ;
+    rdfs:label "Training hours for health and safety"@ar,
+        "Training hours for health and safety (Deutsch)"@de,
+        "Training hours for health and safety"@en,
+        "Training hours for health and safety (Español)"@es,
+        "Training hours for health and safety"@id,
+        "Training hours for health and safety (Italiano)"@it,
+        "Training hours for health and safety (日本語)"@ja,
+        "Training hours for health and safety (한국어)"@ko,
+        "Training hours for health and safety (Nederlands)"@nl,
+        "Training hours for health and safety (中文)"@zh ;
+    av-std:metricCategory "Social" ;
+    av-std:metricCode "RM-CH-330a1" .
+
+av-core:EnergySector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "الطاقة sector"@ar,
+        "Energy sector (Deutsch)"@de,
+        "Energy sector"@en,
+        "Energy sector (Español)"@es,
+        "Sektor energi"@id,
+        "Energy sector (Italiano)"@it,
+        "Energy sector (日本語)"@ja,
+        "Energy sector (한국어)"@ko,
+        "Energy sector (Nederlands)"@nl,
+        "Energy sector (中文)"@zh ;
+    dc:identifier "energy" ;
+    rdfs:comment "Shared sector classification individual for energy-sector tenants and SASB energy metrics."@en .
+
+av-core:RetailSector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Retail sector"@ar,
+        "Retail sector (Deutsch)"@de,
+        "Retail sector"@en,
+        "Retail sector (Español)"@es,
+        "Sektor ritel"@id,
+        "Retail sector (Italiano)"@it,
+        "Retail sector (日本語)"@ja,
+        "Retail sector (한국어)"@ko,
+        "Retail sector (Nederlands)"@nl,
+        "Retail sector (中文)"@zh ;
+    dc:identifier "retail" ;
+    rdfs:comment "Shared sector classification individual for retail and consumer-goods tenants."@en .
+
+av-core:BankingSector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Banking sector"@ar,
+        "Banking sector (Deutsch)"@de,
+        "Banking sector"@en,
+        "Banking sector (Español)"@es,
+        "Sektor perbankan"@id,
+        "Banking sector (Italiano)"@it,
+        "Banking sector (日本語)"@ja,
+        "Banking sector (한국어)"@ko,
+        "Banking sector (Nederlands)"@nl,
+        "Banking sector (中文)"@zh ;
+    dc:identifier "banking" ;
+    rdfs:comment "Shared sector classification individual for banking tenants and financed-emission scope."@en .
+
+av-core:ManufacturingSector a owl:NamedIndividual,
+        av-core:SICSIndustry ;
+    rdfs:label "Manufacturing sector"@ar,
+        "Manufacturing sector (Deutsch)"@de,
+        "Manufacturing sector"@en,
+        "Manufacturing sector (Español)"@es,
+        "Sektor manufaktur"@id,
+        "Manufacturing sector (Italiano)"@it,
+        "Manufacturing sector (日本語)"@ja,
+        "Manufacturing sector (한국어)"@ko,
+        "Manufacturing sector (Nederlands)"@nl,
+        "Manufacturing sector (中文)"@zh ;
+    dc:identifier "manufacturing" ;
+    rdfs:comment "Shared sector classification individual for manufacturing tenants and SASB manufacturing scope."@en .
+

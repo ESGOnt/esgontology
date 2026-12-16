@@ -1,0 +1,323 @@
+@prefix av-core: <https://annasvijaya.com/ontology/core#> .
+@prefix av-ref: <https://annasvijaya.com/reference/> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qkind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tnfd: <https://annasvijaya.com/reference/tnfd#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+av-ref:tnfd a owl:Ontology ;
+    rdfs:label "AV ESG TNFD Reference البيانات"@ar,
+        "AV ESG TNFD Reference Data (Deutsch)"@de,
+        "AV ESG TNFD Reference Data"@en,
+        "AV ESG TNFD Reference Data (Español)"@es,
+        "AV ESG TNFD Reference Data"@id,
+        "AV ESG TNFD Reference Data (Italiano)"@it,
+        "AV ESG TNFD Reference Data (日本語)"@ja,
+        "AV ESG TNFD Reference Data (한국어)"@ko,
+        "AV ESG TNFD Reference Data (Nederlands)"@nl,
+        "AV ESG TNFD Reference Data (中文)"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
+        "Reference TNFD disclosure catalog hardened with LEAP-oriented provenance metadata."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-12"^^xsd:date ;
+    dcterms:source <https://tnfd.global/recommendations-and-guidance/> ;
+    vann:preferredNamespacePrefix "tnfd" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/reference/tnfd#" ;
+    rdfs:comment "Shared TNFD nature-related disclosures and LEAP reference individuals used across all tenants."@en ;
+    owl:imports qudt:,
+        <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards> ;
+    owl:versionIRI <https://annasvijaya.com/reference/tnfd/1.1.0> .
+
+tnfd:Core_A1 a owl:NamedIndividual,
+        av-std:QualitativeIndicator,
+        av-std:TNFDIndicator ;
+    rdfs:label "Scope of nature related issues covered"@ar,
+        "Scope of nature related issues covered (Deutsch)"@de,
+        "Scope of nature related issues covered"@en,
+        "Scope of nature related issues covered (Español)"@es,
+        "Scope of nature related issues covered"@id,
+        "Scope of nature related issues covered (Italiano)"@it,
+        "Scope of nature related issues covered (日本語)"@ja,
+        "Scope of nature related issues covered (한국어)"@ko,
+        "Scope of nature related issues covered (Nederlands)"@nl,
+        "Scope of nature related issues covered (中文)"@zh ;
+    dc:identifier "Core-A1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for Core-A1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureScope ;
+    av-std:inTNFDDisclosure tnfd:DISC_Core_A1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:Core_B1 a owl:NamedIndividual,
+        av-std:ProtectedAreaImpactIndicator,
+        av-std:TNFDIndicator ;
+    rdfs:label "Locations of operations in sensitive ecosystems"@ar,
+        "Locations of operations in sensitive ecosystems (Deutsch)"@de,
+        "Locations of operations in sensitive ecosystems"@en,
+        "Locations of operations in sensitive ecosystems (Español)"@es,
+        "Locations of operations in sensitive ecosystems"@id,
+        "Locations of operations in sensitive ecosystems (Italiano)"@it,
+        "Locations of operations in sensitive ecosystems (日本語)"@ja,
+        "Locations of operations in sensitive ecosystems (한국어)"@ko,
+        "Locations of operations in sensitive ecosystems (Nederlands)"@nl,
+        "Locations of operations in sensitive ecosystems (中文)"@zh ;
+    dc:identifier "Core-B1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for Core-B1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_SensitiveLocationCoverage ;
+    av-std:inTNFDDisclosure tnfd:DISC_Core_B1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:Core_C1 a owl:NamedIndividual,
+        av-std:TNFDIndicator,
+        av-std:TNFDNatureRiskIndicator ;
+    rdfs:label "Material nature related dependencies"@ar,
+        "Material nature related dependencies (Deutsch)"@de,
+        "Material nature related dependencies"@en,
+        "Material nature related dependencies (Español)"@es,
+        "Material nature related dependencies"@id,
+        "Material nature related dependencies (Italiano)"@it,
+        "Material nature related dependencies (日本語)"@ja,
+        "Material nature related dependencies (한국어)"@ko,
+        "Material nature related dependencies (Nederlands)"@nl,
+        "Material nature related dependencies (中文)"@zh ;
+    dc:identifier "Core-C1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for Core-C1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureDependencies ;
+    av-std:inTNFDDisclosure tnfd:DISC_Core_C1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:LEAP_A1 a owl:NamedIndividual,
+        av-std:TNFDIndicator,
+        av-std:TNFDNatureRiskIndicator ;
+    rdfs:label "Assess Impacts and dependencies on nature"@ar,
+        "Assess Impacts and dependencies on nature (Deutsch)"@de,
+        "Assess Impacts and dependencies on nature"@en,
+        "Assess Impacts and dependencies on nature (Español)"@es,
+        "Assess Impacts and dependencies on nature"@id,
+        "Assess Impacts and dependencies on nature (Italiano)"@it,
+        "Assess Impacts and dependencies on nature (日本語)"@ja,
+        "Assess Impacts and dependencies on nature (한국어)"@ko,
+        "Assess Impacts and dependencies on nature (Nederlands)"@nl,
+        "Assess Impacts and dependencies on nature (中文)"@zh ;
+    dc:identifier "LEAP-A1" ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "TNFD reference disclosure for LEAP-A1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureImpactAssessment ;
+    av-std:inTNFDDisclosure tnfd:DISC_LEAP_A1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:LEAP_E1 a owl:NamedIndividual,
+        av-std:TNFDIndicator,
+        av-std:TNFDNatureRiskIndicator ;
+    rdfs:label "Evaluate Material dependencies on nature"@ar,
+        "Evaluate Material dependencies on nature (Deutsch)"@de,
+        "Evaluate Material dependencies on nature"@en,
+        "Evaluate Material dependencies on nature (Español)"@es,
+        "Evaluate Material dependencies on nature"@id,
+        "Evaluate Material dependencies on nature (Italiano)"@it,
+        "Evaluate Material dependencies on nature (日本語)"@ja,
+        "Evaluate Material dependencies on nature (한국어)"@ko,
+        "Evaluate Material dependencies on nature (Nederlands)"@nl,
+        "Evaluate Material dependencies on nature (中文)"@zh ;
+    dc:identifier "LEAP-E1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for LEAP-E1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureDependencies ;
+    av-std:inTNFDDisclosure tnfd:DISC_LEAP_E1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:LEAP_L1 a owl:NamedIndividual,
+        av-std:QualitativeIndicator,
+        av-std:TNFDIndicator ;
+    rdfs:label "Locate Nature interfaces in operations"@ar,
+        "Locate Nature interfaces in operations (Deutsch)"@de,
+        "Locate Nature interfaces in operations"@en,
+        "Locate Nature interfaces in operations (Español)"@es,
+        "Locate Nature interfaces in operations"@id,
+        "Locate Nature interfaces in operations (Italiano)"@it,
+        "Locate Nature interfaces in operations (日本語)"@ja,
+        "Locate Nature interfaces in operations (한국어)"@ko,
+        "Locate Nature interfaces in operations (Nederlands)"@nl,
+        "Locate Nature interfaces in operations (中文)"@zh ;
+    dc:identifier "LEAP-L1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for LEAP-L1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureLocate ;
+    av-std:inTNFDDisclosure tnfd:DISC_LEAP_L1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:LEAP_P1 a owl:NamedIndividual,
+        av-std:BiodiversityIndicator,
+        av-std:TNFDIndicator ;
+    rdfs:label "Prepare Response strategies and targets"@ar,
+        "Prepare Response strategies and targets (Deutsch)"@de,
+        "Prepare Response strategies and targets"@en,
+        "Prepare Response strategies and targets (Español)"@es,
+        "Prepare Response strategies and targets"@id,
+        "Prepare Response strategies and targets (Italiano)"@it,
+        "Prepare Response strategies and targets (日本語)"@ja,
+        "Prepare Response strategies and targets (한국어)"@ko,
+        "Prepare Response strategies and targets (Nederlands)"@nl,
+        "Prepare Response strategies and targets (中文)"@zh ;
+    dc:identifier "LEAP-P1" ;
+    qudt:hasQuantityKind qkind:Dimensionless ;
+    rdfs:comment "TNFD reference disclosure for LEAP-P1."@en ;
+    av-std:hasApplicability av-std:ConditionallyMandatory ;
+    av-std:hasCoreIndicator av-std:CI_NatureResponseStrategy ;
+    av-std:inTNFDDisclosure tnfd:DISC_LEAP_P1 ;
+    av-std:measuresCoreTopic av-core:BiodiversityAndEcosystems .
+
+tnfd:LEAP_RiskScreening a av-std:TNFDIndicator ;
+    rdfs:label "TNFD LEAP مخاطر screening coverage"@ar,
+        "TNFD LEAP risk screening coverage (Deutsch)"@de,
+        "TNFD LEAP risk screening coverage"@en,
+        "TNFD LEAP risk screening coverage (Español)"@es,
+        "TNFD LEAP risk screening coverage"@id,
+        "TNFD LEAP risk screening coverage (Italiano)"@it,
+        "TNFD LEAP risk screening coverage (日本語)"@ja,
+        "TNFD LEAP risk screening coverage (한국어)"@ko,
+        "TNFD LEAP risk screening coverage (Nederlands)"@nl,
+        "TNFD LEAP risk screening coverage (中文)"@zh ;
+    qudt:hasQuantityKind qkind:Count ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:comment "Nature-related reference indicator retained for interoperability with biodiversity and nature risk modules."@en .
+
+tnfd:NatureDependencyExposure a av-std:TNFDIndicator ;
+    rdfs:label "Exposure to nature dependencies"@ar,
+        "Exposure to nature dependencies (Deutsch)"@de,
+        "Exposure to nature dependencies"@en,
+        "Exposure to nature dependencies (Español)"@es,
+        "Exposure to nature dependencies"@id,
+        "Exposure to nature dependencies (Italiano)"@it,
+        "Exposure to nature dependencies (日本語)"@ja,
+        "Exposure to nature dependencies (한국어)"@ko,
+        "Exposure to nature dependencies (Nederlands)"@nl,
+        "Exposure to nature dependencies (中文)"@zh ;
+    qudt:hasQuantityKind qkind:DimensionlessRatio ;
+    qudt:hasUnit unit:PERCENT ;
+    rdfs:comment "Nature-related reference indicator retained for interoperability with biodiversity and nature risk modules."@en .
+
+tnfd:DISC_Core_A1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Scope of nature related issues covered"@ar,
+        "Scope of nature related issues covered (Deutsch)"@de,
+        "Scope of nature related issues covered"@en,
+        "Scope of nature related issues covered (Español)"@es,
+        "Scope of nature related issues covered"@id,
+        "Scope of nature related issues covered (Italiano)"@it,
+        "Scope of nature related issues covered (日本語)"@ja,
+        "Scope of nature related issues covered (한국어)"@ko,
+        "Scope of nature related issues covered (Nederlands)"@nl,
+        "Scope of nature related issues covered (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for Core-A1."@en ;
+    av-std:tnfdCode "Core-A1" .
+
+tnfd:DISC_Core_B1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Locations of operations in sensitive ecosystems"@ar,
+        "Locations of operations in sensitive ecosystems (Deutsch)"@de,
+        "Locations of operations in sensitive ecosystems"@en,
+        "Locations of operations in sensitive ecosystems (Español)"@es,
+        "Locations of operations in sensitive ecosystems"@id,
+        "Locations of operations in sensitive ecosystems (Italiano)"@it,
+        "Locations of operations in sensitive ecosystems (日本語)"@ja,
+        "Locations of operations in sensitive ecosystems (한국어)"@ko,
+        "Locations of operations in sensitive ecosystems (Nederlands)"@nl,
+        "Locations of operations in sensitive ecosystems (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for Core-B1."@en ;
+    av-std:tnfdCode "Core-B1" .
+
+tnfd:DISC_Core_C1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Material nature related dependencies"@ar,
+        "Material nature related dependencies (Deutsch)"@de,
+        "Material nature related dependencies"@en,
+        "Material nature related dependencies (Español)"@es,
+        "Material nature related dependencies"@id,
+        "Material nature related dependencies (Italiano)"@it,
+        "Material nature related dependencies (日本語)"@ja,
+        "Material nature related dependencies (한국어)"@ko,
+        "Material nature related dependencies (Nederlands)"@nl,
+        "Material nature related dependencies (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for Core-C1."@en ;
+    av-std:tnfdCode "Core-C1" .
+
+tnfd:DISC_LEAP_A1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Assess Impacts and dependencies on nature"@ar,
+        "Assess Impacts and dependencies on nature (Deutsch)"@de,
+        "Assess Impacts and dependencies on nature"@en,
+        "Assess Impacts and dependencies on nature (Español)"@es,
+        "Assess Impacts and dependencies on nature"@id,
+        "Assess Impacts and dependencies on nature (Italiano)"@it,
+        "Assess Impacts and dependencies on nature (日本語)"@ja,
+        "Assess Impacts and dependencies on nature (한국어)"@ko,
+        "Assess Impacts and dependencies on nature (Nederlands)"@nl,
+        "Assess Impacts and dependencies on nature (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for LEAP-A1."@en ;
+    av-std:tnfdCode "LEAP-A1" .
+
+tnfd:DISC_LEAP_E1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Evaluate Material dependencies on nature"@ar,
+        "Evaluate Material dependencies on nature (Deutsch)"@de,
+        "Evaluate Material dependencies on nature"@en,
+        "Evaluate Material dependencies on nature (Español)"@es,
+        "Evaluate Material dependencies on nature"@id,
+        "Evaluate Material dependencies on nature (Italiano)"@it,
+        "Evaluate Material dependencies on nature (日本語)"@ja,
+        "Evaluate Material dependencies on nature (한국어)"@ko,
+        "Evaluate Material dependencies on nature (Nederlands)"@nl,
+        "Evaluate Material dependencies on nature (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for LEAP-E1."@en ;
+    av-std:tnfdCode "LEAP-E1" .
+
+tnfd:DISC_LEAP_L1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Locate Nature interfaces in operations"@ar,
+        "Locate Nature interfaces in operations (Deutsch)"@de,
+        "Locate Nature interfaces in operations"@en,
+        "Locate Nature interfaces in operations (Español)"@es,
+        "Locate Nature interfaces in operations"@id,
+        "Locate Nature interfaces in operations (Italiano)"@it,
+        "Locate Nature interfaces in operations (日本語)"@ja,
+        "Locate Nature interfaces in operations (한국어)"@ko,
+        "Locate Nature interfaces in operations (Nederlands)"@nl,
+        "Locate Nature interfaces in operations (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for LEAP-L1."@en ;
+    av-std:tnfdCode "LEAP-L1" .
+
+tnfd:DISC_LEAP_P1 a owl:NamedIndividual,
+        av-std:TNFDDisclosure ;
+    rdfs:label "Prepare Response strategies and targets"@ar,
+        "Prepare Response strategies and targets (Deutsch)"@de,
+        "Prepare Response strategies and targets"@en,
+        "Prepare Response strategies and targets (Español)"@es,
+        "Prepare Response strategies and targets"@id,
+        "Prepare Response strategies and targets (Italiano)"@it,
+        "Prepare Response strategies and targets (日本語)"@ja,
+        "Prepare Response strategies and targets (한국어)"@ko,
+        "Prepare Response strategies and targets (Nederlands)"@nl,
+        "Prepare Response strategies and targets (中文)"@zh ;
+    rdfs:comment "TNFD disclosure reference node for LEAP-P1."@en ;
+    av-std:tnfdCode "LEAP-P1" .
+

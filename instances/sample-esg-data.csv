@@ -1,0 +1,11 @@
+metric,value,unit,period,source_page
+Scope 1 GHG emissions,1234.5,tCO2e,2024,42
+Scope 2 (location-based),560.0,tCO2e,2024,43
+Total energy consumption,5600.0,MWh,2024,18
+Renewable energy share,35.0,percent,2024,18
+Number of employees,120,headcount,2024,5
+Female employees,58,headcount,2024,5
+Gender pay gap,8.5,percent,2024,22
+Training hours per employee,24.0,hours,2024,30
+Work-related injuries,2,count,2024,35
+Water withdrawal,15000.0,m3,2024,40

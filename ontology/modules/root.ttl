@@ -1,0 +1,17 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://annasvijaya.com/ontology/root> a owl:Ontology ;
+    rdfs:label "ESGOnt root module"@en ;
+    dcterms:description "Root module importing all ESGOnt modules for offline loading."@en ;
+    owl:imports <https://annasvijaya.com/ontology/core>,
+        <https://annasvijaya.com/ontology/standards>,
+        <https://annasvijaya.com/ontology/assessment>,
+        <https://annasvijaya.com/ontology/operations>,
+        <https://annasvijaya.com/ontology/reporting>,
+        <https://annasvijaya.com/ontology/modules/provenance>,
+        <https://annasvijaya.com/ontology/modules/esrs-e1>,
+        <https://annasvijaya.com/ontology/modules/esrs-s1>,
+        <https://annasvijaya.com/ontology/modules/units> ;
+    owl:versionIRI <https://annasvijaya.com/ontology/root/0.1.0> .

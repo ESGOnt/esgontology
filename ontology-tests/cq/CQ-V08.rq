@@ -1,0 +1,6 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?disclosure ?dp WHERE {
+  ?disclosure a av-std:ESRSDisclosureRequirement .
+  ?dp a av-std:ESRSDataPoint .
+  FILTER NOT EXISTS { ?disclosure av-std:hasDataPoint ?dp }
+}

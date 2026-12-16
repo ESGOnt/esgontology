@@ -1,0 +1,6 @@
+PREFIX av-core: <https://annasvijaya.com/ontology/core#>
+PREFIX av-prov: <https://annasvijaya.com/ontology/provenance#>
+SELECT ?value WHERE {
+  ?value a av-core:Datapoint .
+  FILTER NOT EXISTS { ?value av-prov:hasProvenance ?p }
+}

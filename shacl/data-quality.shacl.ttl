@@ -1,0 +1,173 @@
+@prefix av-asmnt: <https://annasvijaya.com/ontology/assessment#> .
+@prefix av-ops: <https://annasvijaya.com/ontology/operations#> .
+@prefix av-rpt: <https://annasvijaya.com/ontology/reporting#> .
+@prefix av-std: <https://annasvijaya.com/ontology/standards#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix esrs: <https://annasvijaya.com/reference/esrs#> .
+@prefix gri: <https://annasvijaya.com/reference/gri#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shav: <https://annasvijaya.com/shapes/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shav:ConfidenceRangeShape a sh:NodeShape ;
+    rdfs:label "Confidence range شكل"@ar,
+        "Confidence Range Shape"@de,
+        "Confidence range shape"@en,
+        "Confidence Range Shape"@es,
+        "Confidence Range Bentuk"@id,
+        "Confidence Range Shape"@it,
+        "Confidence range シェイプ"@ja,
+        "Confidence range 셰이프"@ko,
+        "Confidence Range Shape"@nl,
+        "Confidence range 形状"@zh ;
+    rdfs:comment "Confidence values must stay between 0 and 1 for both core and standard indicator values."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxInclusive 1 ;
+            sh:message "IndicatorValue confidence must be between 0 and 1."@en ;
+            sh:minInclusive 0 ;
+            sh:path av-asmnt:hasConfidence ] ;
+    sh:targetClass av-asmnt:IndicatorValue .
+
+shav:ESRSE15UnitShape a sh:NodeShape ;
+    rdfs:label "ESRS E1-5 وحدة شكل"@ar,
+        "ESRS E1-5 Einheit Shape"@de,
+        "ESRS E1-5 unit shape"@en,
+        "ESRS E1-5 Unidad Shape"@es,
+        "ESRS E1-5 Unit Bentuk"@id,
+        "ESRS E1-5 Unità Shape"@it,
+        "ESRS E1-5 単位 シェイプ"@ja,
+        "ESRS E1-5 단위 셰이프"@ko,
+        "ESRS E1-5 Eenheid Shape"@nl,
+        "ESRS E1-5 单元 形状"@zh ;
+    rdfs:comment "The reference individual for ESRS E1-5 must preserve MWh rather than Joules."@en ;
+    sh:property [ sh:hasValue unit:MegaWH ;
+            sh:message "ESRS E1-5 must preserve unit:MegaWH in the reference catalog."@en ;
+            sh:minCount 1 ;
+            sh:path qudt:hasUnit ] ;
+    sh:targetNode esrs:E1_5 .
+
+shav:FiveHopLineageConsistencyShape a sh:NodeShape ;
+    rdfs:label "Five-hop المنشأ consistency شكل"@ar,
+        "Five-hop Herkunft Consistency Shape"@de,
+        "Five-hop lineage consistency shape"@en,
+        "Five-hop Linaje Consistency Shape"@es,
+        "Five-hop Lineage Consistency Bentuk"@id,
+        "Five-hop Tracciabilità Consistency Shape"@it,
+        "Five-hop 来歴 consistency シェイプ"@ja,
+        "Five-hop 계보 consistency 셰이프"@ko,
+        "Five-hop Lineage Consistency Shape"@nl,
+        "Five-hop 血缘 consistency 形状"@zh ;
+    rdfs:comment "DataLineage and ReportingValue together must preserve the source → measurement → core → standard → reporting chain."@en ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "ReportingValue lineage is incomplete: expected DataLineage with sourceDocument, throughMeasurement, throughCoreValue, and throughStandardValue."@en ;
+            sh:select """
+      SELECT $this
+      WHERE {
+        $this av-rpt:hasDataLineage ?l .
+        FILTER NOT EXISTS { ?l av-rpt:sourceDocument ?src ; av-rpt:throughMeasurement ?m ; av-rpt:throughCoreValue ?c ; av-rpt:throughStandardValue ?s . }
+      }
+    """ ] ;
+    sh:targetClass av-rpt:ReportingValue .
+
+shav:GRI3021UnitShape a sh:NodeShape ;
+    rdfs:label "GRI 302-1 وحدة شكل"@ar,
+        "GRI 302-1 Einheit Shape"@de,
+        "GRI 302-1 unit shape"@en,
+        "GRI 302-1 Unidad Shape"@es,
+        "GRI 302-1 Unit Bentuk"@id,
+        "GRI 302-1 Unità Shape"@it,
+        "GRI 302-1 単位 シェイプ"@ja,
+        "GRI 302-1 단위 셰이프"@ko,
+        "GRI 302-1 Eenheid Shape"@nl,
+        "GRI 302-1 单元 形状"@zh ;
+    rdfs:comment "The reference individual for GRI 302-1 must preserve Joules rather than MWh."@en ;
+    sh:property [ sh:hasValue unit:JOULE ;
+            sh:message "GRI 302-1 must preserve unit:JOULE in the reference catalog."@en ;
+            sh:minCount 1 ;
+            sh:path qudt:hasUnit ] ;
+    sh:targetNode gri:GRI302_1 .
+
+shav:NonNegativeQuantityShape a sh:NodeShape ;
+    rdfs:label "Non-negative quantity شكل"@ar,
+        "Non-negative Quantity Shape"@de,
+        "Non-negative quantity shape"@en,
+        "Non-negative Quantity Shape"@es,
+        "Non-negative Quantity Bentuk"@id,
+        "Non-negative Quantity Shape"@it,
+        "Non-negative quantity シェイプ"@ja,
+        "Non-negative quantity 셰이프"@ko,
+        "Non-negative Quantity Shape"@nl,
+        "Non-negative quantity 形状"@zh ;
+    rdfs:comment "Most operational and reporting values are non-negative, unless explicitly modeled as adjustments or restatements elsewhere."@en ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Measurements, IndicatorValues, and ReportingValues should not carry negative numeric values in normal operational data."@en ;
+            sh:select """
+      SELECT $this
+      WHERE {
+        {
+          $this a av-ops:Measurement ; av-ops:hasNumericalValue ?n .
+          FILTER(?n < 0)
+        }
+        UNION
+        {
+          $this a av-asmnt:IndicatorValue ; av-asmnt:hasComputedValue ?n .
+          FILTER(?n < 0)
+        }
+        UNION
+        {
+          $this a av-rpt:ReportingValue ; av-rpt:hasNumericValue ?n .
+          FILTER(?n < 0)
+        }
+      }
+    """ ] ;
+    sh:targetClass av-asmnt:IndicatorValue,
+        av-ops:Measurement,
+        av-rpt:ReportingValue .
+
+shav:SASBSectorScopeShape a sh:NodeShape ;
+    rdfs:label "SASB sector scope شكل"@ar,
+        "SASB Sector Scope Shape"@de,
+        "SASB sector scope shape"@en,
+        "SASB Sector Scope Shape"@es,
+        "SASB Sector Scope Bentuk"@id,
+        "SASB Sector Scope Shape"@it,
+        "SASB sector scope シェイプ"@ja,
+        "SASB sector scope 셰이프"@ko,
+        "SASB Sector Scope Shape"@nl,
+        "SASB sector scope 形状"@zh ;
+    rdfs:comment "Every SASB indicator reference should stay scoped to at least one sector classification."@en ;
+    sh:property [ sh:message "Each SASB indicator must have at least one appliesTo sector classification."@en ;
+            sh:minCount 1 ;
+            sh:path av-std:appliesTo ] ;
+    sh:targetClass av-std:SASBIndicator .
+
+shav:data-quality a owl:Ontology ;
+    rdfs:label "أشكال جودة بيانات ESG من AV"@ar,
+        "AV ESG-Datenqualitäts-Shapes"@de,
+        "AV ESG Data Quality Shapes"@en,
+        "Shapes de calidad de datos ESG de AV"@es,
+        "Bentuk Kualitas Data ESG AV"@id,
+        "Shape di qualità dei dati ESG AV"@it,
+        "AV ESGデータ品質シェイプ"@ja,
+        "AV ESG 데이터 품질 셰이프"@ko,
+        "AV ESG-datakwaliteit-shapes"@nl,
+        "AV ESG数据质量形状"@zh ;
+    dcterms:created "2026-04-12"^^xsd:date ;
+    dcterms:creator "AV Ontology Team" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "shav" ;
+    vann:preferredNamespaceUri "https://annasvijaya.com/shapes/" ;
+    rdfs:comment "Cross-cutting data-quality rules for decimal ranges, unit expectations, tenant isolation hints, and lineage consistency."@en ;
+    owl:imports <https://annasvijaya.com/reference/esrs>,
+        <https://annasvijaya.com/reference/gri>,
+        <https://annasvijaya.com/reference/ifrs>,
+        <https://annasvijaya.com/reference/sasb>,
+        <https://annasvijaya.com/reference/tnfd>,
+        shav:base-shapes ;
+    owl:versionIRI <https://annasvijaya.com/shapes/data-quality/1.1.0> .
+

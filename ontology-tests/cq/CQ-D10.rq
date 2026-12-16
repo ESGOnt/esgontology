@@ -1,0 +1,5 @@
+PREFIX av-std: <https://annasvijaya.com/ontology/standards#>
+SELECT ?indicator ?dr WHERE {
+  ?indicator av-std:inDisclosureRequirement ?dr .
+}
+ORDER BY ?indicator

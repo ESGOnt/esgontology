@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use ESGOnt, please cite the article below."
+title: "ESGOnt"
+version: "1.1.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/ESGOnt/esgontology"
+license: MIT
+authors:
+  - family-names: Vijaya
+    given-names: Annas
+    affiliation: "Constructor University"
+  - family-names: Qadri
+    given-names: Faris Dzaudan
+    affiliation: "Universität des Saarlandes"
+  - family-names: Angreani
+    given-names: Linda Salma
+    affiliation: "Constructor University"
+  - family-names: Wicaksono
+    given-names: Hendro
+    affiliation: "Constructor University"
+preferred-citation:
+  type: article
+  title: "ESGOnt: An ontology-based framework for Enhancing Environmental, Social, and Governance (ESG) assessments and aligning with Sustainable Development Goals (SDG)"
+  authors:
+    - family-names: Vijaya
+      given-names: Annas
+    - family-names: Qadri
+      given-names: Faris Dzaudan
+    - family-names: Angreani
+      given-names: Linda Salma
+    - family-names: Wicaksono
+      given-names: Hendro
+  journal: "Resources, Environment and Sustainability"
+  volume: 22
+  start: 100262
+  year: 2025
+  doi: "10.1016/j.resenv.2025.100262"
+references:
+  - type: article
+    title: "From fragmentation to interoperability: How semantic models transform environmental, social, governance (ESG) reporting, knowledge, and sustainability governance"
+    authors:
+      - family-names: Vijaya
+        given-names: Annas
+      - family-names: Qadri
+        given-names: Faris Dzaudan
+      - family-names: Angreani
+        given-names: Linda Salma
+      - family-names: Wicaksono
+        given-names: Hendro
+    journal: "Journal of Innovation & Knowledge"
+    volume: 13
+    start: 100924
+    year: 2026
+    doi: "10.1016/j.jik.2025.100924"
+  - type: article
+    title: "Advancing sustainability in the automotive sector: A critical analysis of environmental, social, and governance (ESG) performance indicators"
+    authors:
+      - family-names: Vijaya
+        given-names: Annas
+      - family-names: Meisterknecht
+        given-names: Johanne Paula Sophia
+      - family-names: Angreani
+        given-names: Linda Salma
+      - family-names: Wicaksono
+        given-names: Hendro
+    journal: "Cleaner Environmental Systems"
+    volume: 16
+    start: 100248
+    year: 2025
+    doi: "10.1016/j.cesys.2024.100248"
