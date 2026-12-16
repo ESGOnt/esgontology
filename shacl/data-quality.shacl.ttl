@@ -169,5 +169,5 @@ shav:data-quality a owl:Ontology ;
         <https://annasvijaya.com/reference/sasb>,
         <https://annasvijaya.com/reference/tnfd>,
         shav:base-shapes ;
-    owl:versionIRI <https://annasvijaya.com/shapes/data-quality/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/shapes/data-quality/1.1.1> .
 

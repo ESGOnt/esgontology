@@ -52,7 +52,7 @@ av-ref:sasb a owl:Ontology ;
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards>,
         av-ref:sector-taxonomy ;
-    owl:versionIRI <https://annasvijaya.com/reference/sasb/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/sasb/1.1.1> .
 
 sasb:CG_HP_130a1 a owl:NamedIndividual,
         av-std:MaterialConsumptionIndicator,

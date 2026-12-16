@@ -35,7 +35,7 @@
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/operations>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/ontology/assessment/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/ontology/assessment/1.1.1> .
 
 av-asmnt:AcutePhysicalRisk a owl:Class ;
     rdfs:label "Acute مادي مخاطر"@ar,

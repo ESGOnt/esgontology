@@ -54,7 +54,7 @@ av-ref:esrs a owl:Ontology ;
         <https://annasvijaya.com/ontology/assessment>,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/reference/esrs/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/esrs/1.1.1> .
 
 esrs:E1_1 a owl:NamedIndividual,
         av-std:ClimateIndicator,

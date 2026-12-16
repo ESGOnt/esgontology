@@ -389,5 +389,5 @@ shav:base-shapes a owl:Ontology ;
         <https://annasvijaya.com/ontology/operations>,
         <https://annasvijaya.com/ontology/reporting>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/shapes/base-shapes/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/shapes/base-shapes/1.1.1> .
 

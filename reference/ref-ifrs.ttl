@@ -36,7 +36,7 @@ av-ref:ifrs a owl:Ontology ;
     owl:imports qudt:,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/reference/ifrs/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/ifrs/1.1.1> .
 
 ifrs:S1_Gen1 a owl:NamedIndividual,
         av-std:IFRSIndicator,

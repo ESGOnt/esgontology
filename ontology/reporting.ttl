@@ -38,7 +38,7 @@
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/operations>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/ontology/reporting/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/ontology/reporting/1.1.1> .
 
 av-rpt:DefaultESRSiXBRLTag a owl:NamedIndividual,
         av-rpt:iXBRLTag ;

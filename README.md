@@ -6,10 +6,10 @@ This repository is the public home of ESGOnt referenced in the publications list
 
 | Version | Status | Where |
 |---|---|---|
-| **1.1.0** | Current release | Modular Turtle files in [`ontology/`](ontology/), with reference vocabularies, core SHACL shapes, and tests. See [CHANGELOG.md](CHANGELOG.md). |
+| **1.1.1** | Current release (1.1.0 with MIT license metadata) | Modular Turtle files in [`ontology/`](ontology/), with reference vocabularies, core SHACL shapes, and tests. See [CHANGELOG.md](CHANGELOG.md). |
 | Original OWL file | Kept unchanged for reproducibility | [`esgontology.owl`](esgontology.owl) (RDF/XML, namespace `http://www.annasvijaya.com/ESGOnt/esgontology`). This is the file that was in this repository before release 1.1.0. |
 
-## What is in release 1.1.0
+## What is in release 1.1.x
 
 ESGOnt 1.1.0 restructures the ontology into modules and adds validation and quality-control assets. This repository publishes the conceptual layer of ESGOnt. Populated crosswalks, datapoint mappings, and sector-specific validation rules are maintained separately and are not part of this repository.
 
@@ -33,11 +33,11 @@ Size of the main modules (`ontology/*.ttl` and `ontology/modules/*.ttl`, counted
 
 | Module | Ontology IRI | Version IRI |
 |---|---|---|
-| core | `https://annasvijaya.com/ontology/core` | `https://annasvijaya.com/ontology/core/1.1.0` |
-| standards | `https://annasvijaya.com/ontology/standards` | `.../standards/1.1.0` |
-| operations | `https://annasvijaya.com/ontology/operations` | `.../operations/1.1.0` |
-| assessment | `https://annasvijaya.com/ontology/assessment` | `.../assessment/1.1.0` |
-| reporting | `https://annasvijaya.com/ontology/reporting` | `.../reporting/1.1.0` |
+| core | `https://annasvijaya.com/ontology/core` | `https://annasvijaya.com/ontology/core/1.1.1` |
+| standards | `https://annasvijaya.com/ontology/standards` | `.../standards/1.1.1` |
+| operations | `https://annasvijaya.com/ontology/operations` | `.../operations/1.1.1` |
+| assessment | `https://annasvijaya.com/ontology/assessment` | `.../assessment/1.1.1` |
+| reporting | `https://annasvijaya.com/ontology/reporting` | `.../reporting/1.1.1` |
 
 The small modules in `ontology/modules/` keep their own version, 0.1.0.
 
@@ -122,7 +122,7 @@ All three articles are open access under CC BY 4.0 (this refers to the articles,
 
 Citation metadata for GitHub's "Cite this repository" button is in [CITATION.cff](CITATION.cff).
 
-## Known limitations in 1.1.0
+## Known limitations in 1.1.x
 
 - `ontology/modules/esrs-e1.ttl`, `esrs-s1.ttl`, and `units.ttl` are stubs (5 triples each).
 - The CSV files in `ontology/mappings/` are column templates only.
@@ -138,7 +138,7 @@ ESGOnt refers to ESRS (EFRAG), GRI, IFRS Sustainability Disclosure Standards, SA
 
 ESGOnt is released under the [MIT License](LICENSE). The ontology, reference, and SHACL Turtle files declare the same license in `dcterms:license` (`https://spdx.org/licenses/MIT.html`).
 
-Release 1.1.0 was published with `dcterms:license` CC BY 4.0 in the Turtle metadata. From the next release, all files carry the MIT license.
+Release 1.1.0 was published with `dcterms:license` CC BY 4.0 in the Turtle metadata. From release 1.1.1, all files carry the MIT license.
 
 ## Contact
 

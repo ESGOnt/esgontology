@@ -36,7 +36,7 @@ av-ref:tnfd a owl:Ontology ;
     owl:imports qudt:,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/reference/tnfd/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/tnfd/1.1.1> .
 
 tnfd:Core_A1 a owl:NamedIndividual,
         av-std:QualitativeIndicator,

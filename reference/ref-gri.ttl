@@ -37,7 +37,7 @@ av-ref:gri a owl:Ontology ;
     owl:imports qudt:,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/reference/gri/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/gri/1.1.1> .
 
 gri:GRI205_2 a owl:NamedIndividual,
         av-std:CorruptionTrainingIndicator,

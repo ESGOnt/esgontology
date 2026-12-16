@@ -33,7 +33,7 @@ av-ref:sector-taxonomy a owl:Ontology ;
     owl:imports <http://www.w3.org/2004/02/skos/core>,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/reference/sector-taxonomy/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/reference/sector-taxonomy/1.1.1> .
 
 sector:OverlayBanking a owl:NamedIndividual,
         skos:Concept ;

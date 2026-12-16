@@ -36,7 +36,7 @@
     owl:imports qudt:,
         <http://www.w3.org/2004/02/skos/core>,
         <https://annasvijaya.com/ontology/core> ;
-    owl:versionIRI <https://annasvijaya.com/ontology/standards/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/ontology/standards/1.1.1> .
 
 av-std:AbsoluteIndicator a owl:Class ;
     rdfs:label "Absolute Indicator"@ar,

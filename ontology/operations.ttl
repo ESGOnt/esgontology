@@ -36,7 +36,7 @@
         prov:,
         <https://annasvijaya.com/ontology/core>,
         <https://annasvijaya.com/ontology/standards> ;
-    owl:versionIRI <https://annasvijaya.com/ontology/operations/1.1.0> .
+    owl:versionIRI <https://annasvijaya.com/ontology/operations/1.1.1> .
 
 av-ops:APIDataSource a owl:Class ;
     rdfs:label "API البيانات Source"@ar,
