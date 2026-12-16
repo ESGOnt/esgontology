@@ -7,11 +7,10 @@ All notable changes to ESGOnt in this repository. Ontology-level details are in 
 ### Added
 - Modular ontology in Turtle under `ontology/`: `core`, `standards`, `operations`, `assessment`, `reporting`, plus small modules `root`, `esrs-e1`, `esrs-s1`, `units`, `provenance` (PROV-O compatible).
 - Reference vocabularies for ESRS, GRI, IFRS, SASB, TNFD, and a sector taxonomy (`reference/`).
-- RDF crosswalks: GRI to ESRS, SASB to IFRS, sector to indicator (`mappings/`).
-- SHACL shapes for common, ESRS E1/S1, data quality, ESRS mandatory datapoints, and four sectors (`shacl/`), with valid and invalid fixtures (`shapes/tests/`).
+- Core SHACL shapes: base, common, ESRS E1/S1, and data quality (`shacl/`), with valid and invalid fixtures (`shapes/tests/`).
 - Competency questions and anti-pattern queries (`ontology-tests/`).
 - Scripts for inventory, validation, ROBOT reports, release, and Fuseki loading (`scripts/ontology/`), a Makefile, and pytest tests (`tests/`).
-- Documentation: scope, audit, governance, QC log, redesign proposal, release process, SHACL coverage, ADR-O001 and ADR-O002 (`docs/`).
+- Documentation: scope, audit, governance, QC log, release process, SHACL coverage, ADR-O001 and ADR-O002 (`docs/`).
 - `CITATION.cff` and a README that cites the ESGOnt publications.
 
 ### Changed
@@ -20,5 +19,9 @@ All notable changes to ESGOnt in this repository. Ontology-level details are in 
 ### Unchanged
 - `esgontology.owl`, the original OWL file in this repository, is kept as it was.
 
+### Removed before the 1.1.0 tag
+- Populated crosswalks (`mappings/`), datapoint and conversion mapping rows (`ontology/mappings/`, now header-only templates), ESRS-mandatory and sector SHACL shapes, the v2 redesign proposal, and mapping methodology notes. They were briefly on `main` before the tag and are now maintained outside this repository.
+
 ### Notes
+- Fixed `scripts/ontology/mapping_coverage.py`, which ended with stray shell lines and could not run.
 - Trailing shell lines (`EOF`, `echo done`) left in several Markdown files by the generation process were removed. No ontology, SHACL, or test file was changed relative to the frozen 1.1.0 snapshot.

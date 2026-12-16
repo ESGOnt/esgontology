@@ -58,6 +58,3 @@ def main():
 
 if __name__=='__main__':
     main()
-PY
-chmod +x scripts/ontology/mapping_coverage.py
-python3 scripts/ontology/mapping_coverage.py && head -20 reports/ontology/mapping-coverage.md

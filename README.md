@@ -6,25 +6,24 @@ This repository is the public home of ESGOnt referenced in the publications list
 
 | Version | Status | Where |
 |---|---|---|
-| **1.1.0** | Current release | Modular Turtle files in [`ontology/`](ontology/), with reference data, crosswalks, SHACL shapes, and tests. See [CHANGELOG.md](CHANGELOG.md). |
+| **1.1.0** | Current release | Modular Turtle files in [`ontology/`](ontology/), with reference vocabularies, core SHACL shapes, and tests. See [CHANGELOG.md](CHANGELOG.md). |
 | Original OWL file | Kept unchanged for reproducibility | [`esgontology.owl`](esgontology.owl) (RDF/XML, namespace `http://www.annasvijaya.com/ESGOnt/esgontology`). This is the file that was in this repository before release 1.1.0. |
 
 ## What is in release 1.1.0
 
-ESGOnt 1.1.0 restructures the ontology into modules and adds validation and quality-control assets.
+ESGOnt 1.1.0 restructures the ontology into modules and adds validation and quality-control assets. This repository publishes the conceptual layer of ESGOnt. Populated crosswalks, datapoint mappings, and sector-specific validation rules are maintained separately and are not part of this repository.
 
 | Folder | Content |
 |---|---|
-| `ontology/` | Core modules in Turtle: `core`, `standards`, `operations`, `assessment`, `reporting`. Small modules in `ontology/modules/`: `root`, `esrs-e1`, `esrs-s1`, `units`, `provenance` (PROV-O compatible). `VERSION`, `CHANGELOG.md`, and mapping tables in `ontology/mappings/`. |
+| `ontology/` | Core modules in Turtle: `core`, `standards`, `operations`, `assessment`, `reporting`. Small modules in `ontology/modules/`: `root`, `esrs-e1`, `esrs-s1`, `units`, `provenance` (PROV-O compatible). `VERSION`, `CHANGELOG.md`, and mapping column templates in `ontology/mappings/`. |
 | `reference/` | Reference vocabularies for reporting frameworks: ESRS, GRI, IFRS, SASB, TNFD, and a sector taxonomy. These contain identifiers, labels, and short references, not the text of the standards. |
-| `mappings/` | RDF crosswalks: GRI to ESRS, SASB to IFRS, and a sector-to-indicator map. |
-| `shacl/` | SHACL shapes for data validation: common, ESRS E1 and S1, data quality, ESRS mandatory datapoints, and sector shapes (banking, energy, manufacturing, retail). |
+| `shacl/` | Core SHACL shapes for data validation: base, common, ESRS E1 and S1, and data quality. |
 | `shapes/tests/` | Valid and invalid fixtures for the SHACL tests. |
 | `ontology-tests/` | Competency questions (`cq/*.rq` with expected results) and anti-pattern SPARQL queries. |
 | `offline/catalog.xml` | XML catalog that maps ontology IRIs to local files (paths assume a `/app` mount; edit them for your setup). |
 | `scripts/ontology/` | Inventory, validation, ROBOT report, release, and Fuseki loading scripts. |
 | `tests/` | pytest tests for SHACL shapes, mapping tables, and extraction-schema generation. |
-| `docs/` | Ontology scope, audit, governance, QC log, redesign proposal, release process, SHACL coverage, and ADRs. |
+| `docs/` | Ontology scope, audit, governance, QC log, release process, SHACL coverage, and ADRs. |
 | `reports/ontology/` | Inventory and ROBOT report output for the 1.1.0 modules. |
 | `instances/` | Small fictional sample data for testing. |
 
@@ -126,8 +125,9 @@ Citation metadata for GitHub's "Cite this repository" button is in [CITATION.cff
 ## Known limitations in 1.1.0
 
 - `ontology/modules/esrs-e1.ttl`, `esrs-s1.ttl`, and `units.ttl` are stubs (5 triples each).
-- `ontology/mappings/gri.csv`, `sasb.csv`, `ifrs.csv`, and `vs-vsme.csv` contain headers only. Rows in `esrs-datapoints.csv` have `mapping_status=missing` and are candidates derived from `reference/ref-esrs.ttl`, not the official EFRAG datapoint list. Nine rows in that file have English names that contain Arabic words.
-- Some documents still mention version 2.0.0 or 2.0.1. These were earlier, incorrect labels for the same content (see `ontology/CHANGELOG.md`). `ontology/mappings/SOURCES.md` refers to `docs/inputs/standards/MANIFEST.md`, which is not published here.
+- The CSV files in `ontology/mappings/` are column templates only.
+- `shacl/base-shapes.shacl.ttl` refers to sector overlays (manufacturing, banking, retail, energy) that are not published here.
+- Some documents still mention version 2.0.0 or 2.0.1. These were earlier, incorrect labels for the same content (see `ontology/CHANGELOG.md`).
 - The 1.1.0 modules use a new namespace and do not import `esgontology.owl`. No term-by-term mapping between the original file and 1.1.0 is published yet.
 
 ## Standards content
