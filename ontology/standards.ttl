@@ -26,7 +26,7 @@
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Defines the indicator hierarchy, standard-specific indicator provenance, cross-standard mappings, applicability semantics, and unit-conversion patterns used by the AV ESG ontology platform."@en,
         "Patched for full schema-reference-shape synchronization across reference indicators, sector overlays, and tenant demo artifacts."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:modified "2026-04-12"^^xsd:date ;
     dcterms:title "AV ESG Standards Ontology"@en ;
     vann:preferredNamespacePrefix "av-std" ;

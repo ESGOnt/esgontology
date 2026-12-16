@@ -25,7 +25,7 @@
     dcterms:created "2026-04-12"^^xsd:date ;
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Defines shared assessment structures for ESG indicator values, maturity scoring, SDG contribution, climate-related risk and opportunity assessment, and double materiality semantics across all tenants."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:title "AV ESG Assessment Ontology"@en ;
     vann:preferredNamespacePrefix "av-asmnt" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/ontology/assessment#" ;

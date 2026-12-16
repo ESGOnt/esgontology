@@ -380,7 +380,7 @@ shav:base-shapes a owl:Ontology ;
         "AV ESG 基础 SHACL Shapes"@zh ;
     dcterms:created "2026-04-12"^^xsd:date ;
     dcterms:creator "AV Ontology Team" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     vann:preferredNamespacePrefix "shav" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/shapes/" ;
     rdfs:comment "Shared base validation shapes for all tenants, covering tenant profile, organization, measurement, indicator value, reporting value, and lineage."@en ;

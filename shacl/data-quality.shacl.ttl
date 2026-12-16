@@ -159,7 +159,7 @@ shav:data-quality a owl:Ontology ;
         "AV ESG数据质量形状"@zh ;
     dcterms:created "2026-04-12"^^xsd:date ;
     dcterms:creator "AV Ontology Team" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     vann:preferredNamespacePrefix "shav" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/shapes/" ;
     rdfs:comment "Cross-cutting data-quality rules for decimal ranges, unit expectations, tenant isolation hints, and lineage consistency."@en ;

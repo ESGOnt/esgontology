@@ -84,7 +84,7 @@ Please cite the article below when you use ESGOnt.
 
    Related work by the same research group: identifies ESG key performance indicators from reporting standards and ranks them for the automotive industry with Fuzzy DEMATEL and Fuzzy TOPSIS.
 
-All three articles are open access under CC BY 4.0.
+All three articles are open access under CC BY 4.0 (this refers to the articles, not to this repository).
 
 ### BibTeX
 
@@ -136,7 +136,9 @@ ESGOnt refers to ESRS (EFRAG), GRI, IFRS Sustainability Disclosure Standards, SA
 
 ## License
 
-The repository is released under the [MIT License](LICENSE). The ontology and reference Turtle files also declare `dcterms:license` [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in their metadata.
+ESGOnt is released under the [MIT License](LICENSE). The ontology, reference, and SHACL Turtle files declare the same license in `dcterms:license` (`https://spdx.org/licenses/MIT.html`).
+
+Release 1.1.0 was published with `dcterms:license` CC BY 4.0 in the Turtle metadata. From the next release, all files carry the MIT license.
 
 ## Contact
 

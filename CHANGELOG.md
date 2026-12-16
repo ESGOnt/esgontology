@@ -2,6 +2,11 @@
 
 All notable changes to ESGOnt in this repository. Ontology-level details are in [ontology/CHANGELOG.md](ontology/CHANGELOG.md).
 
+## [Unreleased]
+
+### Changed
+- License metadata: `dcterms:license` in all Turtle files changed from CC BY 4.0 to MIT (`https://spdx.org/licenses/MIT.html`), matching the repository LICENSE. No other change to ontology content.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

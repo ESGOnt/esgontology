@@ -26,7 +26,7 @@
     dcterms:created "2026-04-12"^^xsd:date ;
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Defines operational units, business activity hierarchy, measurements, provenance-aware sources, emission factors, and reusable SPARQL templates for deriving core ESG indicators in tenant-isolated graphs."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:title "AV ESG Operations Ontology"@en ;
     vann:preferredNamespacePrefix "av-ops" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/ontology/operations#" ;

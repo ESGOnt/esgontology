@@ -1,5 +1,8 @@
 # Ontology CHANGELOG
 
+## Unreleased
+- `dcterms:license` changed from CC BY 4.0 to MIT in all modules, reference vocabularies, and SHACL shapes. No semantic change.
+
 ## 1.1.0 (2026-12-16) - ESGOnt v1.1.0 baseline
 - Version label fix only; no semantic change. The ontology in use by ESGOnt1_mvp is ESGOnt 1.1.0.
 - `ontology/VERSION` 2.0.0 -> 1.1.0.

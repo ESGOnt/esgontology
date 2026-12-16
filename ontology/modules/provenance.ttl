@@ -16,7 +16,7 @@
     dcterms:creator "AV Ontology Team" ;
     dcterms:created "2026-10-24"^^xsd:date ;
     dcterms:modified "2026-10-24"^^xsd:date ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     vann:preferredNamespacePrefix "av-prov" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/ontology/provenance#" ;
     owl:imports prov:, <https://annasvijaya.com/ontology/core> ;

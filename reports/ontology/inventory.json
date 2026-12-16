@@ -74,7 +74,7 @@
         "https://annasvijaya.com/ontology/assessment/": 1,
         "https://annasvijaya.com/ontology/core#": 21,
         "https://annasvijaya.com/ontology/standards#": 3,
-        "https://creativecommons.org/licenses/by/4.0/": 1
+        "https://spdx.org/licenses/MIT.html": 1
       }
     },
     {
@@ -158,7 +158,7 @@
         "https://annasvijaya.com/ontology/": 27,
         "https://annasvijaya.com/ontology/core#": 1702,
         "https://annasvijaya.com/ontology/core/": 1,
-        "https://creativecommons.org/licenses/by/4.0/": 1
+        "https://spdx.org/licenses/MIT.html": 1
       }
     },
     {
@@ -235,7 +235,7 @@
         "https://annasvijaya.com/ontology/operations#": 2034,
         "https://annasvijaya.com/ontology/operations/": 1,
         "https://annasvijaya.com/ontology/standards#": 307,
-        "https://creativecommons.org/licenses/by/4.0/": 1
+        "https://spdx.org/licenses/MIT.html": 1
       }
     },
     {
@@ -315,7 +315,7 @@
         "https://annasvijaya.com/ontology/reporting#": 1641,
         "https://annasvijaya.com/ontology/reporting/": 1,
         "https://annasvijaya.com/ontology/standards#": 2,
-        "https://creativecommons.org/licenses/by/4.0/": 1
+        "https://spdx.org/licenses/MIT.html": 1
       }
     },
     {
@@ -391,7 +391,7 @@
         "https://annasvijaya.com/ontology/core#": 8,
         "https://annasvijaya.com/ontology/standards#": 4759,
         "https://annasvijaya.com/ontology/standards/": 1,
-        "https://creativecommons.org/licenses/by/4.0/": 1
+        "https://spdx.org/licenses/MIT.html": 1
       }
     }
   ],
@@ -1428,7 +1428,7 @@
     "https://annasvijaya.com/ontology/reporting/": 1,
     "https://annasvijaya.com/ontology/standards#": 5071,
     "https://annasvijaya.com/ontology/standards/": 1,
-    "https://creativecommons.org/licenses/by/4.0/": 5
+    "https://spdx.org/licenses/MIT.html": 5
   },
   "annotation_coverage": {
     "class": {
@@ -1478,7 +1478,7 @@
         "Defines shared assessment structures for ESG indicator values, maturity scoring, SDG contribution, climate-related risk and opportunity assessment, and double materiality semantics across all tenants."
       ],
       "license": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://spdx.org/licenses/MIT.html"
       ],
       "version_iri": [
         "https://annasvijaya.com/ontology/assessment/2.0.0"
@@ -1520,7 +1520,7 @@
         "Patched for schema-reference-shape synchronization with Batch 4 reference data, Batch 5 SHACL overlays, and Batch 6 tenant demo files."
       ],
       "license": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://spdx.org/licenses/MIT.html"
       ],
       "version_iri": [
         "https://annasvijaya.com/ontology/core/2.0.0"
@@ -1562,7 +1562,7 @@
         "Defines operational units, business activity hierarchy, measurements, provenance-aware sources, emission factors, and reusable SPARQL templates for deriving core ESG indicators in tenant-isolated graphs."
       ],
       "license": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://spdx.org/licenses/MIT.html"
       ],
       "version_iri": [
         "https://annasvijaya.com/ontology/operations/2.0.0"
@@ -1603,7 +1603,7 @@
         "Defines shared report, disclosure, lineage, assurance, audit-log, compliance, disclosure-index, and regulatory filing semantics for the AV ESG ontology platform."
       ],
       "license": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://spdx.org/licenses/MIT.html"
       ],
       "version_iri": [
         "https://annasvijaya.com/ontology/reporting/2.0.0"
@@ -1646,7 +1646,7 @@
         "Defines the indicator hierarchy, standard-specific indicator provenance, cross-standard mappings, applicability semantics, and unit-conversion patterns used by the AV ESG ontology platform."
       ],
       "license": [
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://spdx.org/licenses/MIT.html"
       ],
       "version_iri": [
         "https://annasvijaya.com/ontology/standards/2.0.0"

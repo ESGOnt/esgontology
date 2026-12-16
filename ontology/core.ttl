@@ -25,7 +25,7 @@
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Defines shared ESG entities including organizations, tenant profiles, dimensions, topics, frameworks, sector seeds, graph registry support classes, and measurement foundations. Designed as the base module for all other AV ESG ontology modules."@en,
         "Patched for schema-reference-shape synchronization with Batch 4 reference data, Batch 5 SHACL overlays, and Batch 6 tenant demo files."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:modified "2026-04-12"^^xsd:date ;
     dcterms:title "AV ESG Core Ontology"@en ;
     vann:preferredNamespacePrefix "av-core" ;

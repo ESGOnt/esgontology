@@ -134,14 +134,14 @@ Input directory: `ontology`
 - `https://annasvijaya.com/ontology/reporting/`: 1
 - `https://annasvijaya.com/ontology/standards#`: 5071
 - `https://annasvijaya.com/ontology/standards/`: 1
-- `https://creativecommons.org/licenses/by/4.0/`: 5
+- `https://spdx.org/licenses/MIT.html`: 5
 
 ## Ontology metadata
 
 ### https://annasvijaya.com/ontology/assessment
 - title: ['AV ESG Assessment Ontology']
 - description: ['Defines shared assessment structures for ESG indicator values, maturity scoring, SDG contribution, climate-related risk and opportunity assessment, and double materiality semantics across all tenants.']
-- license: ['https://creativecommons.org/licenses/by/4.0/']
+- license: ['https://spdx.org/licenses/MIT.html']
 - version_iri: ['https://annasvijaya.com/ontology/assessment/2.0.0']
 - version_info: []
 - created: ['2026-04-12']
@@ -151,7 +151,7 @@ Input directory: `ontology`
 ### https://annasvijaya.com/ontology/core
 - title: ['AV ESG Core Ontology']
 - description: ['Defines shared ESG entities including organizations, tenant profiles, dimensions, topics, frameworks, sector seeds, graph registry support classes, and measurement foundations. Designed as the base module for all other AV ESG ontology modules.', 'Patched for schema-reference-shape synchronization with Batch 4 reference data, Batch 5 SHACL overlays, and Batch 6 tenant demo files.']
-- license: ['https://creativecommons.org/licenses/by/4.0/']
+- license: ['https://spdx.org/licenses/MIT.html']
 - version_iri: ['https://annasvijaya.com/ontology/core/2.0.0']
 - version_info: []
 - created: ['2026-04-12']
@@ -161,7 +161,7 @@ Input directory: `ontology`
 ### https://annasvijaya.com/ontology/operations
 - title: ['AV ESG Operations Ontology']
 - description: ['Defines operational units, business activity hierarchy, measurements, provenance-aware sources, emission factors, and reusable SPARQL templates for deriving core ESG indicators in tenant-isolated graphs.']
-- license: ['https://creativecommons.org/licenses/by/4.0/']
+- license: ['https://spdx.org/licenses/MIT.html']
 - version_iri: ['https://annasvijaya.com/ontology/operations/2.0.0']
 - version_info: []
 - created: ['2026-04-12']
@@ -171,7 +171,7 @@ Input directory: `ontology`
 ### https://annasvijaya.com/ontology/reporting
 - title: ['AV ESG Reporting Ontology']
 - description: ['Defines shared report, disclosure, lineage, assurance, audit-log, compliance, disclosure-index, and regulatory filing semantics for the AV ESG ontology platform.']
-- license: ['https://creativecommons.org/licenses/by/4.0/']
+- license: ['https://spdx.org/licenses/MIT.html']
 - version_iri: ['https://annasvijaya.com/ontology/reporting/2.0.0']
 - version_info: []
 - created: ['2026-04-12']
@@ -181,7 +181,7 @@ Input directory: `ontology`
 ### https://annasvijaya.com/ontology/standards
 - title: ['AV ESG Standards Ontology']
 - description: ['Patched for full schema-reference-shape synchronization across reference indicators, sector overlays, and tenant demo artifacts.', 'Defines the indicator hierarchy, standard-specific indicator provenance, cross-standard mappings, applicability semantics, and unit-conversion patterns used by the AV ESG ontology platform.']
-- license: ['https://creativecommons.org/licenses/by/4.0/']
+- license: ['https://spdx.org/licenses/MIT.html']
 - version_iri: ['https://annasvijaya.com/ontology/standards/2.0.0']
 - version_info: []
 - created: ['2026-04-12']

@@ -27,7 +27,7 @@
     dcterms:created "2026-04-12"^^xsd:date ;
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Defines shared report, disclosure, lineage, assurance, audit-log, compliance, disclosure-index, and regulatory filing semantics for the AV ESG ontology platform."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:title "AV ESG Reporting Ontology"@en ;
     vann:preferredNamespacePrefix "av-rpt" ;
     vann:preferredNamespaceUri "https://annasvijaya.com/ontology/reporting#" ;

@@ -28,7 +28,7 @@ av-ref:gri a owl:Ontology ;
     dcterms:creator "AV Ontology Team" ;
     dcterms:description "Patched to synchronize reference indicators, mappings, units, and sector scoping with Batch 5 SHACL overlays and Batch 6 demo instances/SPARQL artifacts."@en,
         "Reference GRI disclosure catalog hardened with source metadata and production crosswalk hooks."@en ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:license <https://spdx.org/licenses/MIT.html> ;
     dcterms:modified "2026-04-12"^^xsd:date ;
     dcterms:source <https://www.globalreporting.org/standards/> ;
     vann:preferredNamespacePrefix "gri" ;
